@@ -1,0 +1,519 @@
+{
+  "observations": [
+    {
+      "index_hundredths": 505656,
+      "key": "201808",
+      "monthly_bp": null
+    },
+    {
+      "index_hundredths": 508083,
+      "key": "201809",
+      "monthly_bp": 48
+    },
+    {
+      "index_hundredths": 510369,
+      "key": "201810",
+      "monthly_bp": 45
+    },
+    {
+      "index_hundredths": 509297,
+      "key": "201811",
+      "monthly_bp": -21
+    },
+    {
+      "index_hundredths": 510061,
+      "key": "201812",
+      "monthly_bp": 15
+    },
+    {
+      "index_hundredths": 511693,
+      "key": "201901",
+      "monthly_bp": 32
+    },
+    {
+      "index_hundredths": 513893,
+      "key": "201902",
+      "monthly_bp": 43
+    },
+    {
+      "index_hundredths": 517747,
+      "key": "201903",
+      "monthly_bp": 75
+    },
+    {
+      "index_hundredths": 520698,
+      "key": "201904",
+      "monthly_bp": 57
+    },
+    {
+      "index_hundredths": 521375,
+      "key": "201905",
+      "monthly_bp": 13
+    },
+    {
+      "index_hundredths": 521427,
+      "key": "201906",
+      "monthly_bp": 1
+    },
+    {
+      "index_hundredths": 522418,
+      "key": "201907",
+      "monthly_bp": 19
+    },
+    {
+      "index_hundredths": 522993,
+      "key": "201908",
+      "monthly_bp": 11
+    },
+    {
+      "index_hundredths": 522784,
+      "key": "201909",
+      "monthly_bp": -4
+    },
+    {
+      "index_hundredths": 523307,
+      "key": "201910",
+      "monthly_bp": 10
+    },
+    {
+      "index_hundredths": 525976,
+      "key": "201911",
+      "monthly_bp": 51
+    },
+    {
+      "index_hundredths": 532025,
+      "key": "201912",
+      "monthly_bp": 115
+    },
+    {
+      "index_hundredths": 533142,
+      "key": "202001",
+      "monthly_bp": 21
+    },
+    {
+      "index_hundredths": 534475,
+      "key": "202002",
+      "monthly_bp": 25
+    },
+    {
+      "index_hundredths": 534849,
+      "key": "202003",
+      "monthly_bp": 7
+    },
+    {
+      "index_hundredths": 533191,
+      "key": "202004",
+      "monthly_bp": -31
+    },
+    {
+      "index_hundredths": 531165,
+      "key": "202005",
+      "monthly_bp": -38
+    },
+    {
+      "index_hundredths": 532546,
+      "key": "202006",
+      "monthly_bp": 26
+    },
+    {
+      "index_hundredths": 534463,
+      "key": "202007",
+      "monthly_bp": 36
+    },
+    {
+      "index_hundredths": 535746,
+      "key": "202008",
+      "monthly_bp": 24
+    },
+    {
+      "index_hundredths": 539175,
+      "key": "202009",
+      "monthly_bp": 64
+    },
+    {
+      "index_hundredths": 543812,
+      "key": "202010",
+      "monthly_bp": 86
+    },
+    {
+      "index_hundredths": 548652,
+      "key": "202011",
+      "monthly_bp": 89
+    },
+    {
+      "index_hundredths": 556059,
+      "key": "202012",
+      "monthly_bp": 135
+    },
+    {
+      "index_hundredths": 557449,
+      "key": "202101",
+      "monthly_bp": 25
+    },
+    {
+      "index_hundredths": 562243,
+      "key": "202102",
+      "monthly_bp": 86
+    },
+    {
+      "index_hundredths": 567472,
+      "key": "202103",
+      "monthly_bp": 93
+    },
+    {
+      "index_hundredths": 569231,
+      "key": "202104",
+      "monthly_bp": 31
+    },
+    {
+      "index_hundredths": 573956,
+      "key": "202105",
+      "monthly_bp": 83
+    },
+    {
+      "index_hundredths": 576998,
+      "key": "202106",
+      "monthly_bp": 53
+    },
+    {
+      "index_hundredths": 582537,
+      "key": "202107",
+      "monthly_bp": 96
+    },
+    {
+      "index_hundredths": 587605,
+      "key": "202108",
+      "monthly_bp": 87
+    },
+    {
+      "index_hundredths": 594421,
+      "key": "202109",
+      "monthly_bp": 116
+    },
+    {
+      "index_hundredths": 601851,
+      "key": "202110",
+      "monthly_bp": 125
+    },
+    {
+      "index_hundredths": 607569,
+      "key": "202111",
+      "monthly_bp": 95
+    },
+    {
+      "index_hundredths": 612004,
+      "key": "202112",
+      "monthly_bp": 73
+    },
+    {
+      "index_hundredths": 615309,
+      "key": "202201",
+      "monthly_bp": 54
+    },
+    {
+      "index_hundredths": 621524,
+      "key": "202202",
+      "monthly_bp": 101
+    },
+    {
+      "index_hundredths": 631593,
+      "key": "202203",
+      "monthly_bp": 162
+    },
+    {
+      "index_hundredths": 638288,
+      "key": "202204",
+      "monthly_bp": 106
+    },
+    {
+      "index_hundredths": 641288,
+      "key": "202205",
+      "monthly_bp": 47
+    },
+    {
+      "index_hundredths": 645585,
+      "key": "202206",
+      "monthly_bp": 67
+    },
+    {
+      "index_hundredths": 641195,
+      "key": "202207",
+      "monthly_bp": -68
+    },
+    {
+      "index_hundredths": 638887,
+      "key": "202208",
+      "monthly_bp": -36
+    },
+    {
+      "index_hundredths": 637034,
+      "key": "202209",
+      "monthly_bp": -29
+    },
+    {
+      "index_hundredths": 640793,
+      "key": "202210",
+      "monthly_bp": 59
+    },
+    {
+      "index_hundredths": 643420,
+      "key": "202211",
+      "monthly_bp": 41
+    },
+    {
+      "index_hundredths": 647409,
+      "key": "202212",
+      "monthly_bp": 62
+    },
+    {
+      "index_hundredths": 650840,
+      "key": "202301",
+      "monthly_bp": 53
+    },
+    {
+      "index_hundredths": 656307,
+      "key": "202302",
+      "monthly_bp": 84
+    },
+    {
+      "index_hundredths": 660967,
+      "key": "202303",
+      "monthly_bp": 71
+    },
+    {
+      "index_hundredths": 664999,
+      "key": "202304",
+      "monthly_bp": 61
+    },
+    {
+      "index_hundredths": 666528,
+      "key": "202305",
+      "monthly_bp": 23
+    },
+    {
+      "index_hundredths": 665995,
+      "key": "202306",
+      "monthly_bp": -8
+    },
+    {
+      "index_hundredths": 666794,
+      "key": "202307",
+      "monthly_bp": 12
+    },
+    {
+      "index_hundredths": 668328,
+      "key": "202308",
+      "monthly_bp": 23
+    },
+    {
+      "index_hundredths": 670066,
+      "key": "202309",
+      "monthly_bp": 26
+    },
+    {
+      "index_hundredths": 671674,
+      "key": "202310",
+      "monthly_bp": 24
+    },
+    {
+      "index_hundredths": 673555,
+      "key": "202311",
+      "monthly_bp": 28
+    },
+    {
+      "index_hundredths": 677327,
+      "key": "202312",
+      "monthly_bp": 56
+    },
+    {
+      "index_hundredths": 680172,
+      "key": "202401",
+      "monthly_bp": 42
+    },
+    {
+      "index_hundredths": 685817,
+      "key": "202402",
+      "monthly_bp": 83
+    },
+    {
+      "index_hundredths": 686914,
+      "key": "202403",
+      "monthly_bp": 16
+    },
+    {
+      "index_hundredths": 689524,
+      "key": "202404",
+      "monthly_bp": 38
+    },
+    {
+      "index_hundredths": 692696,
+      "key": "202405",
+      "monthly_bp": 46
+    },
+    {
+      "index_hundredths": 694151,
+      "key": "202406",
+      "monthly_bp": 21
+    },
+    {
+      "index_hundredths": 696789,
+      "key": "202407",
+      "monthly_bp": 38
+    },
+    {
+      "index_hundredths": 696650,
+      "key": "202408",
+      "monthly_bp": -2
+    },
+    {
+      "index_hundredths": 699715,
+      "key": "202409",
+      "monthly_bp": 44
+    },
+    {
+      "index_hundredths": 703633,
+      "key": "202410",
+      "monthly_bp": 56
+    },
+    {
+      "index_hundredths": 706377,
+      "key": "202411",
+      "monthly_bp": 39
+    },
+    {
+      "index_hundredths": 710050,
+      "key": "202412",
+      "monthly_bp": 52
+    },
+    {
+      "index_hundredths": 711186,
+      "key": "202501",
+      "monthly_bp": 16
+    },
+    {
+      "index_hundredths": 720503,
+      "key": "202502",
+      "monthly_bp": 131
+    },
+    {
+      "index_hundredths": 724538,
+      "key": "202503",
+      "monthly_bp": 56
+    },
+    {
+      "index_hundredths": 727654,
+      "key": "202504",
+      "monthly_bp": 43
+    },
+    {
+      "index_hundredths": 729546,
+      "key": "202505",
+      "monthly_bp": 26
+    },
+    {
+      "index_hundredths": 731297,
+      "key": "202506",
+      "monthly_bp": 24
+    },
+    {
+      "index_hundredths": 733198,
+      "key": "202507",
+      "monthly_bp": 26
+    },
+    {
+      "index_hundredths": 732391,
+      "key": "202508",
+      "monthly_bp": -11
+    },
+    {
+      "index_hundredths": 735906,
+      "key": "202509",
+      "monthly_bp": 48
+    },
+    {
+      "index_hundredths": 736568,
+      "key": "202510",
+      "monthly_bp": 9
+    },
+    {
+      "index_hundredths": 737894,
+      "key": "202511",
+      "monthly_bp": 18
+    },
+    {
+      "index_hundredths": 740329,
+      "key": "202512",
+      "monthly_bp": 33
+    },
+    {
+      "index_hundredths": 742772,
+      "key": "202601",
+      "monthly_bp": 33
+    },
+    {
+      "index_hundredths": 747971,
+      "key": "202602",
+      "monthly_bp": 70
+    },
+    {
+      "index_hundredths": 754553,
+      "key": "202603",
+      "monthly_bp": 88
+    },
+    {
+      "index_hundredths": 759609,
+      "key": "202604",
+      "monthly_bp": 67
+    },
+    {
+      "index_hundredths": 764015,
+      "key": "202605",
+      "monthly_bp": 58
+    },
+    {
+      "index_hundredths": 765237,
+      "key": "202606",
+      "monthly_bp": 16
+    },
+    {
+      "index_hundredths": 765773,
+      "key": "202607",
+      "monthly_bp": 7
+    },
+    {
+      "index_hundredths": 763323,
+      "key": "202608",
+      "monthly_bp": -32
+    },
+    {
+      "index_hundredths": 769582,
+      "key": "202609",
+      "monthly_bp": 82
+    },
+    {
+      "index_hundredths": 770659,
+      "key": "202610",
+      "monthly_bp": 14
+    },
+    {
+      "index_hundredths": 773433,
+      "key": "202611",
+      "monthly_bp": 36
+    }
+  ],
+  "parent_sha256": null,
+  "retrieved_utc": "2027-01-01",
+  "schema": 1,
+  "sources": [
+    {
+      "bytes": 16658,
+      "sha256": "ff8f5afe3b3a8dfb3b08c845a4aa42782156ca1ea092920446e1cfaeafc82b20",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/all/variaveis/2266?localidades=N1%5Ball%5D"
+    },
+    {
+      "bytes": 3972,
+      "sha256": "ad1f8897e3b6dfb6e6fe20a0f996e9d235caf7e36fa3014febfd6c3ec073de37",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2018"
+    }
+  ]
+}
