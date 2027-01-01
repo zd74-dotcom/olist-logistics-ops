@@ -12,7 +12,7 @@
   --blue-soft: #dbeafe;
   --indigo: #4f46e5;
   --indigo-soft: #e0e7ff;
-  --amber: #d97706;
+  --amber: #b45309;
   --amber-soft: #fef3c7;
   --red: #dc2626;
   --red-soft: #fee2e2;
@@ -583,4 +583,19 @@ tbody tr:hover {
   flex-wrap: wrap;
   gap: 8px;
   border-top: 1px solid var(--border);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .topbar-inner { padding: 12px 14px 8px; flex-direction: column; align-items: stretch; }
+  .container { padding: 14px 12px 28px; }
+  .kpi-grid, .grid-2, .sim-grid, .sim-kpis { grid-template-columns: 1fr !important; }
+  .tab-bar { overflow-x: auto; flex-wrap: nowrap; }
 }

@@ -20,7 +20,7 @@ HUB_IDS = ["northeast_hub", "north_hub", "rj_crossdock", "south_hub"]
 
 HUB_LABELS = {
     "northeast_hub": "Northeast Regional Hub (Recife / Salvador)",
-    "north_hub": "North Regional Hub (Belem / Manaus Gateway)",
+    "north_hub": "North Regional Hub (Belém / Manaus Gateway)",
     "rj_crossdock": "SP → RJ Cross-Dock Express Corridor",
     "south_hub": "South Regional Hub (Curitiba / Porto Alegre)",
 }
@@ -90,9 +90,6 @@ def _compute_hub_benchmarks(clean_df: pd.DataFrame) -> Dict[str, Dict[str, Any]]
     intra_state_p25 = float(
         clean_df.loc[clean_df["is_interstate"] == False, "h3_carrier_days"].quantile(0.25)  # noqa: E712
     )
-    intra_ne = clean_df[
-        (clean_df["seller_region"] == "Southeast") == False  # noqa: E712
-    ]
     ne_intra = clean_df[
         (clean_df["seller_region"] == "Northeast") & (clean_df["customer_region"] == "Northeast")
     ]

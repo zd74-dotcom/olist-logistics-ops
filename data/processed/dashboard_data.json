@@ -60,8 +60,8 @@
     "peak_weekly_throughput": 2073,
     "mean_seller_utilization": 0.3927,
     "mean_carrier_utilization": 0.5303,
-    "mean_unshipped_backlog_ratio": 1.046,
-    "peak_unshipped_backlog_ratio": 20.0,
+    "mean_unshipped_backlog_ratio": 0.822,
+    "peak_unshipped_backlog_ratio": 1.575,
     "late_delivery_rate": 0.082,
     "late_delivery_count": 7792,
     "seller_late_rate": 0.0914,
@@ -4646,8 +4646,8 @@
         2326
       ],
       "unshipped_backlog_ratio": [
-        20.0,
-        0.926,
+        null,
+        null,
         0.992,
         0.849,
         0.752,
@@ -4735,8 +4735,8 @@
       ],
       "in_transit_backlog_ratio": [
         null,
-        7.889,
-        2.145,
+        null,
+        null,
         2.263,
         2.082,
         1.624,
@@ -4823,9 +4823,9 @@
       ],
       "mean_unshipped_wip": 901.3,
       "mean_in_transit_wip": 1932.3,
-      "mean_unshipped_backlog_ratio": 1.046,
-      "peak_unshipped_backlog_ratio": 20.0,
-      "mean_in_transit_backlog_ratio": 1.911
+      "mean_unshipped_backlog_ratio": 0.822,
+      "peak_unshipped_backlog_ratio": 1.575,
+      "mean_in_transit_backlog_ratio": 1.836
     },
     "defects": {
       "late_delivery_rate": [
@@ -5191,7 +5191,7 @@
       },
       "north_hub": {
         "id": "north_hub",
-        "label": "North Regional Hub (Belem / Manaus Gateway)",
+        "label": "North Regional Hub (Belém / Manaus Gateway)",
         "orders": 1491,
         "current_mean_carrier_days": 19.29,
         "current_median_carrier_days": 16.42,
@@ -5203,7 +5203,7 @@
       },
       "rj_crossdock": {
         "id": "rj_crossdock",
-        "label": "SP \u2192 RJ Cross-Dock Express Corridor",
+        "label": "SP → RJ Cross-Dock Express Corridor",
         "orders": 8060,
         "current_mean_carrier_days": 12.94,
         "current_median_carrier_days": 9.14,

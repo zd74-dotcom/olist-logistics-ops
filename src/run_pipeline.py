@@ -53,7 +53,7 @@ def _vendor_plotly(dashboard_dir: Path) -> None:
     if target.exists() and target.stat().st_size > 1_000_000:
         print(f"[vendor] Already exists: {target.name} ({target.stat().st_size / (1024*1024):.2f} MB)")
         return
-    # Dynamic fallback lookup via plotly package path
+    # Dynamic lookup via installed plotly package path
     import plotly
 
     alt = Path(plotly.__file__).resolve().parent / "package_data" / "plotly.min.js"

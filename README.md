@@ -10,15 +10,15 @@ An end-to-end **Logistics, Supply-Chain & Process Improvement** analytics projec
 
 | Metric | Baseline (As-Is) | Combined Redesign (A+B+C) | Delta / Impact |
 | :--- | ---: | ---: | ---: |
-| Mean Order-to-Delivery Cycle Time | **12.62 days** | **10.78 days** | **-1.84 days (-14.6%)** |
-| Late Delivery Rate (`actual > estimated`) | **8.20%** (`7,792` orders) | **4.32%** | **-3.88 pp (`3,686` orders eliminated)** |
-| Expected 1-Star Review Rate | **9.86%** | **8.06%** | **~1,707 1-star reviews avoided** |
-| Little's Law Avg Pipeline WIP (λ = 157.1/d) | **1,982 orders** | **1,692 orders** | **~289 orders freed** |
+| Mean Order-to-Delivery Cycle Time | **12.62 days** | **10.78 days** *(10.89–10.99 d SP→RJ sens.)* | **-1.84 days (-14.6%)** *(−12.9% to −13.7%)* |
+| Late Delivery Rate (`actual > estimated`) | **8.20%** (`7,792` orders) | **4.32%** | **-3.9 pp (-47.3% rel.; `3,686` orders saved)** |
+| Expected 1-Star Review Rate | **9.86%** | **8.06%** | **~1,707 1-star reviews avoided** *(obs. curve)* |
+| Little's Law Avg Pipeline WIP (λ = 157.1/d) | **1,982 orders** | **1,692 orders** | **~289 orders freed** *(2018 steady-state λ ≈ 225/d)* |
 | Late-Delivery 1-Star Risk Multiplier | **7.02×** | Late: `46.3%` vs. On-Time: `6.6%` | Delivery SLA is the #1 CX lever |
 
 - **3-Handoff Cycle Breakdown:** **H1 Payment Gateway** `9.7 h` (`3.2%`) · **H2 Seller / Warehouse** `2.85 d` (`22.6%`; `9.14%` tendered past `shipping_limit_date`) · **H3 Logistics Carrier** `9.36 d` (`74.2%`, dominant bottleneck).
 - **80/20 Pareto Concentration:** **8 of 27 states**, **15 of 74 product categories**, and **21 of 408 origin–destination corridors** drive **80%** of all late deliveries.
-- **Defect & Cancel Rate:** **8.20%** late delivery rate, **1.24%** canceled/unavailable rate (`625` canceled + `609` unavailable), and `53.3%` (`6.73 d`) NVA excess over benchmark flow.
+- **Volume-Guarded Backlog & Defects:** Unshipped seller backlog averages **0.82 weeks** (peak **1.58 weeks** across weeks with `≥ 100` shipments during the May 2018 truckers' strike), with **8.20%** late delivery, **1.24%** canceled/unavailable (`625` canceled + `609` unavailable), and `53.3%` (`6.73 d`) NVA excess.
 - **Browser Simulator Fidelity:** `835` micro-cohorts reproduce the exact `95,082`-order replay within **0.0002 days** cycle time and **0.087 percentage points** late delivery rate.
 
 ---
@@ -42,7 +42,7 @@ All 6 high-DPI analytical figures:
 5. [05_kpi_control_tower_trends.png](reports/figures/05_kpi_control_tower_trends.png) — 86-week throughput, utilization/backlog & defects
 6. [06_redesign_before_after.png](reports/figures/06_redesign_before_after.png) — Counterfactual lever comparison
 
-Full written findings and prioritized 0–30 / 30–90 / 90–180 day roadmap: [Executive Operations Report](reports/olist_operations_report.md).
+Full written findings, sensitivity analysis, Goodhart/scan-gaming guardrails, prioritized roadmap, and 2018 SPC Control Plan: [Executive Operations Report](reports/olist_operations_report.md).
 
 ---
 
@@ -70,11 +70,13 @@ olist-logistics-ops/
 │   ├── data/                 # dashboard_data.json & dashboard_data.js
 │   └── vendor/plotly.min.js  # Bundled offline Plotly.js (zero CDN dependency)
 ├── reports/
-│   ├── olist_operations_report.md
+│   ├── olist_operations_report.md  # Includes Sec. 7.1 sensitivity/guardrails & Sec. 9 2018 SPC
 │   └── figures/              # 01_*.png .. 06_*.png
 ├── tests/
 │   └── test_pipeline.py      # Unit, parity, & data-grain test suite
 ├── .gitignore
+├── .nojekyll                 # Clean GitHub Pages static serving
+├── index.html                # Root GitHub Pages redirect -> dashboard/
 ├── LICENSE
 ├── README.md
 └── requirements.txt
@@ -108,14 +110,14 @@ python3 -m http.server 8050 --directory dashboard
 
 ## Deliverables
 
-1. **Interactive 5-Tab Control Tower Dashboard ([dashboard/index.html](dashboard/index.html)):**
-   - **KPI Control Tower:** Weekly Throughput (Overall / Region / Top Categories), Utilization % & Unshipped Seller Backlog Ratio, Defect Rates (Late %, Cancel %, 1-Star %).
+1. **Interactive 5-Tab Control Tower Dashboard ([dashboard/index.html](dashboard/index.html)):** Live URL once GitHub Pages is enabled on `main` / `/ (root)`: `https://zd74-dotcom.github.io/olist-logistics-ops/`
+   - **KPI Control Tower:** Dynamic threshold-driven RAG cards, Weekly Throughput (Overall / Region / Top Categories), Utilization % & volume-guarded Unshipped Seller Backlog Ratio (`0.82 wks` avg / `1.58 wks` peak), Defect Rates (Late %, Cancel %, 1-Star %).
    - **Swimlane Process Map:** Clickable 4-lane SVG diagram (`Customer` → `Payment Gateway` → `Seller / Warehouse` → `Logistics Carrier`) with diamond SLA gates, drop-offs, Little's Law WIP, Cycle-Time NVA Decomposition, and the Late-Delivery-to-1-Star Cliff.
    - **NVA & Bottlenecks:** Boleto vs. Card approval delay, Seller SLA variance vs. downstream late rate, Top 20 Corridors bubble plot & sortable table.
-   - **Pareto Analysis (80/20):** States (Volume & Rate), Product Categories, Corridors, and 5×5 Macro-Region Transit Matrix heatmap.
+   - **Pareto Analysis (80/20):** States (Volume & Rate), Product Categories, Corridors, and 5×5 Macro-Region Transit Matrix heatmap (colorscale-corrected, WCAG AA & keyboard/ARIA accessible).
    - **Redesign & What-If Simulator:** Live interactive sliders (Boleto/Pix conversion, Seller SLA compliance, Hub reroute share) + regional hub toggles + scenario presets.
    - Fully offline self-contained: bundled `dashboard/vendor/plotly.min.js` and `dashboard/data/dashboard_data.js` (zero external CDN dependencies).
-2. **Executive Report:** [reports/olist_operations_report.md](reports/olist_operations_report.md)
+2. **Executive Report (with Sec. 7.1 Sensitivity/Guardrails & Sec. 9 2018 SPC Control Plan):** [reports/olist_operations_report.md](reports/olist_operations_report.md) — covers `SP → RJ` `4.5–6.5 d` cross-dock sensitivity, `1,350` negative-H2 scan-gaming guardrail, 1-star observational caveat, and 2018 `XmR` / `p-chart` limits.
 3. **Static Charts:** 6 high-DPI PNG figures under [reports/figures/](reports/figures/).
 
 ---

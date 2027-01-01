@@ -14,6 +14,14 @@
     purple: "#7C3AED",
   };
 
+  const RDYLGN_REV_SCALE = [
+    [0.0, "#059669"],
+    [0.25, "#34d399"],
+    [0.5, "#fef08a"],
+    [0.75, "#f97316"],
+    [1.0, "#dc2626"],
+  ];
+
   const PLOT_CONFIG = { responsive: true, displayModeBar: false };
 
   let DATA = null;
@@ -44,6 +52,20 @@
     return `${(Number(r || 0) * 100).toFixed(d)}%`;
   }
 
+  function escHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function ragClass(val, good, warn, higherBetter = true) {
+    if (higherBetter) return val >= good ? "teal" : (val >= warn ? "amber" : "red");
+    return val <= good ? "teal" : (val <= warn ? "amber" : "red");
+  }
+
   function baseLayout(overrides = {}) {
     return Object.assign(
       {
@@ -66,37 +88,37 @@
     const wk = DATA.weekly_kpis;
     const cards = [
       {
-        cls: "teal",
+        cls: ragClass(k.mean_weekly_throughput, 1000, 700, true),
         label: "Mean Weekly Throughput",
         val: `${fmtNum(k.mean_weekly_throughput, 0)} / wk`,
         sub: `Peak ${fmtInt(k.peak_weekly_throughput)} (${wk.throughput.peak_delivered_week})`,
       },
       {
-        cls: "blue",
+        cls: ragClass(k.mean_cycle_days, 11.0, 14.0, false),
         label: "Mean Cycle Time",
         val: `${fmtNum(k.mean_cycle_days, 2)} d`,
         sub: `Median ${fmtNum(k.median_cycle_days, 1)}d · P90 ${fmtNum(k.p90_cycle_days, 1)}d`,
       },
       {
-        cls: "amber",
+        cls: ragClass(k.mean_carrier_utilization, 0.70, 0.85, false),
         label: "Seller / Carrier Util.",
         val: `${fmtPct(k.mean_seller_utilization, 0)} / ${fmtPct(k.mean_carrier_utilization, 0)}`,
         sub: `Avg % of peak weekly capacity`,
       },
       {
-        cls: "amber",
+        cls: ragClass(k.mean_unshipped_backlog_ratio, 0.85, 1.10, false),
         label: "Unshipped Backlog Ratio",
         val: `${fmtNum(k.mean_unshipped_backlog_ratio, 2)} wks`,
         sub: `Peak ${fmtNum(k.peak_unshipped_backlog_ratio, 2)} wks (${fmtInt(wk.utilization.mean_unshipped_wip)} avg WIP)`,
       },
       {
-        cls: "red",
+        cls: ragClass(k.late_delivery_rate, 0.05, 0.08, false),
         label: "Late Delivery Rate",
         val: fmtPct(k.late_delivery_rate, 1),
         sub: `${fmtInt(k.late_delivery_count)} late · Cancel/Unavail ${fmtPct(k.cancellation_rate, 2)}`,
       },
       {
-        cls: "indigo",
+        cls: ragClass(k.one_star_risk_multiplier, 3.0, 5.0, false),
         label: "1-Star Review Risk",
         val: `${fmtNum(k.one_star_risk_multiplier, 2)}x`,
         sub: `Late ${fmtPct(k.one_star_rate_late, 1)} vs On-Time ${fmtPct(k.one_star_rate_ontime, 1)}`,
@@ -106,9 +128,9 @@
       .map(
         (c) => `
       <div class="kpi-card ${c.cls}">
-        <div class="kpi-label">${c.label}</div>
-        <div class="kpi-value">${c.val}</div>
-        <div class="kpi-sub">${c.sub}</div>
+        <div class="kpi-label">${escHtml(c.label)}</div>
+        <div class="kpi-value">${escHtml(c.val)}</div>
+        <div class="kpi-sub">${escHtml(c.sub)}</div>
       </div>`
       )
       .join("");
@@ -118,7 +140,6 @@
     const wk = DATA.weekly_kpis;
     const x = wk.weeks;
     let traces = [];
-    let layoutExtra = {};
 
     if (throughputMode === "overall") {
       traces = [
@@ -584,6 +605,7 @@
             size: raw.map((c) => Math.max(10, Math.sqrt(c.orders) * 0.34)),
             color: raw.map((c) => c.one_star_rate * 100),
             colorscale: "YlOrRd",
+            reversescale: true,
             showscale: true,
             colorbar: { title: "1★ %", thickness: 12 },
             line: { color: "#FFFFFF", width: 1 },
@@ -782,8 +804,8 @@
           texttemplate: "%{text}",
           textfont: { size: 11 },
           type: "heatmap",
-          colorscale: heatmapMetric === "days" ? "YlOrRd" : "RdYlGn_r",
-          reversescale: false,
+          colorscale: heatmapMetric === "days" ? "YlOrRd" : RDYLGN_REV_SCALE,
+          reversescale: heatmapMetric === "days",
           hovertemplate: "Origin: %{y}<br>Destination: %{x}<br>%{text}<extra></extra>",
         },
       ],
@@ -1075,20 +1097,49 @@
   }
 
   function wireControls() {
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-tab");
-        if (target === activeTab) return;
-        activeTab = target;
-        document.querySelectorAll(".tab-btn").forEach((b) => {
-          const isAct = b.getAttribute("data-tab") === target;
-          b.classList.toggle("active", isAct);
-          b.setAttribute("aria-selected", String(isAct));
-        });
-        document.querySelectorAll(".tab-panel").forEach((p) => {
-          p.classList.toggle("active", p.id === `tab-${target}`);
-        });
-        renderTab(target);
+    const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+    const activateTab = (btn, moveFocus = false) => {
+      const target = btn.getAttribute("data-tab");
+      if (target === activeTab && !moveFocus) return;
+      activeTab = target;
+      tabBtns.forEach((b) => {
+        const isAct = b === btn;
+        b.classList.toggle("active", isAct);
+        b.setAttribute("aria-selected", String(isAct));
+        b.setAttribute("tabindex", isAct ? "0" : "-1");
+      });
+      document.querySelectorAll(".tab-panel").forEach((p) => {
+        const isAct = p.id === `tab-${target}`;
+        p.classList.toggle("active", isAct);
+        p.setAttribute("aria-hidden", String(!isAct));
+      });
+      if (moveFocus) btn.focus();
+      renderTab(target);
+    };
+    tabBtns.forEach((btn, idx) => {
+      const target = btn.getAttribute("data-tab");
+      const panel = document.getElementById(`tab-${target}`);
+      if (!btn.id) btn.id = `tab-btn-${target}`;
+      btn.setAttribute("aria-controls", `tab-${target}`);
+      btn.setAttribute("tabindex", btn.classList.contains("active") ? "0" : "-1");
+      if (panel) {
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", btn.id);
+        panel.setAttribute("aria-hidden", String(!panel.classList.contains("active")));
+      }
+      btn.addEventListener("click", () => activateTab(btn, false));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const step = e.key === "ArrowRight" ? 1 : -1;
+          activateTab(tabBtns[(idx + step + tabBtns.length) % tabBtns.length], true);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          activateTab(tabBtns[0], true);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          activateTab(tabBtns[tabBtns.length - 1], true);
+        }
       });
     });
 
@@ -1147,8 +1198,10 @@
       });
     });
 
+    let resizeTimer = null;
     window.addEventListener("resize", () => {
-      renderTab(activeTab);
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => renderTab(activeTab), 120);
     });
   }
 

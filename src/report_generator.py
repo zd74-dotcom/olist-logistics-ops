@@ -108,7 +108,7 @@ Analyzing **{a['total_orders']:,} real marketplace orders** across **{a['unique_
 | Metric | Baseline (As-Is) | Combined Redesign (A+B+C) | Delta / Impact |
 | --- | ---: | ---: | ---: |
 | Mean Order-to-Delivery Cycle Time | {base['mean_cycle_days']:.2f} days | {comb['mean_cycle_days']:.2f} days | -{comb['mean_days_saved']:.2f} days (-{_pct(comb['cycle_reduction_pct'])}) |
-| Late Delivery Rate (Actual > Est.) | {_pct(base['late_delivery_rate'])} | {_pct(comb['late_delivery_rate'])} | {_pct(comb['late_delivery_rate'] - base['late_delivery_rate'])} ({comb['late_orders_eliminated']:,} orders saved) |
+| Late Delivery Rate (Actual > Est.) | {_pct(base['late_delivery_rate'])} | {_pct(comb['late_delivery_rate'])} | {(comb['late_delivery_rate'] - base['late_delivery_rate']) * 100:.1f} pp (-{_pct(comb['late_reduction_pct'])} rel.; {comb['late_orders_eliminated']:,} orders saved) |
 | Expected 1-Star Review Rate | {_pct(base['expected_one_star_rate'])} | {_pct(comb['expected_one_star_rate'])} | ~{comb['expected_one_star_avoided']:,.0f} 1-star reviews avoided |
 | Little's Law Avg Pipeline WIP | {ho['total']['littles_law_total_wip']:,.0f} orders | {ho['total']['littles_law_total_wip'] - comb['wip_freed_orders']:,.0f} orders | {comb['wip_freed_orders']:,.0f} orders freed |
 | Late Delivery 1-Star Multiplier | **{kpi['one_star_risk_multiplier']:.2f}x** | Late: {_pct(kpi['one_star_rate_late'])} vs On-Time: {_pct(kpi['one_star_rate_ontime'])} | Delivery SLA is the #1 CX lever |
@@ -211,7 +211,7 @@ Intra-state shipments represent **{_pct(corr['intra_vs_interstate'][0]['share'])
 Over the **{wk['active_window']['num_weeks']}-week** active window (`{wk['active_window']['start']}` to `{wk['active_window']['end']}`):
 - **Throughput:** Mean **{wk['throughput']['mean_weekly_delivered']:,.1f}** fulfilled orders/week; peak **{wk['throughput']['peak_weekly_delivered']:,}** orders/week (`{wk['throughput']['peak_delivered_week']}`).
 - **Utilization (vs. Peak Capacity):** Sellers average **{_pct(wk['utilization']['mean_seller_util_peak'])}** utilization (peak {wk['throughput']['peak_weekly_shipped']:,}/wk); carriers average **{_pct(wk['utilization']['mean_carrier_util_peak'])}** utilization.
-- **Backlog Ratio (Unshipped Seller WIP / Weekly Shipped):** Averages **{wk['utilization']['mean_unshipped_backlog_ratio']:.2f} weeks** of backlog (peak **{wk['utilization']['peak_unshipped_backlog_ratio']:.2f} weeks**; avg **{wk['utilization']['mean_unshipped_wip']:,.0f}** unshipped orders waiting in warehouse queue).
+- **Backlog Ratio (Unshipped Seller WIP / Weekly Shipped):** Averages **{wk['utilization']['mean_unshipped_backlog_ratio']:.2f} weeks** of backlog (peak **{wk['utilization']['peak_unshipped_backlog_ratio']:.2f} weeks** across weeks with ≥100 shipments; avg **{wk['utilization']['mean_unshipped_wip']:,.0f}** unshipped orders waiting in warehouse queue).
 - **Defect Rates:** Late delivery rate **{_pct(kpi['late_delivery_rate'])}** ({kpi['late_delivery_count']:,} orders) · Cancellation/unavailable rate **{_pct(kpi['cancellation_rate'], 2)}** ({kpi['canceled_count']:,} canceled + {kpi['unavailable_count']:,} unavailable) · 1-star review rate **{_pct(kpi['one_star_rate_overall'])}** (jumping from **{_pct(kpi['one_star_rate_ontime'])}** on-time to **{_pct(kpi['one_star_rate_late'])}** late — a **{kpi['one_star_risk_multiplier']:.2f}x** risk multiplier).
 
 ![KPI Control Tower Trends](figures/05_kpi_control_tower_trends.png)
@@ -236,6 +236,12 @@ Every scenario is replayed **order-by-order across all {rd['simulation_cohort_or
 
 *Interactive Browser Simulator Parity:* Micro-cohort aggregation ({rd['simulator_parity']['micro_cohort_count']} buckets) reproduces the exact {rd['simulation_cohort_orders']:,}-order combined replay within **{rd['simulator_parity']['cycle_days_abs_diff']:.4f} days** cycle time and **{rd['simulator_parity']['late_rate_abs_diff_pp']:.3f} percentage points** late delivery rate.
 
+### 7.1 Sensitivity Analysis, Causal Caveats & Operational Guardrails
+- **SP → RJ Cross-Dock Realism Check (`4.5–6.5 d` vs. `2.23 d` Floor):** Applying the intra-RJ median (`2.23 d`) to 430 km interstate SP → RJ shipments is an aspirational forward-stocking floor. Under a realistic **`4.5–6.5 d`** cross-dock transit range, combined A+B+C still delivers **`10.89–10.99 d` mean cycle (`−1.62 d to −1.73 d`, `−12.9% to −13.7%`)**.
+- **1-Star Review Observational Caveat:** `~1,707` 1-star reviews avoided uses a monotone observational curve (`n = 94,443`) without causal A/B identification or CIs — run a 30-day pilot corridor test before committing regional DC capex.
+- **Goodhart's Law / Churn / Promise-Padding Guardrails:** `1,350` excluded negative-H2 rows (`1.40%`) indicate early label-scan gaming (enforce carrier-confirmed intake scans); segment seller penalties by SKU uniqueness/GMV (`Top 5% = 47.9%` late); monitor checkout conversion alongside the `+11.13 d` promise buffer.
+- **2018 Quasi-Steady-State Little's Law Note:** Full-window throughput (`λ = 157.1/d`) spans a `3.2×` 2017–2018 ramp; 2018 active weeks average `1,576.5 orders/wk` (`λ ≈ 225.2/d`).
+
 ![Redesign Before and After](figures/06_redesign_before_after.png)
 
 ---
@@ -243,9 +249,25 @@ Every scenario is replayed **order-by-order across all {rd['simulation_cohort_or
 ## 8. Prioritized Implementation Roadmap
 
 1. **Immediate (0–30 Days) — Boleto → Pix / Instant Settlement Incentives:** Offer small instant-payment discounts or checkout nudges targeting `boleto` orders (~{next((p['order_share']*100 for p in pay if p['payment_type']=='boleto'), 0):.1f}% of volume) to eliminate multi-day pre-pick approval latency without capex.
-2. **Near-Term (30–90 Days) — Automated Seller SLA Tail-Shifting:** Focus account management and automated dispatch reminders on the top 10–20% of sellers generating the majority of late handoffs past `shipping_limit_date`. Introduce penalty/ranking tiers linked to on-time tender compliance.
+2. **Near-Term (30–90 Days) — Automated Seller SLA Tail-Shifting:** Focus account management and automated dispatch reminders on the top 10–20% of sellers generating the majority of late handoffs past `shipping_limit_date`. Introduce penalty/ranking tiers linked to on-time tender compliance *(with carrier-confirmed scan gate & unique-SKU churn guardrails)*.
 3. **Medium-Term (90–180 Days) — SP → RJ Cross-Dock & Regional Forward Stocking:** Prioritize **SP → RJ** (the highest-volume bottleneck corridor) for dedicated daily cross-dock consolidation, followed by forward-stocking fast-moving SKUs in top Pareto categories into **Northeast** and **South** regional fulfillment hubs.
 4. **Ongoing Governance — Control Tower Cadence:** Track weekly unshipped backlog ratio, utilization headroom ahead of Q4/Black Friday peaks, and corridor-level P90 transit against dynamically calibrated `order_estimated_delivery_date` promises.
+
+---
+
+## 9. DMAIC Control Phase — 2018 SPC Limits & Control Plan
+
+- **Unshipped Backlog Ratio (`XmR`, 34 active 2018 wks):** `CL = 0.841 wks`, `LCL = 0.230`, `UCL = 1.452 wks` (`2` signals: `2018-05-28` `1.575 wks` truckers' strike, `2018-07-09` `1.461 wks`).
+- **Late Delivery Rate (`p-chart`, 2018 `n = 53,613`):** `p-bar = 10.18%` (`27 / 34` weeks outside `±3σ`, peaking at `22.4%` during Mar–Apr Correios disruption).
+- **1-Star Review Rate (`p-chart`, 2018 `n = 53,613`):** `p-bar = 11.00%` (`18 / 34` weeks outside `±3σ`, peaking at `18.5%`).
+
+| KPI / Guardrail | Target | Yellow / Red Trigger | SPC Rule | Owner (R) / (A) | Escalation Playbook |
+| :--- | :---: | :---: | :--- | :--- | :--- |
+| **Unshipped Backlog Ratio** | `≤ 0.85 wks` | `1.1–1.45` / `> 1.45` | Weekly `XmR` | Seller Ops / MP Dir | Throttle promos on lagging sellers. |
+| **Late Delivery Rate** | `≤ 5.0%` | `5.1–8.0%` / `> 8.0%` | Variable-`n` `p-chart` | Logistics Mgr / COO | Reallocate volume off failing carriers. |
+| **Negative-H2 Scan Rate** | `≤ 0.2%` | `0.21–0.5%` / `> 0.5%` | Anomaly Alert Gate | Data Eng / Fraud Ops | Audit early label-scan gaming. |
+| **1-Star Review Rate** | `≤ 8.0%` | `8.1–10.0%` / `> 10.0%` | Variable-`n` `p-chart` | CX Lead / VP Ops | Correlate vs. `SP→RJ` & NE P90 transit. |
+| **Checkout Conversion** | `≥ Baseline` | `−0.5 pp` / `−1.0 pp` | Weekly Trend | Product Mgr / Growth | Guard against promise-padding. |
 """
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
