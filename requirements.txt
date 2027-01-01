@@ -1,0 +1,6 @@
+pandas>=1.4.4
+numpy>=1.21.0
+scipy>=1.9.0
+matplotlib>=3.5.0
+plotly>=5.9.0
+requests>=2.27.0

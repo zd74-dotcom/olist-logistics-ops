@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olist Logistics &amp; Operations Control Tower</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="vendor/plotly.min.js"></script>
+  <script src="data/dashboard_data.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">OL</div>
+        <div>
+          <h1>Olist Logistics &amp; Operations Control Tower</h1>
+          <p class="subtitle" id="header-subtitle">Brazilian E-Commerce Marketplace Fulfillment · Loading dataset…</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill pill-slate" id="pill-orders">— orders</span>
+        <span class="pill pill-teal" id="pill-window">Active Window</span>
+      </div>
+    </div>
+    <nav class="tab-bar" role="tablist" aria-label="Control Tower Views">
+      <button class="tab-btn active" data-tab="kpis" role="tab" aria-selected="true">KPI Control Tower</button>
+      <button class="tab-btn" data-tab="swimlane" role="tab" aria-selected="false">Swimlane Process Map</button>
+      <button class="tab-btn" data-tab="bottlenecks" role="tab" aria-selected="false">NVA &amp; Bottlenecks</button>
+      <button class="tab-btn" data-tab="pareto" role="tab" aria-selected="false">Pareto Analysis (80/20)</button>
+      <button class="tab-btn" data-tab="redesign" role="tab" aria-selected="false">Redesign &amp; What-If Simulator</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: KPI CONTROL TOWER -->
+    <section id="tab-kpis" class="tab-panel active">
+      <div class="kpi-grid" id="exec-kpi-grid"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Throughput: Orders Fulfilled per Week</h2>
+            <p class="card-desc">Weekly delivered volume across the active operational window (Jan 2017 – Aug 2018)</p>
+          </div>
+          <div class="segmented" id="throughput-mode">
+            <button class="seg-btn active" data-mode="overall">Overall</button>
+            <button class="seg-btn" data-mode="region">By Region</button>
+            <button class="seg-btn" data-mode="category">By Top Categories</button>
+          </div>
+        </div>
+        <div id="chart-throughput" class="chart-box"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Utilization &amp; Unshipped Backlog Ratio</h2>
+              <p class="card-desc">Weekly shipped/delivered volume vs. peak capacity and seller WIP backlog (weeks)</p>
+            </div>
+          </div>
+          <div id="chart-utilization" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Defect Rates Over Time</h2>
+              <p class="card-desc">Late delivery (actual &gt; estimated), cancellation/unavailable, and 1-star review rates</p>
+            </div>
+          </div>
+          <div id="chart-defects" class="chart-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SWIMLANE PROCESS MAP -->
+    <section id="tab-swimlane" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>4-Lane Swimlane Process Map (Exact Timestamp Handoffs)</h2>
+            <p class="card-desc">Click any lane to inspect flow volume, SLA gates, NVA bottlenecks, and Little's Law WIP</p>
+          </div>
+          <span class="pill pill-amber" id="swimlane-nva-pill">NVA Share</span>
+        </div>
+        <div class="svg-wrap" id="swimlane-svg-container"></div>
+        <div class="lane-inspector" id="lane-inspector"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>3-Handoff Cycle Time &amp; NVA Decomposition</h2>
+              <p class="card-desc">Core benchmark flow vs. excess waiting / SLA overrun (days) + P90 tail</p>
+            </div>
+          </div>
+          <div id="chart-cycle-decomp" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Delivery Delay vs. 1-Star Review Cliff</h2>
+              <p class="card-desc">Empirical share of 1-star reviews by days early/late vs. estimated delivery date</p>
+            </div>
+          </div>
+          <div id="chart-delay-cliff" class="chart-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NVA & BOTTLENECKS -->
+    <section id="tab-bottlenecks" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Payment Gateway Latency (Boleto vs. Cards)</h2>
+              <p class="card-desc">Mean vs. P90 approval hours and share of total payment waiting hours</p>
+            </div>
+          </div>
+          <div id="chart-payment" class="chart-box"></div>
+          <div class="table-wrap" id="table-payment"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Seller Handoff vs. shipping_limit_date</h2>
+              <p class="card-desc">Order volume distribution by tender variance and downstream late delivery rate</p>
+            </div>
+          </div>
+          <div id="chart-seller-buckets" class="chart-box"></div>
+          <div class="callout-grid" id="seller-risk-summary"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Top 20 High-Volume Shipping Corridors (Seller → Customer)</h2>
+            <p class="card-desc">Click column headers to sort by volume, mean/P90 carrier transit, late rate, or 1-star rate</p>
+          </div>
+        </div>
+        <div class="grid-2" style="align-items: start;">
+          <div id="chart-corridors-scatter" class="chart-box" style="height: 390px;"></div>
+          <div class="table-wrap scroll-table" id="table-corridors"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PARETO ANALYSIS -->
+    <section id="tab-pareto" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 id="pareto-title">80/20 Pareto Analysis: Late Deliveries Concentration</h2>
+            <p class="card-desc" id="pareto-desc">Identify the vital few states, categories, and corridors driving 80% of late deliveries</p>
+          </div>
+          <div class="segmented" id="pareto-mode">
+            <button class="seg-btn active" data-mode="states">States (Late Vol)</button>
+            <button class="seg-btn" data-mode="states_rate">States (Late Rate)</button>
+            <button class="seg-btn" data-mode="categories">Categories</button>
+            <button class="seg-btn" data-mode="corridors">Corridors</button>
+          </div>
+        </div>
+        <div class="badge-row" id="pareto-badges"></div>
+        <div id="chart-pareto" class="chart-box" style="height: 410px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>5×5 Macro-Region Origin → Destination Transit Matrix</h2>
+            <p class="card-desc">Mean carrier transit days across IBGE regions (Southeast origin dominates long-haul volume)</p>
+          </div>
+          <div class="segmented" id="heatmap-metric">
+            <button class="seg-btn active" data-metric="days">Carrier Transit (Days)</button>
+            <button class="seg-btn" data-metric="late">Late Delivery Rate (%)</button>
+          </div>
+        </div>
+        <div id="chart-region-heatmap" class="chart-box" style="height: 390px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: REDESIGN & WHAT-IF SIMULATOR -->
+    <section id="tab-redesign" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Counterfactual Process Redesign Simulator</h2>
+            <p class="card-desc" id="sim-parity-note">Live replay over micro-cohorts calibrated to exact 95k-order simulation</p>
+          </div>
+          <div class="preset-row" id="preset-buttons">
+            <button class="preset-btn" data-preset="baseline">Baseline</button>
+            <button class="preset-btn" data-preset="payment_only">Boleto / Pix</button>
+            <button class="preset-btn" data-preset="seller_sla_only">Seller SLA</button>
+            <button class="preset-btn" data-preset="regional_hubs_only">Regional Hubs</button>
+            <button class="preset-btn active" data-preset="combined_target">Combined Target</button>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <div class="slider-group">
+            <label for="slider-boleto">
+              <span>Lever A: Instant Boleto / Pix Adoption</span>
+              <strong id="val-boleto">80%</strong>
+            </label>
+            <input type="range" id="slider-boleto" min="0" max="100" step="5" value="80" />
+            <small>Converts boleto wait above credit-card median to instant clearing</small>
+          </div>
+
+          <div class="slider-group">
+            <label for="slider-seller">
+              <span>Lever B: Seller SLA Tail Compliance</span>
+              <strong id="val-seller">75%</strong>
+            </label>
+            <input type="range" id="slider-seller" min="0" max="100" step="5" value="75" />
+            <small>Eliminates % of seller overrun past <code>shipping_limit_date</code></small>
+          </div>
+
+          <div class="slider-group">
+            <label for="slider-hub">
+              <span>Lever C: Regional Hub Reroute Share</span>
+              <strong id="val-hub">60%</strong>
+            </label>
+            <input type="range" id="slider-hub" min="0" max="100" step="5" value="60" />
+            <small>Share of eligible orders shifted to regional hub transit benchmark</small>
+          </div>
+        </div>
+
+        <div class="hub-toggles" id="hub-toggles"></div>
+      </div>
+
+      <div class="kpi-grid kpi-grid-5" id="sim-kpi-grid"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Cycle-Time Savings Waterfall (Baseline → Simulated)</h2>
+              <p class="card-desc">Incremental days saved from each operational lever</p>
+            </div>
+          </div>
+          <div id="chart-sim-waterfall" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Scenario Comparison: Late Rate &amp; Expected 1-Star Rate</h2>
+              <p class="card-desc">Live simulated state compared against precomputed benchmark scenarios</p>
+            </div>
+          </div>
+          <div id="chart-sim-compare" class="chart-box"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Source: Real Brazilian E-Commerce Public Dataset by Olist (~99,441 marketplace orders). Offline self-contained control tower powered by Plotly.js.</span>
+    <span id="footer-audit"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
