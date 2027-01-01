@@ -3,7 +3,7 @@
 Models three operational levers on the real order-level clean delivered cohort:
   1. Payment Modernization: converting asynchronous boleto approval wait to credit-card median.
   2. Seller SLA Tail-Shifting: eliminating a share of seller overrun past shipping_limit_date.
-  3. Regional Hub Rerouting: rerouting high-delay Southeast-origin corridors to regional hubs.
+  3. Transit: shortening time above benchmark for geographically eligible orders.
 
 Also builds a compact micro-cohort table so the browser dashboard can replay
 arbitrary slider combinations instantaneously with high fidelity.
@@ -15,6 +15,8 @@ from typing import Any, Dict, List, Tuple
 
 import numpy as np
 import pandas as pd
+
+from src.route_analysis import analyze_route
 
 HUB_IDS = ["northeast_hub", "north_hub", "rj_crossdock", "south_hub"]
 
@@ -197,16 +199,21 @@ def simulate_scenario(
     sim_df: pd.DataFrame,
     curve: Dict[str, Any],
     daily_lambda: float,
-    boleto_adoption: float,
+    boleto_excess_reduction: float,
     seller_tail_reduction: float,
     active_hubs: List[str],
-    hub_reroute_share: float,
+    hub_excess_reduction: float,
 ) -> Dict[str, Any]:
     """Replay a counterfactual lever configuration across every order in sim_df."""
-    delta_h1 = boleto_adoption * sim_df["boleto_excess"].values
+    if not all(0 <= value <= 1 for value in
+               (boleto_excess_reduction, seller_tail_reduction, hub_excess_reduction)):
+        raise ValueError("Stage reductions must be fractions between 0 and 1")
+    if not set(active_hubs) <= set(HUB_IDS):
+        raise ValueError("Select a known geographic corridor")
+    delta_h1 = boleto_excess_reduction * sim_df["boleto_excess"].values
     delta_h2 = seller_tail_reduction * sim_df["seller_excess"].values
     in_hub = sim_df["hub_zone"].isin(active_hubs).values
-    delta_h3 = np.where(in_hub, hub_reroute_share * sim_df["hub_excess"].values, 0.0)
+    delta_h3 = np.where(in_hub, hub_excess_reduction * sim_df["hub_excess"].values, 0.0)
 
     new_h1 = np.maximum(0.0, sim_df["h1_payment_days"].values - delta_h1)
     new_h2 = np.maximum(0.0, sim_df["h2_seller_days"].values - delta_h2)
@@ -219,6 +226,10 @@ def simulate_scenario(
 
     base_late = base_delay > 0
     new_late = new_delay > 0
+    due_day_end = sim_df.order_estimated_delivery_date.dt.normalize() + pd.Timedelta(days=1)
+    new_delivery = sim_df.order_delivered_customer_date - pd.to_timedelta(
+        delta_h1 + delta_h2 + delta_h3, unit="D")
+    calendar_count = int(new_delivery.ge(due_day_end).sum())
     n_orders = len(sim_df)
 
     # Calibrated 1-star probability using empirical monotone curve
@@ -260,10 +271,10 @@ def simulate_scenario(
 
     return {
         "params": {
-            "boleto_adoption": round(boleto_adoption, 3),
+            "boleto_excess_reduction": round(boleto_excess_reduction, 3),
             "seller_tail_reduction": round(seller_tail_reduction, 3),
             "active_hubs": list(active_hubs),
-            "hub_reroute_share": round(hub_reroute_share, 3),
+            "hub_excess_reduction": round(hub_excess_reduction, 3),
         },
         "orders_simulated": int(n_orders),
         "mean_h1_days": round(float(new_h1.mean()), 4),
@@ -279,6 +290,8 @@ def simulate_scenario(
         "cycle_reduction_pct": round(days_saved / max(base_mean_tot, 1e-9), 4),
         "late_delivery_rate": round(float(new_late.mean()), 4),
         "late_delivery_count": new_late_count,
+        "calendar_late_count": calendar_count,
+        "calendar_late_rate": round(calendar_count / n_orders, 6),
         "late_orders_eliminated": int(late_eliminated),
         "late_reduction_pct": round(late_eliminated / max(base_late_count, 1), 4),
         "expected_one_star_rate": round(float(new_p1.mean()), 4),
@@ -342,10 +355,10 @@ def replay_from_micro_cohorts(
     cohorts: List[Dict[str, Any]],
     curve: Dict[str, Any],
     daily_lambda: float,
-    boleto_adoption: float,
+    boleto_excess_reduction: float,
     seller_tail_reduction: float,
     active_hubs: List[str],
-    hub_reroute_share: float,
+    hub_excess_reduction: float,
 ) -> Dict[str, float]:
     """Python mirror of the browser JS cohort simulator (used to test fidelity)."""
     hub_set = set(active_hubs)
@@ -359,9 +372,9 @@ def replay_from_micro_cohorts(
 
     for c in cohorts:
         n = c["n"]
-        dh1 = boleto_adoption * c["be"]
+        dh1 = boleto_excess_reduction * c["be"]
         dh2 = seller_tail_reduction * c["se"]
-        dh3 = hub_reroute_share * c["he"] if c["z"] in hub_set else 0.0
+        dh3 = hub_excess_reduction * c["he"] if c["z"] in hub_set else 0.0
         b_tot = c["h1"] + c["h2"] + c["h3"]
         n_tot = max(0.0, c["h1"] - dh1) + max(0.0, c["h2"] - dh2) + max(0.0, c["h3"] - dh3)
         b_dy = c["dy"]
@@ -401,11 +414,11 @@ def run_redesign_simulations(df: pd.DataFrame, daily_lambda: float) -> Dict[str,
 
     scenario_specs: List[Tuple[str, str, float, float, List[str], float]] = [
         ("baseline", "Current Baseline (As-Is)", 0.0, 0.0, [], 0.0),
-        ("payment_only", "Lever A: Instant Boleto / Pix (80%)", 0.80, 0.0, [], 0.0),
-        ("seller_sla_only", "Lever B: Seller SLA Tail-Shift (75%)", 0.0, 0.75, [], 0.0),
+        ("payment_only", "Boleto excess reduced by 80%", 0.80, 0.0, [], 0.0),
+        ("seller_sla_only", "Seller overrun reduced by 75%", 0.0, 0.75, [], 0.0),
         (
             "regional_hubs_only",
-            "Lever C: Regional Hub Rerouting (60%)",
+            "Excess transit reduced by 60%",
             0.0,
             0.0,
             list(HUB_IDS),
@@ -413,7 +426,7 @@ def run_redesign_simulations(df: pd.DataFrame, daily_lambda: float) -> Dict[str,
         ),
         (
             "combined_target",
-            "Combined Future State (A+B+C)",
+            "Combined assumptions",
             0.80,
             0.75,
             list(HUB_IDS),
@@ -442,6 +455,7 @@ def run_redesign_simulations(df: pd.DataFrame, daily_lambda: float) -> Dict[str,
     }
 
     return {
+        "route": analyze_route(sim_df, hub_benchmarks, combined_exact),
         "simulation_cohort_orders": int(len(sim_df)),
         "daily_throughput_lambda": round(float(daily_lambda), 2),
         "credit_card_median_days": round(cc_median_days, 4),

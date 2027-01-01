@@ -50,9 +50,6 @@ def _sanitize_json(obj: Any) -> Any:
 def _vendor_plotly(dashboard_dir: Path) -> None:
     target = dashboard_dir / "vendor" / "plotly.min.js"
     target.parent.mkdir(parents=True, exist_ok=True)
-    if target.exists() and target.stat().st_size > 1_000_000:
-        print(f"[vendor] Already exists: {target.name} ({target.stat().st_size / (1024*1024):.2f} MB)")
-        return
     # Dynamic lookup via installed plotly package path
     import plotly
 
@@ -129,16 +126,19 @@ def run_pipeline(skip_download: bool = False) -> None:
         f"(H1 {sw['h1_payment']['mean_hours']:.1f}h / H2 {sw['h2_seller']['mean']:.2f}d / H3 {sw['h3_carrier']['mean']:.2f}d)"
     )
     print(f"Seller SLA Late Rate:    {k['seller_late_rate']*100:.2f}%")
-    print(f"Late Delivery Rate:      {k['late_delivery_rate']*100:.2f}% ({k['late_delivery_count']:,} orders)")
+    print(f"Timestamp Late Rate:      {k['late_delivery_rate']*100:.2f}% ({k['late_delivery_count']:,} orders)")
+    route = dashboard_data["redesign"]["route"]
+    print(f"Calendar late rate:      {route['calendar']['national']['late_rate']:.2%}")
+    print(f"Late SP to RJ orders with timely seller handoff (calendar): {route['calendar']['lane']['met_share']:.2%}")
     print(f"Cancel/Unavail Rate:     {k['cancellation_rate']*100:.2f}%")
     print(
         f"1-Star Review Risk:      {k['one_star_rate_ontime']*100:.1f}% on-time vs "
         f"{k['one_star_rate_late']*100:.1f}% late ({k['one_star_risk_multiplier']:.2f}x)"
     )
     print(
-        f"Combined Redesign:       {comb['mean_cycle_days']:.2f}d (-{comb['cycle_reduction_pct']*100:.1f}%) | "
-        f"Late {comb['late_delivery_rate']*100:.2f}% ({comb['late_orders_eliminated']:,} eliminated) | "
-        f"~{comb['expected_one_star_avoided']:,.0f} 1-star avoided | WIP freed {comb['wip_freed_orders']:,.0f}"
+        f"Combined model:       {comb['mean_cycle_days']:.2f}d (-{comb['cycle_reduction_pct']*100:.1f}%) | "
+        f"Late {comb['late_delivery_rate']*100:.2f}% ({comb['late_orders_eliminated']:,} fewer modeled) | "
+        f"~{comb['expected_one_star_avoided']:,.0f} fewer associated one-star ratings | WIP change {comb['wip_freed_orders']:,.0f}"
     )
     print(
         f"Micro-cohort Parity:     {par['cycle_days_abs_diff']:.4f}d diff | "

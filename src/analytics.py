@@ -128,7 +128,7 @@ def _compute_weekly_kpis(df: pd.DataFrame) -> Dict[str, Any]:
 
     # Exact end-of-week WIP & Backlog Ratios
     # Unshipped seller backlog: approved <= week_end AND (carrier_date is null OR carrier_date > week_end)
-    # excluding orders already canceled/unavailable (and not waiting past order_estimated_delivery_date? No, exclude canceled/unavailable).
+    # Exclude orders ultimately marked canceled or unavailable.
     eligible_seller = df[df["order_approved_at"].notna() & (~df["is_canceled_or_unavailable"])].copy()
     approved_ns = eligible_seller["order_approved_at"].values.astype("datetime64[s]").astype(np.int64)
     carrier_vals = eligible_seller["order_delivered_carrier_date"]

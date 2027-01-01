@@ -426,7 +426,7 @@ def _chart_06_redesign_before_after(data: Dict[str, Any], out_path: Path) -> Non
     scens = [rd["scenarios"][k] for k in order]
     short_labels = [
         "Baseline\n(As-Is)",
-        "Lever A\nBoleto/Pix",
+        "Lever A\nPayment",
         "Lever B\nSeller SLA",
         "Lever C\nReg. Hubs",
         "Combined\n(A+B+C)",
@@ -491,14 +491,14 @@ def _chart_06_redesign_before_after(data: Dict[str, Any], out_path: Path) -> Non
     ax2.set_xticks(x)
     ax2.set_xticklabels(short_labels, fontsize=8.4)
     ax2.set_ylabel("Rate (%)")
-    ax2.set_title("Projected Quality Gains: Late Deliveries & 1-Star Reviews")
+    ax2.set_title("Modeled delivery and associated review rates")
     ax2.set_ylim(0, max(max(late_pct), max(one_star_pct)) * 1.26)
     ax2.legend(loc="upper right", fontsize=8.3)
     ax2.grid(axis="x", visible=False)
 
     comb = rd["scenarios"]["combined_target"]
     fig.suptitle(
-        f"Process Redesign Model: {comb['late_orders_eliminated']:,} Late Orders Eliminated & ~{comb['expected_one_star_avoided']:,.0f} 1-Star Reviews Avoided",
+        f"Modeled scenarios · {comb['late_orders_eliminated']:,} fewer timestamp-late deliveries under combined assumptions",
         fontsize=12.8,
         fontweight="bold",
         color=SLATE,
