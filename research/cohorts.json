@@ -1,0 +1,248 @@
+{
+  "2016": {
+    "cases": [
+      {
+        "calendar": 0,
+        "days": 4.5,
+        "share": 30,
+        "timestamp": 0
+      },
+      {
+        "calendar": 0,
+        "days": 5.5,
+        "share": 30,
+        "timestamp": 0
+      },
+      {
+        "calendar": 0,
+        "days": 6.5,
+        "share": 30,
+        "timestamp": 0
+      },
+      {
+        "calendar": 0,
+        "days": 4.5,
+        "share": 60,
+        "timestamp": 0
+      },
+      {
+        "calendar": 0,
+        "days": 5.5,
+        "share": 60,
+        "timestamp": 0
+      },
+      {
+        "calendar": 0,
+        "days": 6.5,
+        "share": 60,
+        "timestamp": 0
+      }
+    ],
+    "orders": 17
+  },
+  "2017": {
+    "cases": [
+      {
+        "calendar": 189,
+        "days": 4.5,
+        "share": 30,
+        "timestamp": 193
+      },
+      {
+        "calendar": 178,
+        "days": 5.5,
+        "share": 30,
+        "timestamp": 182
+      },
+      {
+        "calendar": 167,
+        "days": 6.5,
+        "share": 30,
+        "timestamp": 165
+      },
+      {
+        "calendar": 385,
+        "days": 4.5,
+        "share": 60,
+        "timestamp": 415
+      },
+      {
+        "calendar": 372,
+        "days": 5.5,
+        "share": 60,
+        "timestamp": 401
+      },
+      {
+        "calendar": 359,
+        "days": 6.5,
+        "share": 60,
+        "timestamp": 384
+      }
+    ],
+    "orders": 3951
+  },
+  "2017 Jan–Jul": {
+    "cases": [
+      {
+        "calendar": 23,
+        "days": 4.5,
+        "share": 30,
+        "timestamp": 27
+      },
+      {
+        "calendar": 18,
+        "days": 5.5,
+        "share": 30,
+        "timestamp": 26
+      },
+      {
+        "calendar": 17,
+        "days": 6.5,
+        "share": 30,
+        "timestamp": 25
+      },
+      {
+        "calendar": 42,
+        "days": 4.5,
+        "share": 60,
+        "timestamp": 51
+      },
+      {
+        "calendar": 39,
+        "days": 5.5,
+        "share": 60,
+        "timestamp": 50
+      },
+      {
+        "calendar": 38,
+        "days": 6.5,
+        "share": 60,
+        "timestamp": 49
+      }
+    ],
+    "orders": 1567
+  },
+  "2018": {
+    "cases": [
+      {
+        "calendar": 226,
+        "days": 4.5,
+        "share": 30,
+        "timestamp": 239
+      },
+      {
+        "calendar": 204,
+        "days": 5.5,
+        "share": 30,
+        "timestamp": 226
+      },
+      {
+        "calendar": 192,
+        "days": 6.5,
+        "share": 30,
+        "timestamp": 213
+      },
+      {
+        "calendar": 507,
+        "days": 4.5,
+        "share": 60,
+        "timestamp": 541
+      },
+      {
+        "calendar": 494,
+        "days": 5.5,
+        "share": 60,
+        "timestamp": 516
+      },
+      {
+        "calendar": 471,
+        "days": 6.5,
+        "share": 60,
+        "timestamp": 490
+      }
+    ],
+    "orders": 3987
+  },
+  "2018 Jan–Jul": {
+    "cases": [
+      {
+        "calendar": 223,
+        "days": 4.5,
+        "share": 30,
+        "timestamp": 235
+      },
+      {
+        "calendar": 201,
+        "days": 5.5,
+        "share": 30,
+        "timestamp": 223
+      },
+      {
+        "calendar": 189,
+        "days": 6.5,
+        "share": 30,
+        "timestamp": 212
+      },
+      {
+        "calendar": 495,
+        "days": 4.5,
+        "share": 60,
+        "timestamp": 529
+      },
+      {
+        "calendar": 483,
+        "days": 5.5,
+        "share": 60,
+        "timestamp": 507
+      },
+      {
+        "calendar": 463,
+        "days": 6.5,
+        "share": 60,
+        "timestamp": 482
+      }
+    ],
+    "orders": 3570
+  },
+  "all": {
+    "cases": [
+      {
+        "calendar": 415,
+        "days": 4.5,
+        "share": 30,
+        "timestamp": 432
+      },
+      {
+        "calendar": 382,
+        "days": 5.5,
+        "share": 30,
+        "timestamp": 408
+      },
+      {
+        "calendar": 359,
+        "days": 6.5,
+        "share": 30,
+        "timestamp": 378
+      },
+      {
+        "calendar": 892,
+        "days": 4.5,
+        "share": 60,
+        "timestamp": 956
+      },
+      {
+        "calendar": 866,
+        "days": 5.5,
+        "share": 60,
+        "timestamp": 917
+      },
+      {
+        "calendar": 830,
+        "days": 6.5,
+        "share": 60,
+        "timestamp": 874
+      }
+    ],
+    "orders": 7955
+  }
+}

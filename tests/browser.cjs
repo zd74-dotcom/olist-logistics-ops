@@ -6,6 +6,51 @@ const path = require("node:path");
 const fs = require("node:fs");
 const print = console.log;
 
+async function checkResearch(page, width) {
+  const report = JSON.parse(fs.readFileSync("research/results.json","utf8"));
+  await page.locator('a[href="research.html"]').first().click();
+  await page.waitForURL(/\/research\.html$/);
+  assert.deepEqual(JSON.parse(await page.locator("#data").textContent()),report);
+  assert.equal(await page.locator("#intro").textContent(),report.headline);
+  assert.equal(await page.locator("#decision").textContent(),report.decision);
+  assert((await page.locator("#snapshot").getAttribute("href")).endsWith(report.evidence.snapshot));
+  async function verifyLayout() {
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth-window.innerWidth);
+    assert(overflow<=1,"Research overflow at " +width+ "px");
+    assert(!/NaN|Infinity|undefined|@@DATA@@/.test(await page.locator("body").innerText()));
+  }
+  await verifyLayout();
+  if (process.env.STUDY_CAPTURE && [1440,390].includes(width)) {
+    await page.screenshot({path:process.env.STUDY_CAPTURE+width+".png",fullPage:true});
+  }
+  const answer = page.locator("#answer");
+  for (const rule of ["timestamp","calendar"]) {
+    await page.selectOption("#rule",rule);
+    for (const share of [30,60]) {
+      await page.selectOption("#share",String(share));
+      for (const days of [4.5,5.5,6.5]) {
+        await page.selectOption("#days",String(days));
+        const test = report.grid.filter(r => r.rule===rule && r.share===share && r.days===days
+          && (r.period==="all" || r.period.includes("Jan")));
+        const count = test.flatMap(r=>[r.flat_cents,r.indexed_cents]).filter(x=>x>=500).length;
+        assert.equal(await answer.innerText(),count+" of 6");
+      }
+    }
+  }
+  await page.fill("#fixed","500");
+  assert.equal(await answer.innerText(),"0 of 6");
+  await verifyLayout();
+  await page.fill("#fee","-0.01");
+  assert(await page.locator("#error").isVisible());
+  assert.equal(await page.locator(".bar").count(),0);
+  await page.fill("#fixed","0");
+  await page.fill("#fee","0.00");
+  assert.equal(await answer.innerText(),"6 of 6");
+  await verifyLayout();
+  await page.locator('nav a[href="index.html"]').click();
+  await page.waitForURL(/\/index\.html$/);
+}
+
 async function checkControls(page) {
   const route = await page.evaluate(() => window.OLIST_DASHBOARD_DATA.redesign.route);
   for (const rule of ["timestamp", "calendar"]) {
@@ -119,6 +164,7 @@ async function checkControls(page) {
       await page.keyboard.press("Home");
       assert.equal(await tabs.first().getAttribute("aria-selected"),"true");
       await checkControls(page);
+      await checkResearch(page, width);
       print(width, "px", count, "views checked");
       await page.close();
     }

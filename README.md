@@ -6,6 +6,14 @@ I traced **95,082 delivered orders** through payment, seller handoff and carrier
 
 [Explore the dashboard](https://zd74-dotcom.github.io/olist-logistics-ops/) · [Read the decision report](reports/olist_operations_report.md) · [Review the pickup trial](reports/pickup_trial.md)
 
+<!-- research:start -->
+## What can the pickup pilot afford?
+
+For 7,955 historical single-seller shipments, the modeled break-even fee is R$4.35 per shipment at a flat R$40 benefit or R$6.66 with an IPCA adjustment. **Hold off on the illustrative R$5 fee. Test the benefit before contracting.**
+
+[Explore the evidence](https://zd74-dotcom.github.io/olist-logistics-ops/dashboard/research.html) · [Read the research note](research/brief.md) · [Reproduce the analysis](research/README.md) · Retrieved 2027-01-01
+<!-- research:end -->
+
 ![São Paulo to Rio handoff breakdown and delivery-promise sensitivity](reports/figures/dashboard.png)
 
 ## What I built

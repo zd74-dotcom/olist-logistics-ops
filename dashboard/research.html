@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What pickup fee would break even?</title>
+<style>
+:root{--ink:#20294b;--brand:#116656;--muted:#495e6a;--line:#d4dfe2;--bg:#f4f6f5;--paper:white;--warm:#ae4922}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1100px,92%);margin:auto}
+nav,footer,.spread{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:20px 0;border-bottom:1px solid #ffffff44}
+nav span,.tag{font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+a{color:var(--brand);font-weight:650;text-underline-offset:4px}
+header{background:var(--ink);color:white;padding-bottom:65px}
+header a,header .tag{color:#a4ecdb}
+header a{text-decoration:none;font-size:14px}
+a:hover{text-decoration:underline}
+a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e49d42;outline-offset:3px}
+header .tag{margin:28px 0 6px}
+h1{font-size:clamp(30px,4.5vw,50px);max-width:950px;line-height:1.09;letter-spacing:-.038em;margin:8px 0 14px}
+#intro{color:#e4eef3;font-size:clamp(16px,1.7vw,19px);max-width:900px;margin:0}
+main.wrap{margin-top:-36px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,32px)}
+h2,h3{margin:0;line-height:1.2;letter-spacing:-.018em}
+h2{font-size:clamp(20px,2vw,24px)}
+h3{font-size:18px}
+p{margin:8px 0 0}
+.caption,small,footer{font-size:14px;color:var(--muted);line-height:1.5}
+.fields{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+label{font-size:13px;font-weight:650;display:block;flex:1 1 144px;min-width:0}
+select,input{display:block;width:100%;max-width:100%;margin-top:5px;border:1px solid #90a4ae;border-radius:6px;font:inherit;font-size:15px;color:var(--ink);background:#fcfdfd;padding:9px 8px;min-height:42px}
+.chartbox{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(255px,1fr);gap:30px;margin-top:28px}
+.chartbox>*{min-width:0}
+.legend{font-size:13px;display:flex;gap:10px 18px;flex-wrap:wrap;color:var(--muted);align-items:center}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:16px;height:9px;border-radius:2px;background:var(--brand)}
+.legend span+span i{background:var(--ink)}
+#bars{margin-top:15px}
+.bar{display:grid;grid-template-columns:90px 1fr 82px;align-items:center;gap:10px;font-size:14px}
+.bar+.bar{margin-top:15px}
+.bar b{font-weight:650}
+.bar div{min-width:0}
+.track{position:relative;display:block;width:100%;height:12px;background:#eef2f3;border-radius:2px}
+.track+.track{margin-top:4px}
+.fill{height:100%;border-radius:2px;background:var(--brand)}
+.track+.track .fill{background:var(--ink)}
+.values{text-align:right;font-size:13px;line-height:1.24;font-weight:650}
+.values span{display:block;color:var(--brand)}
+.note{font-size:13px;line-height:1.48;color:var(--muted);margin-top:16px}
+aside{background:#edf5f3;padding:21px;border-left:4px solid var(--brand);border-radius:0 8px 8px 0}
+aside .tag{color:var(--brand);font-size:11px}
+#answer{display:block;font-weight:720;letter-spacing:-.04em;font-size:clamp(27px,3vw,37px);line-height:1.14;margin-top:7px;overflow-wrap:anywhere}
+#why{font-size:15px}
+#error{color:#8b370e;font-weight:650}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:38px;margin:32px 0;padding:0 4px}
+.split>*{min-width:0}
+.split p{font-size:15px}
+table{border-collapse:collapse;width:100%;margin-top:14px;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:10px 5px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);padding:18px 0 30px}
+footer div{display:flex;flex-wrap:wrap;gap:10px 18px}
+@media(max-width:780px){.chartbox,.split{grid-template-columns:1fr;gap:22px}.fields{gap:10px}.bar{grid-template-columns:74px 1fr 70px;gap:6px;font-size:13px}.values{font-size:12px}nav{padding:14px 0;gap:6px}nav span{font-size:11px}.panel{border-radius:9px}th,td{font-size:12px;padding:9px 3px}h1{margin-top:10px}}
+@media(max-width:390px){label{flex-basis:115px}select,input{font-size:14px}.bar{grid-template-columns:65px 1fr 65px}aside{padding:16px}header .tag{font-size:11px}.wrap{width:93%}}
+@media print{body,header{background:white;color:black}header a,header .tag,#intro{color:var(--ink)}.panel{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="Project"><span>Olist / São Paulo → Rio</span><a href="index.html">← Main dashboard</a></nav>
+<p class="tag" id="range"></p>
+<h1>What pickup fee would break even?</h1><p id="intro"></p>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript for the interactive comparison or read the <a href="https://github.com/zd74-dotcom/olist-logistics-ops/blob/main/research/brief.md">research note</a>.</noscript>
+<section class="panel" aria-labelledby="scenario">
+<h2 id="scenario">Test a quote against the historical orders</h2>
+<p class="caption">The flat case values each additional on-time delivery at R$40. The second case adjusts that value for Brazilian consumer prices.</p>
+<div class="fields"><label>Extra fee (R$)<input id="fee" type="number" min="0" max="1000" step="0.01" value="5.00"></label>
+<label>Setup per order (R$)<input id="fixed" type="number" min="0" max="1000" step="0.01" value="0.00"></label>
+<label>Transit target<select id="days"><option value="4.5">4.5 days</option><option value="5.5" selected>5.5 days</option><option value="6.5">6.5 days</option></select></label>
+<label>Excess cut<select id="share"><option value="30">30%</option><option value="60" selected>60%</option></select></label>
+<label>Promise rule<select id="rule"><option value="calendar">End of day</option><option value="timestamp">Exact time</option></select></label></div>
+<p id="error" role="alert" hidden></p>
+<div class="chartbox">
+<div>
+<div class="legend"><span><i></i>Flat fee ceiling</span><span><i></i>IPCA-adjusted ceiling</span></div>
+<div id="bars" role="group" aria-label="Maximum incremental freight fees in Brazilian reais per shipment"></div>
+<p class="note" id="chartnote"></p>
+</div>
+<aside aria-live="polite" aria-atomic="true">
+<div class="tag" id="answer-label">Cases that cover the quote</div>
+<output id="answer"></output>
+<p id="why"></p>
+</aside>
+</div>
+</section>
+<section class="split">
+<div><h2>What changes by cohort?</h2>
+<table aria-label="What changes by cohort?"><thead><tr><th scope="col">Purchases</th><th scope="col">Orders</th><th scope="col">Gains</th><th scope="col">Lift (pp)</th></tr></thead><tbody id="table"></tbody></table>
+<p class="note" id="footnote"></p></div>
+<div><h2>Next test for the base case</h2><p id="decision" style="font-weight:700"></p><p>Collect an all-in quote and ask finance to value an additional on-time delivery. Pair similar shipments and randomize pickup while keeping checkout promises fixed.</p>
+<p class="caption">The price adjustment is illustrative. Today’s carrier costs, current service performance and the causal benefit of pickup remain unknown.</p></div>
+</section>
+<footer>
+<div><a href="https://github.com/zd74-dotcom/olist-logistics-ops/blob/main/research/brief.md">Research note</a>
+<a id="snapshot" href="https://github.com/zd74-dotcom/olist-logistics-ops/tree/main/research/snapshots">Source snapshot</a>
+<a href="https://github.com/zd74-dotcom/olist-logistics-ops/commits/main/research/">Version history</a></div>
+<span id="vintage"></span>
+</footer>
+</main>
+<script type="application/json" id="data">{"base":"201808","base_index":5056.56,"bcb_error_bp":-0.019425026844967073,"change":"This snapshot is the baseline for the next review.","cumulative_pct":52.95635768190232,"decision":"Hold off on the illustrative R$5 fee. Test the benefit before contracting.","evidence":{"added":100,"left_window":0,"overlap":0,"retrieved_utc":"2027-01-01","revised":0,"sha256":"8dc5a8cd496a78c83a8a97b24a3a5ead7370300a2227745ed4d8d3cecc0a0cce","snapshot":"00001-2027-01-01-8dc5a8cd496a.json","vintages":1},"factor":1.5295635768190232,"flat":40.0,"focus":{"2016":{"days":5.5,"flat_cents":0,"gains":0,"indexed_cents":0,"lift_pp":0.0,"orders":17,"period":"2016","rule":"calendar","share":60},"2017":{"days":5.5,"flat_cents":376,"gains":372,"indexed_cents":576,"lift_pp":9.41533788914199,"orders":3951,"period":"2017","rule":"calendar","share":60},"2017 Jan–Jul":{"days":5.5,"flat_cents":99,"gains":39,"indexed_cents":152,"lift_pp":2.4888321633694956,"orders":1567,"period":"2017 Jan–Jul","rule":"calendar","share":60},"2018":{"days":5.5,"flat_cents":495,"gains":494,"indexed_cents":758,"lift_pp":12.39026837220968,"orders":3987,"period":"2018","rule":"calendar","share":60},"2018 Jan–Jul":{"days":5.5,"flat_cents":541,"gains":483,"indexed_cents":827,"lift_pp":13.529411764705882,"orders":3570,"period":"2018 Jan–Jul","rule":"calendar","share":60},"all":{"days":5.5,"flat_cents":435,"gains":866,"indexed_cents":666,"lift_pp":10.886235072281584,"orders":7955,"period":"all","rule":"calendar","share":60}},"grid":[{"days":4.5,"flat_cents":208,"gains":415,"indexed_cents":319,"lift_pp":5.216844751728472,"orders":7955,"period":"all","rule":"calendar","share":30},{"days":4.5,"flat_cents":217,"gains":432,"indexed_cents":332,"lift_pp":5.4305468258956635,"orders":7955,"period":"all","rule":"timestamp","share":30},{"days":5.5,"flat_cents":192,"gains":382,"indexed_cents":293,"lift_pp":4.802011313639221,"orders":7955,"period":"all","rule":"calendar","share":30},{"days":5.5,"flat_cents":205,"gains":408,"indexed_cents":313,"lift_pp":5.128849780012571,"orders":7955,"period":"all","rule":"timestamp","share":30},{"days":6.5,"flat_cents":180,"gains":359,"indexed_cents":276,"lift_pp":4.512884978001257,"orders":7955,"period":"all","rule":"calendar","share":30},{"days":6.5,"flat_cents":190,"gains":378,"indexed_cents":290,"lift_pp":4.751728472658705,"orders":7955,"period":"all","rule":"timestamp","share":30},{"days":4.5,"flat_cents":448,"gains":892,"indexed_cents":686,"lift_pp":11.213073538654934,"orders":7955,"period":"all","rule":"calendar","share":60},{"days":4.5,"flat_cents":480,"gains":956,"indexed_cents":735,"lift_pp":12.01759899434318,"orders":7955,"period":"all","rule":"timestamp","share":60},{"days":5.5,"flat_cents":435,"gains":866,"indexed_cents":666,"lift_pp":10.886235072281584,"orders":7955,"period":"all","rule":"calendar","share":60},{"days":5.5,"flat_cents":461,"gains":917,"indexed_cents":705,"lift_pp":11.527341294783156,"orders":7955,"period":"all","rule":"timestamp","share":60},{"days":6.5,"flat_cents":417,"gains":830,"indexed_cents":638,"lift_pp":10.433689503456945,"orders":7955,"period":"all","rule":"calendar","share":60},{"days":6.5,"flat_cents":439,"gains":874,"indexed_cents":672,"lift_pp":10.986800754242614,"orders":7955,"period":"all","rule":"timestamp","share":60},{"days":4.5,"flat_cents":0,"gains":0,"indexed_cents":0,"lift_pp":0.0,"orders":17,"period":"2016","rule":"calendar","share":30},{"days":4.5,"flat_cents":0,"gains":0,"indexed_cents":0,"lift_pp":0.0,"orders":17,"period":"2016","rule":"timestamp","share":30},{"days":5.5,"flat_cents":0,"gains":0,"indexed_cents":0,"lift_pp":0.0,"orders":17,"period":"2016","rule":"calendar","share":30},{"days":5.5,"flat_cents":0,"gains":0,"indexed_cents":0,"lift_pp":0.0,"orders":17,"period":"2016","rule":"timestamp","share":30},{"days":6.5,"flat_cents":0,"gains":0,"indexed_cents":0,"lift_pp":0.0,"orders":17,"period":"2016","rule":"calendar","share":30},{"days":6.5,"flat_cents":0,"gains":0,"indexed_cents":0,"lift_pp":0.0,"orders":17,"period":"2016","rule":"timestamp","share":30},{"days":4.5,"flat_cents":0,"gains":0,"indexed_cents":0,"lift_pp":0.0,"orders":17,"period":"2016","rule":"calendar","share":60},{"days":4.5,"flat_cents":0,"gains":0,"indexed_cents":0,"lift_pp":0.0,"orders":17,"period":"2016","rule":"timestamp","share":60},{"days":5.5,"flat_cents":0,"gains":0,"indexed_cents":0,"lift_pp":0.0,"orders":17,"period":"2016","rule":"calendar","share":60},{"days":5.5,"flat_cents":0,"gains":0,"indexed_cents":0,"lift_pp":0.0,"orders":17,"period":"2016","rule":"timestamp","share":60},{"days":6.5,"flat_cents":0,"gains":0,"indexed_cents":0,"lift_pp":0.0,"orders":17,"period":"2016","rule":"calendar","share":60},{"days":6.5,"flat_cents":0,"gains":0,"indexed_cents":0,"lift_pp":0.0,"orders":17,"period":"2016","rule":"timestamp","share":60},{"days":4.5,"flat_cents":191,"gains":189,"indexed_cents":292,"lift_pp":4.783599088838269,"orders":3951,"period":"2017","rule":"calendar","share":30},{"days":4.5,"flat_cents":195,"gains":193,"indexed_cents":298,"lift_pp":4.884839281194634,"orders":3951,"period":"2017","rule":"timestamp","share":30},{"days":5.5,"flat_cents":180,"gains":178,"indexed_cents":275,"lift_pp":4.505188559858264,"orders":3951,"period":"2017","rule":"calendar","share":30},{"days":5.5,"flat_cents":184,"gains":182,"indexed_cents":281,"lift_pp":4.606428752214629,"orders":3951,"period":"2017","rule":"timestamp","share":30},{"days":6.5,"flat_cents":169,"gains":167,"indexed_cents":258,"lift_pp":4.2267780308782585,"orders":3951,"period":"2017","rule":"calendar","share":30},{"days":6.5,"flat_cents":167,"gains":165,"indexed_cents":255,"lift_pp":4.176157934700076,"orders":3951,"period":"2017","rule":"timestamp","share":30},{"days":4.5,"flat_cents":389,"gains":385,"indexed_cents":596,"lift_pp":9.744368514300177,"orders":3951,"period":"2017","rule":"calendar","share":60},{"days":4.5,"flat_cents":420,"gains":415,"indexed_cents":642,"lift_pp":10.503669956972919,"orders":3951,"period":"2017","rule":"timestamp","share":60},{"days":5.5,"flat_cents":376,"gains":372,"indexed_cents":576,"lift_pp":9.41533788914199,"orders":3951,"period":"2017","rule":"calendar","share":60},{"days":5.5,"flat_cents":405,"gains":401,"indexed_cents":620,"lift_pp":10.149329283725638,"orders":3951,"period":"2017","rule":"timestamp","share":60},{"days":6.5,"flat_cents":363,"gains":359,"indexed_cents":555,"lift_pp":9.086307263983802,"orders":3951,"period":"2017","rule":"calendar","share":60},{"days":6.5,"flat_cents":388,"gains":384,"indexed_cents":594,"lift_pp":9.719058466211086,"orders":3951,"period":"2017","rule":"timestamp","share":60},{"days":4.5,"flat_cents":226,"gains":226,"indexed_cents":346,"lift_pp":5.668422372711312,"orders":3987,"period":"2018","rule":"calendar","share":30},{"days":4.5,"flat_cents":239,"gains":239,"indexed_cents":366,"lift_pp":5.99448206671683,"orders":3987,"period":"2018","rule":"timestamp","share":30},{"days":5.5,"flat_cents":204,"gains":204,"indexed_cents":313,"lift_pp":5.116629044394282,"orders":3987,"period":"2018","rule":"calendar","share":30},{"days":5.5,"flat_cents":226,"gains":226,"indexed_cents":346,"lift_pp":5.668422372711312,"orders":3987,"period":"2018","rule":"timestamp","share":30},{"days":6.5,"flat_cents":192,"gains":192,"indexed_cents":294,"lift_pp":4.815650865312265,"orders":3987,"period":"2018","rule":"calendar","share":30},{"days":6.5,"flat_cents":213,"gains":213,"indexed_cents":326,"lift_pp":5.342362678705793,"orders":3987,"period":"2018","rule":"timestamp","share":30},{"days":4.5,"flat_cents":508,"gains":507,"indexed_cents":778,"lift_pp":12.7163280662152,"orders":3987,"period":"2018","rule":"calendar","share":60},{"days":4.5,"flat_cents":542,"gains":541,"indexed_cents":830,"lift_pp":13.569099573614245,"orders":3987,"period":"2018","rule":"timestamp","share":60},{"days":5.5,"flat_cents":495,"gains":494,"indexed_cents":758,"lift_pp":12.39026837220968,"orders":3987,"period":"2018","rule":"calendar","share":60},{"days":5.5,"flat_cents":517,"gains":516,"indexed_cents":791,"lift_pp":12.942061700526711,"orders":3987,"period":"2018","rule":"timestamp","share":60},{"days":6.5,"flat_cents":472,"gains":471,"indexed_cents":722,"lift_pp":11.813393528969149,"orders":3987,"period":"2018","rule":"calendar","share":60},{"days":6.5,"flat_cents":491,"gains":490,"indexed_cents":751,"lift_pp":12.289942312515675,"orders":3987,"period":"2018","rule":"timestamp","share":60},{"days":4.5,"flat_cents":58,"gains":23,"indexed_cents":89,"lift_pp":1.467772814294831,"orders":1567,"period":"2017 Jan–Jul","rule":"calendar","share":30},{"days":4.5,"flat_cents":68,"gains":27,"indexed_cents":105,"lift_pp":1.723037651563497,"orders":1567,"period":"2017 Jan–Jul","rule":"timestamp","share":30},{"days":5.5,"flat_cents":45,"gains":18,"indexed_cents":70,"lift_pp":1.148691767708998,"orders":1567,"period":"2017 Jan–Jul","rule":"calendar","share":30},{"days":5.5,"flat_cents":66,"gains":26,"indexed_cents":101,"lift_pp":1.6592214422463305,"orders":1567,"period":"2017 Jan–Jul","rule":"timestamp","share":30},{"days":6.5,"flat_cents":43,"gains":17,"indexed_cents":66,"lift_pp":1.0848755583918315,"orders":1567,"period":"2017 Jan–Jul","rule":"calendar","share":30},{"days":6.5,"flat_cents":63,"gains":25,"indexed_cents":97,"lift_pp":1.595405232929164,"orders":1567,"period":"2017 Jan–Jul","rule":"timestamp","share":30},{"days":4.5,"flat_cents":107,"gains":42,"indexed_cents":163,"lift_pp":2.6802807913209956,"orders":1567,"period":"2017 Jan–Jul","rule":"calendar","share":60},{"days":4.5,"flat_cents":130,"gains":51,"indexed_cents":199,"lift_pp":3.2546266751754946,"orders":1567,"period":"2017 Jan–Jul","rule":"timestamp","share":60},{"days":5.5,"flat_cents":99,"gains":39,"indexed_cents":152,"lift_pp":2.4888321633694956,"orders":1567,"period":"2017 Jan–Jul","rule":"calendar","share":60},{"days":5.5,"flat_cents":127,"gains":50,"indexed_cents":195,"lift_pp":3.190810465858328,"orders":1567,"period":"2017 Jan–Jul","rule":"timestamp","share":60},{"days":6.5,"flat_cents":97,"gains":38,"indexed_cents":148,"lift_pp":2.4250159540523293,"orders":1567,"period":"2017 Jan–Jul","rule":"calendar","share":60},{"days":6.5,"flat_cents":125,"gains":49,"indexed_cents":191,"lift_pp":3.1269942565411615,"orders":1567,"period":"2017 Jan–Jul","rule":"timestamp","share":60},{"days":4.5,"flat_cents":249,"gains":223,"indexed_cents":382,"lift_pp":6.246498599439776,"orders":3570,"period":"2018 Jan–Jul","rule":"calendar","share":30},{"days":4.5,"flat_cents":263,"gains":235,"indexed_cents":402,"lift_pp":6.582633053221288,"orders":3570,"period":"2018 Jan–Jul","rule":"timestamp","share":30},{"days":5.5,"flat_cents":225,"gains":201,"indexed_cents":344,"lift_pp":5.630252100840337,"orders":3570,"period":"2018 Jan–Jul","rule":"calendar","share":30},{"days":5.5,"flat_cents":249,"gains":223,"indexed_cents":382,"lift_pp":6.246498599439776,"orders":3570,"period":"2018 Jan–Jul","rule":"timestamp","share":30},{"days":6.5,"flat_cents":211,"gains":189,"indexed_cents":323,"lift_pp":5.294117647058823,"orders":3570,"period":"2018 Jan–Jul","rule":"calendar","share":30},{"days":6.5,"flat_cents":237,"gains":212,"indexed_cents":363,"lift_pp":5.938375350140056,"orders":3570,"period":"2018 Jan–Jul","rule":"timestamp","share":30},{"days":4.5,"flat_cents":554,"gains":495,"indexed_cents":848,"lift_pp":13.865546218487395,"orders":3570,"period":"2018 Jan–Jul","rule":"calendar","share":60},{"days":4.5,"flat_cents":592,"gains":529,"indexed_cents":906,"lift_pp":14.817927170868348,"orders":3570,"period":"2018 Jan–Jul","rule":"timestamp","share":60},{"days":5.5,"flat_cents":541,"gains":483,"indexed_cents":827,"lift_pp":13.529411764705882,"orders":3570,"period":"2018 Jan–Jul","rule":"calendar","share":60},{"days":5.5,"flat_cents":568,"gains":507,"indexed_cents":868,"lift_pp":14.201680672268907,"orders":3570,"period":"2018 Jan–Jul","rule":"timestamp","share":60},{"days":6.5,"flat_cents":518,"gains":463,"indexed_cents":793,"lift_pp":12.969187675070028,"orders":3570,"period":"2018 Jan–Jul","rule":"calendar","share":60},{"days":6.5,"flat_cents":540,"gains":482,"indexed_cents":826,"lift_pp":13.50140056022409,"orders":3570,"period":"2018 Jan–Jul","rule":"timestamp","share":60}],"headline":"For 7,955 historical single-seller shipments, the modeled break-even fee is R$4.35 per shipment at a flat R$40 benefit or R$6.66 with an IPCA adjustment.","indexed":61.18254307276093,"latest_index":7734.33,"month":"202611","periods":99,"quote":5.0,"required_pp":{"flat":12.5,"indexed":8.172265729546062},"robust":false}</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const d = JSON.parse(el("data").textContent);
+function put(id, value) { el(id).textContent = value; }
+put("intro", d.headline);
+put("decision", d.decision);
+put("vintage", "Retrieved " + d.evidence.retrieved_utc + " UTC");
+el("snapshot").href = "https://github.com/zd74-dotcom/olist-logistics-ops/blob/main/research/snapshots/" + d.evidence.snapshot;
+function make(tag, text, cls) {
+  const item = document.createElement(tag);
+  if(text !== null) item.textContent = text;
+  if(cls) item.className = cls;
+  return item;
+}
+function table(rows) {
+  el("table").replaceChildren();
+  for(const row of rows) {
+    const tr = make("tr",null);
+    row.forEach((val,i) => tr.append(make(i ? "td" : "th",val)));
+    el("table").append(tr);
+  }
+}
+function bars(rows, format) {
+  const max = Math.max(.001, ...rows.flatMap(r => r.slice(1)));
+  el("bars").replaceChildren();
+  for(const [label, first, second] of rows) {
+    const row = make("div",null,"bar"), plot = make("div",null);
+    const values = make("div",null,"values");
+    row.append(make("b",label),plot,values);
+    for(const val of [first,second]) {
+      const track = make("div",null,"track"), fill = make("div",null,"fill");
+      fill.style.width = Math.max(0,val * 100 / max) + "%";
+      track.append(fill);
+      plot.append(track);
+    }
+    values.append(make("span",format(first)),make("div",format(second)));
+    el("bars").append(row);
+  }
+}
+function invalid(message) {
+  put("error",message);
+  el("error").hidden = !message;
+  if (message) {
+    el("bars").replaceChildren();
+    put("chartnote",""); put("answer","—"); put("why","Check the inputs above.");
+  }
+  return Boolean(message);
+}
+const money = cents => (cents < 0 ? "−" : "") + "R$" + (Math.abs(cents)/100).toFixed(2);
+put("range","Olist orders · 2016–18   /   IBGE IPCA through " + d.month.slice(0,4) + "-" + d.month.slice(4));
+function update() {
+  const selected = d.grid.filter(r => r.days === Number(el("days").value)
+    && r.share === Number(el("share").value) && r.rule === el("rule").value);
+  const byPeriod = Object.fromEntries(selected.map(r => [r.period,r]));
+  const focus = ["all","2017 Jan–Jul","2018 Jan–Jul"].map(k => byPeriod[k]);
+  table(selected.filter(s => s.period === "all" || s.period.includes("Jan")).map(s =>
+    [s.period === "all" ? "All years" : s.period, s.orders.toLocaleString("en-US"),s.gains,s.lift_pp.toFixed(2)]));
+  put("footnote","Gains are modeled additional on-time orders. The last two rows compare the same months. The full sample includes 2016. Positive fees apply to every eligible shipment.");
+  if (invalid([el("fee"),el("fixed")].some(i=>!i.value || !i.validity.valid)
+    ? "Use amounts from R$0 to R$1,000 with at most two decimal places." : "")) return;
+  const fee = Math.round(Number(el("fee").value)*100);
+  const setup = Math.round(Number(el("fixed").value)*100);
+  const labels = ["All years","2017¹","2018¹"];
+  const rows = focus.map((r,i) => [labels[i],r.flat_cents-setup,r.indexed_cents-setup]);
+  const covered = rows.flatMap(r=>r.slice(1)).filter(value=>value>=fee).length;
+  bars(rows,money);
+  put("answer",covered + " of 6");
+  put("why","At " + money(fee + setup) + " all-in, the pickup needs " +
+      ((fee+setup) / d.flat).toFixed(2) + " points of improvement with a flat value or " +
+      ((fee+setup) / d.indexed).toFixed(2) + " with the indexed value. The pooled model gives " +
+      focus[0].lift_pp.toFixed(2) + " points.");
+  put("chartnote","¹ January–July only. Bars show the maximum extra fee after setup. A negative limit means setup already exceeds value. The six cases overlap and cannot be read as probabilities.");
+}
+document.querySelector(".fields").addEventListener("input", update);
+update();
+</script>
+</body>
+</html>
