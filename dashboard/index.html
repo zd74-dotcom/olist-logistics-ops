@@ -286,6 +286,31 @@
 
       <div class="kpi-grid kpi-grid-5" id="sim-kpi-grid"></div>
 
+      <section class="card hub-budget" aria-labelledby="budget-heading">
+        <h2 id="budget-heading">What fixed cost could each regional hub support?</h2>
+        <p class="card-desc">Separate transit-only comparison for all eligible orders in the historical sample. Original promises, payment and seller times stay fixed. Use the same proposed fee and site cost to compare each option independently.</p>
+        <div class="pilot-inputs">
+          <label for="budget-rule">Deadline
+            <select id="budget-rule"><option value="calendar">End of promised day</option><option value="timestamp">Stored timestamp</option></select>
+          </label>
+          <label for="budget-share">Excess transit removed
+            <select id="budget-share"><option value="0">0%</option><option value="40">40%</option><option selected value="60">60%</option><option value="80">80%</option><option value="100">100%</option></select>
+          </label>
+          <label for="budget-unit">Added R$ per shipment
+            <input type="number" id="budget-unit" inputmode="decimal" min="0" max="100000" step="0.01" required />
+          </label>
+          <label for="budget-benefit">R$ per extra on-time order
+            <input type="number" id="budget-benefit" inputmode="decimal" min="0" max="100000" step="0.01" required />
+          </label>
+          <label for="budget-fixed">Fixed R$ per site
+            <input type="number" id="budget-fixed" inputmode="decimal" min="0" max="1000000000" step="0.01" value="0" required />
+          </label>
+        </div>
+        <div id="budget-cards"></div>
+        <p id="budget-note" class="rule-note" aria-live="polite"></p>
+        <p class="card-desc">Each eligible shipment incurs the variable fee, including those already on time. The budget equals additional on-time deliveries multiplied by their assumed value, less variable and fixed costs. The estimates use original order rows, separate from the national sliders above. A positive balance warrants checking quotes and testing transit performance.</p>
+      </section>
+
       <div class="grid-2">
         <div class="card">
           <div class="card-header">

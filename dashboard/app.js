@@ -1181,7 +1181,51 @@
       `Illustrative ceiling · ${money(pilot.ceiling_brl)} per additional on-time delivery. ${valid && each!==null && each<=pilot.ceiling_brl ? "Within budget for a controlled test." : "Revisit the cost before testing."} These estimates assume the extra fee applies to every eligible shipment.`;
   }
 
+  function renderHubBudget() {
+    const model = DATA.redesign.route.hub_economics;
+    const rule = document.getElementById("budget-rule").value;
+    const share = document.getElementById("budget-share").value;
+    const inputs = ["unit", "benefit", "fixed"].map(id => document.getElementById("budget-" + id));
+    const rows = document.getElementById("budget-cards");
+    const note = document.getElementById("budget-note");
+    if (inputs.some(input => !input.validity.valid || !Number.isFinite(input.valueAsNumber))) {
+      rows.replaceChildren();
+      note.textContent = "Enter nonnegative costs and values in BRL with up to two decimal places, within the input limits.";
+      return;
+    }
+    // Work in integer cents, including values entered directly in the browser.
+    const [unit, benefit, fixed] = inputs.map(input => Math.round(100 * input.valueAsNumber));
+    const currency = cents => (cents < 0 ? "−" : "") + "R$" + fmtNum(Math.abs(cents)/100, 2);
+    const options = model.areas.map(area => {
+      const recovered = area.cases[share][rule].recovered;
+      const cost = area.orders * unit + fixed;
+      const remaining = recovered * benefit - cost;
+      return {area, recovered, cost, remaining};
+    });
+    rows.innerHTML = options.map(({area,recovered,cost,remaining}) => `
+      <article class="hub-card" data-hub-budget="${area.id}">
+        <h3>${area.label}</h3>
+        <span>${fmtInt(area.orders)} shipments · ${fmtNum(area.target_days)} day target</span>
+        <dl>
+          <div><dt>Extra on time</dt><dd class="budget-gain">${fmtInt(recovered)}</dd></div>
+          <div><dt>Total cost</dt><dd>${currency(cost)}</dd></div>
+          <div><dt>Cost per extra</dt><dd>${recovered ? currency(cost/recovered) : "—"}</dd></div>
+        </dl>
+        <div class="budget-balance ${remaining < 0 ? 'negative' : ''}">${currency(remaining)}</div>
+        <span>${remaining < 0 ? "Over budget" : (remaining === 0 ? "No budget remaining" : "Budget remaining")}</span>
+        <p>${area.target_source.replace("->"," → ")}</p>
+      </article>`).join("");
+    const supported = options.filter(x => x.recovered > 0 && x.remaining >= 0);
+    note.textContent = `${supported.length} of ${options.length} options cover the entered costs with a positive on-time gain. These figures are modeled limits for this sample. Real hub operating costs and customer value are unknown.`;
+  }
+
   function wireControls() {
+    const model = DATA.redesign.route.hub_economics;
+    document.getElementById("budget-unit").value = model.fee_brl.toFixed(2);
+    document.getElementById("budget-benefit").value = model.ceiling_brl.toFixed(2);
+    document.querySelectorAll(".hub-budget select").forEach(el => el.addEventListener("change",renderHubBudget));
+    document.querySelectorAll(".hub-budget input").forEach(el => el.addEventListener("input",renderHubBudget));
+    renderHubBudget();
     const pilot = DATA.redesign.route.pilot;
     const targets = document.getElementById("pilot-target");
     targets.innerHTML = pilot.cases.map((c,i) => `<option value="${i}">${c.target_days} days</option>`).join("");
