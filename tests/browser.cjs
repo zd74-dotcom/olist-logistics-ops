@@ -32,6 +32,37 @@ async function checkControls(page) {
   }
   await page.locator('[data-metric="late"]').click();
   await page.locator('[data-tab="redesign"]').click();
+  const budgets = route.hub_economics;
+  const fmt = cents => (cents < 0 ? "−" : "") + "R$" + Math.abs(cents/100).toLocaleString(
+    "en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+  const cards = page.locator("[data-hub-budget]");
+  assert.equal(await cards.count(),4);
+  if (process.env.HUB_CAPTURE) {
+    const box = await page.locator(".hub-budget").boundingBox();
+    assert.ok(box && box.width <= page.viewportSize().width);
+    if ([390,1440].includes(page.viewportSize().width))
+      await page.locator(".hub-budget").screenshot({path:process.env.HUB_CAPTURE + page.viewportSize().width + ".png"});
+  }
+  for (const rule of ["calendar","timestamp"]) {
+    await page.selectOption("#budget-rule",rule);
+    for (const pct of ["0","40","60","80","100"]) {
+      await page.selectOption("#budget-share",pct);
+      const balances = await page.locator(".budget-balance").allTextContents();
+      assert.deepEqual(balances,budgets.areas.map(row=>fmt(row.cases[pct][rule].fixed_budget_brl*100)));
+    }
+  }
+  await page.fill("#budget-unit","1.25");
+  await page.fill("#budget-benefit","30.50");
+  await page.fill("#budget-fixed","5000.01");
+  assert.deepEqual(await page.locator(".budget-balance").allTextContents(),
+    budgets.areas.map(row=>fmt(3050*row.cases["100"].timestamp.recovered-125*row.orders-500001)));
+  for(const entry of ["-2","","0.001"]) {
+    await page.fill("#budget-unit",entry);
+    assert.match(await page.locator("#budget-note").innerText(),/Enter nonnegative/);
+    assert.equal(await cards.count(),0);
+  }
+  await page.fill("#budget-unit","0");
+  assert.equal(await cards.count(),4);
   const scenarios = await page.evaluate(() => window.OLIST_DASHBOARD_DATA.redesign.scenarios);
   for(const [id,s] of Object.entries(scenarios)) {
     await page.locator('[data-preset="'+id+'"]').click();

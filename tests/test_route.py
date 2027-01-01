@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 from src.pilot import evaluate
-from src.route_analysis import _counts, _transit_case
+from src.route_analysis import _counts, _transit_case, hub_economics
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -80,6 +80,49 @@ class RouteEvidence(unittest.TestCase):
             self.assertEqual(a, b)
         with self.assertRaises(ValueError):
             _counts(after, transit, 1.1)
+
+    def test_regional_budget_matches_transit_only_preset(self):
+        budgets = self.route["hub_economics"]
+        areas = budgets["areas"]
+        self.assertEqual(len(areas), 4)
+        self.assertEqual(sum(a["orders"] for a in areas), self.route["assignment"]["eligible"])
+        cases = self.redesign["scenarios"]
+        for rule, column in [("timestamp", "late_delivery_count"), ("calendar", "calendar_late_count")]:
+            gain = sum(a["cases"]["60"][rule]["recovered"] for a in areas)
+            self.assertEqual(gain, cases["baseline"][column] - cases["regional_hubs_only"][column])
+            for area in areas:
+                outcomes = [area["cases"][p][rule] for p in ("0","40","60","80","100")]
+                recovered = [c["recovered"] for c in outcomes]
+                self.assertEqual(recovered, sorted(recovered))
+                self.assertIsNone(outcomes[0]["unit_cost_brl"])
+                self.assertEqual(outcomes[0]["fixed_budget_brl"], -area["variable_brl"])
+                for row in outcomes:
+                    expected = row["recovered"] * budgets["ceiling_brl"] - area["orders"] * budgets["fee_brl"]
+                    self.assertEqual(row["fixed_budget_brl"], expected)
+                    if row["recovered"]:
+                        self.assertAlmostEqual(row["unit_cost_brl"] * row["recovered"], area["variable_brl"])
+        south = next(z for z in areas if z["id"] == "south_hub")
+        self.assertLess(south["cases"]["40"]["calendar"]["fixed_budget_brl"], 0)
+        self.assertGreater(south["cases"]["60"]["calendar"]["fixed_budget_brl"], 0)
+
+    def test_regional_budget_fees_charge_unaffected_orders(self):
+        small = pd.DataFrame({
+            "order_id": ["first", "second"], "hub_zone": ["test", "test"],
+            "order_estimated_delivery_date": pd.to_datetime(["2018-05-01"]*2),
+            "order_delivered_customer_date": pd.to_datetime(["2018-05-02","2018-04-30"]),
+            "h3_carrier_days": [5., 1.],
+        })
+        spec = {"test": {"orders":2, "label":"sample", "target_carrier_days":3.0, "target_source":"sample"}}
+        area = hub_economics(small, spec, fee=4.5, ceiling=30)["areas"][0]
+        c = area["cases"]["60"]["calendar"]
+        self.assertEqual((c["recovered"], c["unit_cost_brl"], c["fixed_budget_brl"]), (1, 9, 21))
+        for bad_fee in (-1, np.inf, float("nan")):
+            with self.assertRaises(ValueError):
+                hub_economics(small, spec, fee=bad_fee)
+        with self.assertRaises(ValueError):
+            hub_economics(small.assign(order_id="duplicate"), spec)
+        with self.assertRaises(ValueError):
+            hub_economics(small.iloc[:1], spec)
 
     def test_cost_scope_and_consistent_artifacts(self):
         pilot = self.route["pilot"]

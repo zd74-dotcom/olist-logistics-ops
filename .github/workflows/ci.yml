@@ -31,6 +31,8 @@ jobs:
           python src/run_pipeline.py
       - name: Validate calculations and artifacts
         run: python -m unittest discover -s tests -v
+      - name: Check the published decisions against fresh calculations
+        run: git diff --exit-code -- README.md reports/olist_operations_report.md
       - name: Exercise offline charts and controls at four screen widths
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.52.0
