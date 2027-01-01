@@ -90,6 +90,7 @@ footer div{display:flex;flex-wrap:wrap;gap:10px 18px}
 <div class="legend"><span><i></i>Flat fee ceiling</span><span><i></i>IPCA-adjusted ceiling</span></div>
 <div id="bars" role="group" aria-label="Maximum incremental freight fees in Brazilian reais per shipment"></div>
 <p class="note" id="chartnote"></p>
+<p class="note" id="stability"></p>
 </div>
 <aside aria-live="polite" aria-atomic="true">
 <div class="tag" id="answer-label">Cases that cover the quote</div>
@@ -172,10 +173,16 @@ function update() {
   table(selected.filter(s => s.period === "all" || s.period.includes("Jan")).map(s =>
     [s.period === "all" ? "All years" : s.period, s.orders.toLocaleString("en-US"),s.gains,s.lift_pp.toFixed(2)]));
   put("footnote","Gains are modeled additional on-time orders. The last two rows compare the same months. The full sample includes 2016. Positive fees apply to every eligible shipment.");
+  put("stability","");
   if (invalid([el("fee"),el("fixed")].some(i=>!i.value || !i.validity.valid)
     ? "Use amounts from R$0 to R$1,000 with at most two decimal places." : "")) return;
   const fee = Math.round(Number(el("fee").value)*100);
   const setup = Math.round(Number(el("fixed").value)*100);
+  const months = focus[0].monthly;
+  const hit = key => months.filter(m => m[key] >= fee + setup).length;
+  put("stability","From January 2017 through July 2018, the fee fits " + hit("flat_cents") +
+    " of " + months.length + " purchase months at the flat value and " + hit("indexed_cents") +
+    " with IPCA. Test peak and ordinary weeks separately.");
   const labels = ["All years","2017¹","2018¹"];
   const rows = focus.map((r,i) => [labels[i],r.flat_cents-setup,r.indexed_cents-setup]);
   const covered = rows.flatMap(r=>r.slice(1)).filter(value=>value>=fee).length;

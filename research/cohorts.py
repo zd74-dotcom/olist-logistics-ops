@@ -25,17 +25,20 @@ def build():
                *(lane[dates.year.eq(year) & dates.month.le(7)] for year in (2017, 2018))]
     if sum(map(len, samples[1:4])) != len(lane):
         raise ValueError("Unexpected purchase years")
-    out = {}
-    for period, sample in zip(PERIODS, samples):
+    def summarize(sample):
         if sample.empty:
-            raise ValueError(f"Missing cohort {period}")
+            raise ValueError("Missing order cohort")
         cases = []
         for share in (30, 60):
             for days in PLANNING_TARGETS:
                 row = _transit_case(sample, days, share / 100)
                 cases.append({"share": share, "days": days,
                               **{rule: row[rule]["incremental_on_time"] for rule in RULES}})
-        out[period] = {"orders": len(sample), "cases": cases}
+        return {"orders": len(sample), "cases": cases}
+
+    out = {period: summarize(sample) for period, sample in zip(PERIODS, samples)}
+    out["months"] = {str(month): summarize(sample)
+                     for month, sample in lane.groupby(dates.to_period("M"))}
     return out
 
 
@@ -48,6 +51,13 @@ def read():
                    or any(row[k] != ref[k]["incremental_on_time"] for k in ("calendar", "timestamp"))
                    for row, ref in zip(original, pilot["cases"]))):
         raise ValueError("Historical scenario differs from the dashboard. Rebuild the cohorts.")
+    monthly = list(data["months"].values())
+    if sum(m["orders"] for m in monthly) != data["all"]["orders"]:
+        raise ValueError("Monthly counts do not reconcile")
+    for i, row in enumerate(data["all"]["cases"]):
+        for rule in ("calendar", "timestamp"):
+            if sum(m["cases"][i][rule] for m in monthly) != row[rule]:
+                raise ValueError("Monthly recovery counts do not reconcile")
     return data
 
 

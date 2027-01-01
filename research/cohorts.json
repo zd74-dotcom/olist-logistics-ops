@@ -244,5 +244,868 @@
       }
     ],
     "orders": 7955
+  },
+  "months": {
+    "2016-10": {
+      "cases": [
+        {
+          "calendar": 0,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 0
+        },
+        {
+          "calendar": 0,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 0
+        },
+        {
+          "calendar": 0,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 0
+        },
+        {
+          "calendar": 0,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 0
+        },
+        {
+          "calendar": 0,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 0
+        },
+        {
+          "calendar": 0,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 0
+        }
+      ],
+      "orders": 17
+    },
+    "2017-01": {
+      "cases": [
+        {
+          "calendar": 0,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 0
+        },
+        {
+          "calendar": 0,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 0
+        },
+        {
+          "calendar": 0,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 0
+        },
+        {
+          "calendar": 2,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 2
+        },
+        {
+          "calendar": 2,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 2
+        },
+        {
+          "calendar": 2,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 2
+        }
+      ],
+      "orders": 57
+    },
+    "2017-02": {
+      "cases": [
+        {
+          "calendar": 1,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 2
+        },
+        {
+          "calendar": 1,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 2
+        },
+        {
+          "calendar": 1,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 2
+        },
+        {
+          "calendar": 1,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 2
+        },
+        {
+          "calendar": 1,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 2
+        },
+        {
+          "calendar": 1,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 2
+        }
+      ],
+      "orders": 133
+    },
+    "2017-03": {
+      "cases": [
+        {
+          "calendar": 5,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 6
+        },
+        {
+          "calendar": 4,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 5
+        },
+        {
+          "calendar": 4,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 5
+        },
+        {
+          "calendar": 9,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 11
+        },
+        {
+          "calendar": 9,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 11
+        },
+        {
+          "calendar": 9,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 10
+        }
+      ],
+      "orders": 225
+    },
+    "2017-04": {
+      "cases": [
+        {
+          "calendar": 8,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 11
+        },
+        {
+          "calendar": 7,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 11
+        },
+        {
+          "calendar": 7,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 10
+        },
+        {
+          "calendar": 12,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 16
+        },
+        {
+          "calendar": 12,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 16
+        },
+        {
+          "calendar": 12,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 16
+        }
+      ],
+      "orders": 214
+    },
+    "2017-05": {
+      "cases": [
+        {
+          "calendar": 4,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 4
+        },
+        {
+          "calendar": 2,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 4
+        },
+        {
+          "calendar": 2,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 4
+        },
+        {
+          "calendar": 8,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 10
+        },
+        {
+          "calendar": 8,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 10
+        },
+        {
+          "calendar": 8,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 10
+        }
+      ],
+      "orders": 291
+    },
+    "2017-06": {
+      "cases": [
+        {
+          "calendar": 4,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 1
+        },
+        {
+          "calendar": 3,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 1
+        },
+        {
+          "calendar": 2,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 1
+        },
+        {
+          "calendar": 6,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 6
+        },
+        {
+          "calendar": 5,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 6
+        },
+        {
+          "calendar": 5,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 6
+        }
+      ],
+      "orders": 277
+    },
+    "2017-07": {
+      "cases": [
+        {
+          "calendar": 1,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 3
+        },
+        {
+          "calendar": 1,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 3
+        },
+        {
+          "calendar": 1,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 3
+        },
+        {
+          "calendar": 4,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 4
+        },
+        {
+          "calendar": 2,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 3
+        },
+        {
+          "calendar": 1,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 3
+        }
+      ],
+      "orders": 370
+    },
+    "2017-08": {
+      "cases": [
+        {
+          "calendar": 2,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 4
+        },
+        {
+          "calendar": 2,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 3
+        },
+        {
+          "calendar": 2,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 3
+        },
+        {
+          "calendar": 5,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 7
+        },
+        {
+          "calendar": 5,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 6
+        },
+        {
+          "calendar": 5,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 6
+        }
+      ],
+      "orders": 373
+    },
+    "2017-09": {
+      "cases": [
+        {
+          "calendar": 9,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 11
+        },
+        {
+          "calendar": 9,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 11
+        },
+        {
+          "calendar": 8,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 9
+        },
+        {
+          "calendar": 19,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 22
+        },
+        {
+          "calendar": 19,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 21
+        },
+        {
+          "calendar": 19,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 20
+        }
+      ],
+      "orders": 395
+    },
+    "2017-10": {
+      "cases": [
+        {
+          "calendar": 14,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 13
+        },
+        {
+          "calendar": 13,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 13
+        },
+        {
+          "calendar": 10,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 13
+        },
+        {
+          "calendar": 27,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 33
+        },
+        {
+          "calendar": 27,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 30
+        },
+        {
+          "calendar": 24,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 29
+        }
+      ],
+      "orders": 433
+    },
+    "2017-11": {
+      "cases": [
+        {
+          "calendar": 66,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 66
+        },
+        {
+          "calendar": 64,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 60
+        },
+        {
+          "calendar": 60,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 53
+        },
+        {
+          "calendar": 163,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 167
+        },
+        {
+          "calendar": 155,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 162
+        },
+        {
+          "calendar": 149,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 151
+        }
+      ],
+      "orders": 698
+    },
+    "2017-12": {
+      "cases": [
+        {
+          "calendar": 75,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 72
+        },
+        {
+          "calendar": 72,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 69
+        },
+        {
+          "calendar": 70,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 62
+        },
+        {
+          "calendar": 129,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 135
+        },
+        {
+          "calendar": 127,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 132
+        },
+        {
+          "calendar": 124,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 129
+        }
+      ],
+      "orders": 485
+    },
+    "2018-01": {
+      "cases": [
+        {
+          "calendar": 33,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 40
+        },
+        {
+          "calendar": 32,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 40
+        },
+        {
+          "calendar": 29,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 39
+        },
+        {
+          "calendar": 59,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 68
+        },
+        {
+          "calendar": 59,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 67
+        },
+        {
+          "calendar": 57,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 64
+        }
+      ],
+      "orders": 565
+    },
+    "2018-02": {
+      "cases": [
+        {
+          "calendar": 76,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 72
+        },
+        {
+          "calendar": 64,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 66
+        },
+        {
+          "calendar": 63,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 62
+        },
+        {
+          "calendar": 167,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 172
+        },
+        {
+          "calendar": 162,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 165
+        },
+        {
+          "calendar": 155,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 157
+        }
+      ],
+      "orders": 563
+    },
+    "2018-03": {
+      "cases": [
+        {
+          "calendar": 81,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 75
+        },
+        {
+          "calendar": 75,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 74
+        },
+        {
+          "calendar": 67,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 70
+        },
+        {
+          "calendar": 191,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 197
+        },
+        {
+          "calendar": 185,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 184
+        },
+        {
+          "calendar": 177,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 174
+        }
+      ],
+      "orders": 581
+    },
+    "2018-04": {
+      "cases": [
+        {
+          "calendar": 9,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 16
+        },
+        {
+          "calendar": 9,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 15
+        },
+        {
+          "calendar": 9,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 15
+        },
+        {
+          "calendar": 26,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 31
+        },
+        {
+          "calendar": 26,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 31
+        },
+        {
+          "calendar": 24,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 30
+        }
+      ],
+      "orders": 522
+    },
+    "2018-05": {
+      "cases": [
+        {
+          "calendar": 17,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 23
+        },
+        {
+          "calendar": 16,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 20
+        },
+        {
+          "calendar": 16,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 19
+        },
+        {
+          "calendar": 38,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 45
+        },
+        {
+          "calendar": 38,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 45
+        },
+        {
+          "calendar": 38,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 43
+        }
+      ],
+      "orders": 536
+    },
+    "2018-06": {
+      "cases": [
+        {
+          "calendar": 2,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 2
+        },
+        {
+          "calendar": 2,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 2
+        },
+        {
+          "calendar": 2,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 1
+        },
+        {
+          "calendar": 6,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 5
+        },
+        {
+          "calendar": 6,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 5
+        },
+        {
+          "calendar": 5,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 5
+        }
+      ],
+      "orders": 434
+    },
+    "2018-07": {
+      "cases": [
+        {
+          "calendar": 5,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 7
+        },
+        {
+          "calendar": 3,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 6
+        },
+        {
+          "calendar": 3,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 6
+        },
+        {
+          "calendar": 8,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 11
+        },
+        {
+          "calendar": 7,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 10
+        },
+        {
+          "calendar": 7,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 9
+        }
+      ],
+      "orders": 369
+    },
+    "2018-08": {
+      "cases": [
+        {
+          "calendar": 3,
+          "days": 4.5,
+          "share": 30,
+          "timestamp": 4
+        },
+        {
+          "calendar": 3,
+          "days": 5.5,
+          "share": 30,
+          "timestamp": 3
+        },
+        {
+          "calendar": 3,
+          "days": 6.5,
+          "share": 30,
+          "timestamp": 1
+        },
+        {
+          "calendar": 12,
+          "days": 4.5,
+          "share": 60,
+          "timestamp": 12
+        },
+        {
+          "calendar": 11,
+          "days": 5.5,
+          "share": 60,
+          "timestamp": 9
+        },
+        {
+          "calendar": 8,
+          "days": 6.5,
+          "share": 60,
+          "timestamp": 8
+        }
+      ],
+      "orders": 417
+    }
   }
 }
