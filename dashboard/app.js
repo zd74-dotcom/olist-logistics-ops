@@ -14,10 +14,19 @@
     purple: "#7C3AED",
   };
 
+  const RDYLGN_REV_SCALE = [
+    [0.0, "#059669"],
+    [0.25, "#34d399"],
+    [0.5, "#fef08a"],
+    [0.75, "#f97316"],
+    [1.0, "#dc2626"],
+  ];
+
   const PLOT_CONFIG = { responsive: true, displayModeBar: false };
 
   let DATA = null;
-  let activeTab = "kpis";
+  let activeTab = "route";
+  let routeRule = "calendar";
   let selectedLaneId = "carrier";
   let corridorSortKey = "orders";
   let corridorSortDir = -1;
@@ -28,7 +37,7 @@
   const simState = {
     boleto: 80,
     seller: 75,
-    hubShare: 60,
+    transitReduction: 60,
     activeHubs: new Set(["northeast_hub", "north_hub", "rj_crossdock", "south_hub"]),
   };
 
@@ -42,6 +51,20 @@
   }
   function fmtPct(r, d = 1) {
     return `${(Number(r || 0) * 100).toFixed(d)}%`;
+  }
+
+  function escHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function ragClass(val, good, warn, higherBetter = true) {
+    if (higherBetter) return val >= good ? "teal" : (val >= warn ? "amber" : "red");
+    return val <= good ? "teal" : (val <= warn ? "amber" : "red");
   }
 
   function baseLayout(overrides = {}) {
@@ -66,37 +89,37 @@
     const wk = DATA.weekly_kpis;
     const cards = [
       {
-        cls: "teal",
+        cls: ragClass(k.mean_weekly_throughput, 1000, 700, true),
         label: "Mean Weekly Throughput",
         val: `${fmtNum(k.mean_weekly_throughput, 0)} / wk`,
         sub: `Peak ${fmtInt(k.peak_weekly_throughput)} (${wk.throughput.peak_delivered_week})`,
       },
       {
-        cls: "blue",
+        cls: ragClass(k.mean_cycle_days, 11.0, 14.0, false),
         label: "Mean Cycle Time",
         val: `${fmtNum(k.mean_cycle_days, 2)} d`,
         sub: `Median ${fmtNum(k.median_cycle_days, 1)}d · P90 ${fmtNum(k.p90_cycle_days, 1)}d`,
       },
       {
-        cls: "amber",
+        cls: ragClass(k.mean_carrier_utilization, 0.70, 0.85, false),
         label: "Seller / Carrier Util.",
         val: `${fmtPct(k.mean_seller_utilization, 0)} / ${fmtPct(k.mean_carrier_utilization, 0)}`,
         sub: `Avg % of peak weekly capacity`,
       },
       {
-        cls: "amber",
+        cls: ragClass(k.mean_unshipped_backlog_ratio, 0.85, 1.10, false),
         label: "Unshipped Backlog Ratio",
         val: `${fmtNum(k.mean_unshipped_backlog_ratio, 2)} wks`,
         sub: `Peak ${fmtNum(k.peak_unshipped_backlog_ratio, 2)} wks (${fmtInt(wk.utilization.mean_unshipped_wip)} avg WIP)`,
       },
       {
-        cls: "red",
+        cls: ragClass(k.late_delivery_rate, 0.05, 0.08, false),
         label: "Late Delivery Rate",
         val: fmtPct(k.late_delivery_rate, 1),
         sub: `${fmtInt(k.late_delivery_count)} late · Cancel/Unavail ${fmtPct(k.cancellation_rate, 2)}`,
       },
       {
-        cls: "indigo",
+        cls: ragClass(k.one_star_risk_multiplier, 3.0, 5.0, false),
         label: "1-Star Review Risk",
         val: `${fmtNum(k.one_star_risk_multiplier, 2)}x`,
         sub: `Late ${fmtPct(k.one_star_rate_late, 1)} vs On-Time ${fmtPct(k.one_star_rate_ontime, 1)}`,
@@ -106,9 +129,9 @@
       .map(
         (c) => `
       <div class="kpi-card ${c.cls}">
-        <div class="kpi-label">${c.label}</div>
-        <div class="kpi-value">${c.val}</div>
-        <div class="kpi-sub">${c.sub}</div>
+        <div class="kpi-label">${escHtml(c.label)}</div>
+        <div class="kpi-value">${escHtml(c.val)}</div>
+        <div class="kpi-sub">${escHtml(c.sub)}</div>
       </div>`
       )
       .join("");
@@ -118,7 +141,6 @@
     const wk = DATA.weekly_kpis;
     const x = wk.weeks;
     let traces = [];
-    let layoutExtra = {};
 
     if (throughputMode === "overall") {
       traces = [
@@ -179,7 +201,6 @@
         hovermode: "x unified",
         yaxis: { title: "Orders / Week", gridcolor: COLORS.grid },
         xaxis: { gridcolor: "#F1F5F9" },
-        ...layoutExtra,
       }),
       PLOT_CONFIG
     );
@@ -584,6 +605,7 @@
             size: raw.map((c) => Math.max(10, Math.sqrt(c.orders) * 0.34)),
             color: raw.map((c) => c.one_star_rate * 100),
             colorscale: "YlOrRd",
+            reversescale: true,
             showscale: true,
             colorbar: { title: "1★ %", thickness: 12 },
             line: { color: "#FFFFFF", width: 1 },
@@ -782,8 +804,8 @@
           texttemplate: "%{text}",
           textfont: { size: 11 },
           type: "heatmap",
-          colorscale: heatmapMetric === "days" ? "YlOrRd" : "RdYlGn_r",
-          reversescale: false,
+          colorscale: heatmapMetric === "days" ? "YlOrRd" : RDYLGN_REV_SCALE,
+          reversescale: heatmapMetric === "days",
           hovertemplate: "Origin: %{y}<br>Destination: %{x}<br>%{text}<extra></extra>",
         },
       ],
@@ -814,7 +836,28 @@
   function runBrowserSimulation() {
     const bRate = simState.boleto / 100;
     const sRate = simState.seller / 100;
-    const hRate = simState.hubShare / 100;
+    const hRate = simState.transitReduction / 100;
+    const scenarios = DATA.redesign.scenarios;
+    const named = Object.values(scenarios).find(s => {
+      const p = s.params;
+      return bRate === p.boleto_excess_reduction && sRate === p.seller_tail_reduction &&
+        hRate === p.hub_excess_reduction && p.active_hubs.length === simState.activeHubs.size &&
+        p.active_hubs.every(id => simState.activeHubs.has(id));
+    });
+    const base = scenarios.baseline;
+    if (named) {
+      return {
+        exact: named.id, totalN: named.orders_simulated,
+        baseMean: base.mean_cycle_days, newMean: named.mean_cycle_days, saved: named.mean_days_saved,
+        savedPct: named.cycle_reduction_pct, dh1:named.mean_h1_saved_days,
+        dh2:named.mean_h2_saved_days, dh3:named.mean_h3_saved_days,
+        baseLateRate:base.late_delivery_count/base.orders_simulated,
+        newLateRate:named.late_delivery_count/named.orders_simulated,
+        lateEliminated:named.late_orders_eliminated, base1sRate:base.expected_one_star_rate,
+        new1sRate:named.expected_one_star_rate, oneStarAvoided:named.expected_one_star_avoided,
+        wipFreed:named.wip_freed_orders
+      };
+    }
     const cohorts = DATA.redesign.micro_cohorts;
     const lam = DATA.redesign.daily_throughput_lambda;
 
@@ -908,9 +951,19 @@
   function updateSimulator() {
     document.getElementById("val-boleto").textContent = `${simState.boleto}%`;
     document.getElementById("val-seller").textContent = `${simState.seller}%`;
-    document.getElementById("val-hub").textContent = `${simState.hubShare}%`;
+    document.getElementById("val-hub").textContent = `${simState.transitReduction}%`;
 
     const res = runBrowserSimulation();
+    const rd = DATA.redesign, a = rd.route.assignment;
+    document.getElementById("sim-parity-note").textContent = res.exact ?
+      `Order-level result · ${fmtInt(res.totalN)} orders · ${fmtPct(rd.scenarios[res.exact].calendar_late_rate,2)} late by calendar day` :
+      `Approximate custom result · ${fmtInt(rd.micro_cohorts.length)} groups. The combined preset differs from its grouped estimate by ${rd.simulator_parity.late_rate_abs_diff_pp.toFixed(3)} percentage points.`;
+    document.querySelectorAll("#preset-buttons .preset-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.preset === res.exact);
+      btn.setAttribute("aria-pressed", String(btn.dataset.preset === res.exact));
+    });
+    document.getElementById("assignment-note").textContent =
+      `Combined preset comparison · Removing ${fmtPct(a.fraction,0)} of excess transit on every eligible order gives ${fmtPct(a.partial_rate,2)} late. Randomly assigning the full reduction to ${fmtPct(a.fraction,0)} of eligible orders gives ${fmtPct(a.random_rate,2)} in expectation. Ratings are associations. All changes are modeled.`;
     const cards = [
       {
         cls: "indigo",
@@ -924,21 +977,21 @@
         label: "Simulated Late Rate",
         val: fmtPct(res.newLateRate, 2),
         sub: `vs. ${fmtPct(res.baseLateRate, 2)} baseline`,
-        delta: res.lateEliminated > 0 ? `${fmtInt(res.lateEliminated)} orders saved` : "0 saved",
+        delta: res.lateEliminated > 0 ? `${fmtInt(res.lateEliminated)} fewer late orders` : "No change",
       },
       {
         cls: "teal",
-        label: "Late Orders Eliminated",
+        label: "Fewer late orders",
         val: fmtInt(res.lateEliminated),
         sub: `${fmtPct(res.lateEliminated / Math.max(res.baseLateRate * res.totalN, 1), 1)} of all late orders`,
-        delta: "Direct SLA gain",
+        delta: "Modeled change",
       },
       {
         cls: "amber",
-        label: "1-Star Reviews Avoided",
+        label: "Fewer one-star ratings",
         val: `~${fmtInt(res.oneStarAvoided)}`,
         sub: `Exp. ${fmtPct(res.new1sRate, 2)} vs ${fmtPct(res.base1sRate, 2)}`,
-        delta: "Empirical curve",
+        delta: "Association only",
       },
       {
         cls: "blue",
@@ -967,7 +1020,7 @@
       [
         {
           type: "waterfall",
-          x: ["Baseline Cycle", "Lever A: Boleto/Pix", "Lever B: Seller SLA", "Lever C: Reg. Hubs", "Simulated Future"],
+          x: ["Baseline Cycle", "Payment", "Seller", "Transit", "Simulated Future"],
           measure: ["absolute", "relative", "relative", "relative", "total"],
           y: [res.baseMean, -res.dh1, -res.dh2, -res.dh3, res.newMean],
           text: [
@@ -1026,7 +1079,9 @@
 
   /* ================= TAB ROUTING & INIT ================= */
   function renderTab(tabId) {
-    if (tabId === "kpis") {
+    if (tabId === "route") {
+      renderRoute();
+    } else if (tabId === "kpis") {
       if (!renderedTabs.has("kpis")) {
         renderExecKPIs();
         renderThroughputChart();
@@ -1074,21 +1129,116 @@
     }
   }
 
+  function renderRoute() {
+    const r = DATA.redesign.route, current = r[routeRule], lane = current.lane;
+    const text = (id,value) => { document.getElementById(id).textContent = value; };
+    text("route-share",fmtPct(lane.met_share,2));
+    text("route-count",`${fmtInt(lane.handoff_met)} of ${fmtInt(lane.late)} late deliveries · ${fmtInt(lane.orders)} total orders on the route.`);
+    const groups = [lane,current.single,current.national];
+    const labels = ["SP → RJ","One seller¹","Brazil"];
+    const traces = [true,false].map(met => ({
+      name:met ? "On time" : "Late", type:"bar", orientation:"h", y:labels,
+      x:groups.map(g => (met ? g.met_share : 1-g.met_share) * 100),
+      text:groups.map(g => fmtPct(met ? g.met_share : 1-g.met_share,1)),textposition:"inside",
+      insidetextanchor:"middle",textfont:{size:13,color:met ? "white" : "#362b16"},
+      marker:{color:met ? "#3653ac" : "#f6c574"},
+      customdata:groups.map(g=>fmtInt(met ? g.handoff_met : g.handoff_late)),
+      hovertemplate:"%{y} · %{customdata} orders<extra>%{fullData.name}</extra>"
+    }));
+    Plotly.react("route-plot",traces,baseLayout({
+      barmode:"stack",bargap:.3,height:210,margin:{t:8,l:78,r:8,b:45},
+      legend:{orientation:"h",y:-.1,x:0},uniformtext:{minsize:9,mode:"hide"},
+      xaxis:{visible:false,range:[0,100],fixedrange:true},
+      yaxis:{fixedrange:true,autorange:"reversed",tickfont:{size:12},automargin:true}
+    }),PLOT_CONFIG);
+    text("route-compare",`¹ Single-seller SP → RJ orders only. ${fmtInt(current.single.handoff_met)} of ${fmtInt(current.single.late)} late deliveries met the seller deadline.`);
+    text("route-midnight",`${fmtInt(r.midnight)} of ${fmtInt(r.orders)} promises are recorded at midnight. Counting the full promised day as on time changes ${fmtInt(r.changed)} orders nationwide.`);
+    document.getElementById("rule-table").innerHTML = ["calendar","timestamp"].map(rule => {
+      const row = r[rule];
+      return `<tr class="${routeRule===rule?"selected-rule":""}"><th scope="row">${rule==="calendar"?"End of day":"Stored time"}</th>
+        <td>${fmtInt(row.national.late)} (${fmtPct(row.national.late_rate,2)})</td><td>${fmtInt(row.lane.late)}</td>
+        <td>${fmtInt(row.lane.handoff_met)} (${fmtPct(row.lane.met_share,2)})</td></tr>`;
+    }).join("");
+    text("route-detail",`Compare like seasons. The on-time handoff share among late route orders was ${fmtPct(current.year["2017"].met_share,1)} in 2017 and ${fmtPct(current.year["2018"].met_share,1)} in 2018.`);
+    renderPilot();
+  }
+
+  function renderPilot() {
+    const pilot = DATA.redesign.route.pilot;
+    const sample = pilot.cases[Number(document.getElementById("pilot-target").value)];
+    const fee = document.getElementById("pilot-fee");
+    const result = sample[routeRule];
+    const cost = fee.valueAsNumber * pilot.eligible;
+    const each = result.incremental_on_time ? cost/result.incremental_on_time : null;
+    const money = v => "R$" + fmtNum(v,2);
+    document.getElementById("pilot-size").textContent =
+      `${fmtInt(pilot.eligible)} single-seller orders · ${fmtPct(pilot.time_fraction,0)} of excess transit removed · payment and seller times unchanged.`;
+    const valid = fee.validity.valid && Number.isFinite(cost);
+    document.getElementById("pilot-output").innerHTML = !valid ? "Enter a cost from 0 to 1,000 in increments of 0.25." :
+      `<strong>${each===null ? "No improvement" : money(each)}</strong> per extra on-time delivery
+        <p>${money(cost)} ÷ ${fmtInt(result.incremental_on_time)} additional on-time orders. Modeled P90 transit falls from ${fmtNum(pilot.p90_days,1)} to ${fmtNum(sample.p90_days,1)} days.</p>`;
+    document.getElementById("pilot-rule").textContent =
+      `Illustrative ceiling · ${money(pilot.ceiling_brl)} per additional on-time delivery. ${valid && each!==null && each<=pilot.ceiling_brl ? "Within budget for a controlled test." : "Revisit the cost before testing."} These estimates assume the extra fee applies to every eligible shipment.`;
+  }
+
   function wireControls() {
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-tab");
-        if (target === activeTab) return;
-        activeTab = target;
-        document.querySelectorAll(".tab-btn").forEach((b) => {
-          const isAct = b.getAttribute("data-tab") === target;
-          b.classList.toggle("active", isAct);
-          b.setAttribute("aria-selected", String(isAct));
-        });
-        document.querySelectorAll(".tab-panel").forEach((p) => {
-          p.classList.toggle("active", p.id === `tab-${target}`);
-        });
-        renderTab(target);
+    const pilot = DATA.redesign.route.pilot;
+    const targets = document.getElementById("pilot-target");
+    targets.innerHTML = pilot.cases.map((c,i) => `<option value="${i}">${c.target_days} days</option>`).join("");
+    targets.value = "1";
+    targets.addEventListener("change",renderPilot);
+    const fee = document.getElementById("pilot-fee");
+    fee.value = pilot.extra_per_order_brl.toFixed(2);
+    fee.addEventListener("input",renderPilot);
+    const rules = document.querySelectorAll("#rule button");
+    rules.forEach(btn => btn.addEventListener("click", () => {
+      routeRule = btn.dataset.rule;
+      rules.forEach(b => { b.classList.toggle("active",b===btn); b.setAttribute("aria-pressed",String(b===btn)); });
+      renderRoute();
+    }));
+    const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+    const activateTab = (btn, moveFocus = false) => {
+      const target = btn.getAttribute("data-tab");
+      if (target === activeTab && !moveFocus) return;
+      activeTab = target;
+      tabBtns.forEach((b) => {
+        const isAct = b === btn;
+        b.classList.toggle("active", isAct);
+        b.setAttribute("aria-selected", String(isAct));
+        b.setAttribute("tabindex", isAct ? "0" : "-1");
+      });
+      document.querySelectorAll(".tab-panel").forEach((p) => {
+        const isAct = p.id === `tab-${target}`;
+        p.classList.toggle("active", isAct);
+        p.setAttribute("aria-hidden", String(!isAct));
+      });
+      if (moveFocus) btn.focus();
+      renderTab(target);
+    };
+    tabBtns.forEach((btn, idx) => {
+      const target = btn.getAttribute("data-tab");
+      const panel = document.getElementById(`tab-${target}`);
+      if (!btn.id) btn.id = `tab-btn-${target}`;
+      btn.setAttribute("aria-controls", `tab-${target}`);
+      btn.setAttribute("tabindex", btn.classList.contains("active") ? "0" : "-1");
+      if (panel) {
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", btn.id);
+        panel.setAttribute("aria-hidden", String(!panel.classList.contains("active")));
+      }
+      btn.addEventListener("click", () => activateTab(btn, false));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const step = e.key === "ArrowRight" ? 1 : -1;
+          activateTab(tabBtns[(idx + step + tabBtns.length) % tabBtns.length], true);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          activateTab(tabBtns[0], true);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          activateTab(tabBtns[tabBtns.length - 1], true);
+        }
       });
     });
 
@@ -1119,7 +1269,7 @@
     const sliderMap = [
       ["slider-boleto", "boleto"],
       ["slider-seller", "seller"],
-      ["slider-hub", "hubShare"],
+      ["slider-hub", "transitReduction"],
     ];
     sliderMap.forEach(([id, key]) => {
       document.getElementById(id).addEventListener("input", (e) => {
@@ -1134,34 +1284,34 @@
         const key = btn.getAttribute("data-preset");
         const sc = DATA.redesign.scenarios[key];
         if (!sc) return;
-        simState.boleto = Math.round(sc.params.boleto_adoption * 100);
+        simState.boleto = Math.round(sc.params.boleto_excess_reduction * 100);
         simState.seller = Math.round(sc.params.seller_tail_reduction * 100);
-        simState.hubShare = Math.round(sc.params.hub_reroute_share * 100);
+        simState.transitReduction = Math.round(sc.params.hub_excess_reduction * 100);
         simState.activeHubs = new Set(sc.params.active_hubs);
         document.getElementById("slider-boleto").value = simState.boleto;
         document.getElementById("slider-seller").value = simState.seller;
-        document.getElementById("slider-hub").value = simState.hubShare;
+        document.getElementById("slider-hub").value = simState.transitReduction;
         document.querySelectorAll("#preset-buttons .preset-btn").forEach((b) => b.classList.toggle("active", b === btn));
         renderHubToggles();
         updateSimulator();
       });
     });
 
+    let resizeTimer = null;
     window.addEventListener("resize", () => {
-      renderTab(activeTab);
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => renderTab(activeTab), 120);
     });
   }
 
   function hydrateHeaderAndFooter() {
     const a = DATA.audit;
     const wk = DATA.weekly_kpis.active_window;
-    const par = DATA.redesign.simulator_parity;
+
     document.getElementById("header-subtitle").textContent =
-      `Brazilian E-Commerce Public Dataset · ${a.date_range.min_purchase} to ${a.date_range.max_purchase} · ${fmtInt(a.clean_cycle_orders)} clean cycle orders`;
+      `Brazil · ${a.date_range.min_purchase.slice(0,4)}–${a.date_range.max_purchase.slice(0,4)} · ${fmtInt(a.clean_cycle_orders)} complete deliveries`;
     document.getElementById("pill-orders").textContent = `${fmtInt(a.total_orders)} orders`;
-    document.getElementById("pill-window").textContent = `Window: ${wk.start} → ${wk.end}`;
-    document.getElementById("sim-parity-note").textContent =
-      `Live replay across ${fmtInt(par.micro_cohort_count)} micro-cohorts (parity vs exact ${fmtInt(DATA.redesign.simulation_cohort_orders)}-order replay: ${par.cycle_days_abs_diff.toFixed(3)}d cycle, ${par.late_rate_abs_diff_pp.toFixed(2)} pp late rate)`;
+    document.getElementById("pill-window").textContent = `Weekly series · ${wk.start} to ${wk.end}`;
     document.getElementById("footer-audit").textContent =
       `${fmtInt(a.excluded_delivered_orders)} delivered timestamp anomalies excluded (${fmtPct(a.excluded_delivered_pct, 2)})`;
   }
@@ -1175,7 +1325,7 @@
     }
     hydrateHeaderAndFooter();
     wireControls();
-    renderTab("kpis");
+    renderTab("route");
   }
 
   document.addEventListener("DOMContentLoaded", boot);

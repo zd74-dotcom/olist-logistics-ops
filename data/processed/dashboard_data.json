@@ -60,8 +60,8 @@
     "peak_weekly_throughput": 2073,
     "mean_seller_utilization": 0.3927,
     "mean_carrier_utilization": 0.5303,
-    "mean_unshipped_backlog_ratio": 1.046,
-    "peak_unshipped_backlog_ratio": 20.0,
+    "mean_unshipped_backlog_ratio": 0.822,
+    "peak_unshipped_backlog_ratio": 1.575,
     "late_delivery_rate": 0.082,
     "late_delivery_count": 7792,
     "seller_late_rate": 0.0914,
@@ -111,8 +111,8 @@
         "median_hours": 44.37,
         "p90_hours": 144.47,
         "share_of_total": 0.226,
-        "nva_mean_days": 0.2799,
-        "va_mean_days": 2.5719,
+        "nva_mean_days": 0.2798,
+        "va_mean_days": 2.572,
         "sla_breach_rate": 0.0914,
         "sla_breach_count": 8688,
         "avg_excess_when_late_days": 3.06,
@@ -4646,8 +4646,8 @@
         2326
       ],
       "unshipped_backlog_ratio": [
-        20.0,
-        0.926,
+        null,
+        null,
         0.992,
         0.849,
         0.752,
@@ -4735,8 +4735,8 @@
       ],
       "in_transit_backlog_ratio": [
         null,
-        7.889,
-        2.145,
+        null,
+        null,
         2.263,
         2.082,
         1.624,
@@ -4823,9 +4823,9 @@
       ],
       "mean_unshipped_wip": 901.3,
       "mean_in_transit_wip": 1932.3,
-      "mean_unshipped_backlog_ratio": 1.046,
-      "peak_unshipped_backlog_ratio": 20.0,
-      "mean_in_transit_backlog_ratio": 1.911
+      "mean_unshipped_backlog_ratio": 0.822,
+      "peak_unshipped_backlog_ratio": 1.575,
+      "mean_in_transit_backlog_ratio": 1.836
     },
     "defects": {
       "late_delivery_rate": [
@@ -5167,6 +5167,210 @@
     }
   ],
   "redesign": {
+    "route": {
+      "orders": 95082,
+      "midnight": 95082,
+      "changed": 1283,
+      "calendar": {
+        "national": {
+          "orders": 95082,
+          "late": 6509,
+          "late_rate": 0.06845670053217223,
+          "handoff_met": 4695,
+          "handoff_late": 1814,
+          "met_share": 0.721308956829006
+        },
+        "lane": {
+          "orders": 8060,
+          "late": 1149,
+          "late_rate": 0.1425558312655087,
+          "handoff_met": 910,
+          "handoff_late": 239,
+          "met_share": 0.7919930374238469
+        },
+        "single": {
+          "orders": 7955,
+          "late": 1144,
+          "late_rate": 0.14380892520427405,
+          "handoff_met": 906,
+          "handoff_late": 238,
+          "met_share": 0.791958041958042
+        },
+        "year": {
+          "2016": {
+            "orders": 17,
+            "late": 0,
+            "late_rate": 0.0,
+            "handoff_met": 0,
+            "handoff_late": 0,
+            "met_share": null
+          },
+          "2017": {
+            "orders": 3997,
+            "late": 498,
+            "late_rate": 0.12459344508381286,
+            "handoff_met": 355,
+            "handoff_late": 143,
+            "met_share": 0.7128514056224899
+          },
+          "2018": {
+            "orders": 4046,
+            "late": 651,
+            "late_rate": 0.16089965397923875,
+            "handoff_met": 555,
+            "handoff_late": 96,
+            "met_share": 0.8525345622119815
+          }
+        }
+      },
+      "timestamp": {
+        "national": {
+          "orders": 95082,
+          "late": 7792,
+          "late_rate": 0.08195031656885636,
+          "handoff_met": 5664,
+          "handoff_late": 2128,
+          "met_share": 0.7268993839835729
+        },
+        "lane": {
+          "orders": 8060,
+          "late": 1260,
+          "late_rate": 0.15632754342431762,
+          "handoff_met": 999,
+          "handoff_late": 261,
+          "met_share": 0.7928571428571428
+        },
+        "single": {
+          "orders": 7955,
+          "late": 1254,
+          "late_rate": 0.15763670647391578,
+          "handoff_met": 994,
+          "handoff_late": 260,
+          "met_share": 0.7926634768740032
+        },
+        "year": {
+          "2016": {
+            "orders": 17,
+            "late": 0,
+            "late_rate": 0.0,
+            "handoff_met": 0,
+            "handoff_late": 0,
+            "met_share": null
+          },
+          "2017": {
+            "orders": 3997,
+            "late": 548,
+            "late_rate": 0.13710282712034025,
+            "handoff_met": 392,
+            "handoff_late": 156,
+            "met_share": 0.7153284671532847
+          },
+          "2018": {
+            "orders": 4046,
+            "late": 712,
+            "late_rate": 0.175976272862086,
+            "handoff_met": 607,
+            "handoff_late": 105,
+            "met_share": 0.8525280898876404
+          }
+        }
+      },
+      "assignment": {
+        "eligible": 27363,
+        "fraction": 0.6,
+        "partial_late": 4106,
+        "partial_rate": 0.043183778212490274,
+        "random_expected_late": 4970.2,
+        "random_rate": 0.05227277507835342
+      },
+      "combined_sensitivity": [
+        {
+          "target_days": 2.23,
+          "mean_cycle_days": 10.775832693260817,
+          "cycle_reduction": 0.14599272092617907,
+          "timestamp_late": 0.043183778212490274
+        },
+        {
+          "target_days": 4.5,
+          "mean_cycle_days": 10.885550053305597,
+          "cycle_reduction": 0.1372973906638964,
+          "timestamp_late": 0.0436675711491134
+        },
+        {
+          "target_days": 5.5,
+          "mean_cycle_days": 10.929582654259393,
+          "cycle_reduction": 0.13380771494216656,
+          "timestamp_late": 0.04399360551944637
+        },
+        {
+          "target_days": 6.5,
+          "mean_cycle_days": 10.969310489838158,
+          "cycle_reduction": 0.13065920088001612,
+          "timestamp_late": 0.04440377779180076
+        }
+      ],
+      "pilot": {
+        "eligible": 7955,
+        "p90_days": 26.81206944444445,
+        "mean_freight_brl": 23.186341923318672,
+        "time_fraction": 0.6,
+        "extra_per_order_brl": 2.0,
+        "ceiling_brl": 40.0,
+        "cases": [
+          {
+            "target_days": 4.5,
+            "orders": 7955,
+            "p90_days": 13.424827777777779,
+            "calendar": {
+              "before_late": 1144,
+              "after_late": 252,
+              "incremental_on_time": 892,
+              "brl_per_recovered": 17.836322869955158
+            },
+            "timestamp": {
+              "before_late": 1254,
+              "after_late": 298,
+              "incremental_on_time": 956,
+              "brl_per_recovered": 16.64225941422594
+            }
+          },
+          {
+            "target_days": 5.5,
+            "orders": 7955,
+            "p90_days": 14.024827777777778,
+            "calendar": {
+              "before_late": 1144,
+              "after_late": 278,
+              "incremental_on_time": 866,
+              "brl_per_recovered": 18.371824480369515
+            },
+            "timestamp": {
+              "before_late": 1254,
+              "after_late": 337,
+              "incremental_on_time": 917,
+              "brl_per_recovered": 17.350054525627044
+            }
+          },
+          {
+            "target_days": 6.5,
+            "orders": 7955,
+            "p90_days": 14.62482777777778,
+            "calendar": {
+              "before_late": 1144,
+              "after_late": 314,
+              "incremental_on_time": 830,
+              "brl_per_recovered": 19.16867469879518
+            },
+            "timestamp": {
+              "before_late": 1254,
+              "after_late": 380,
+              "incremental_on_time": 874,
+              "brl_per_recovered": 18.20366132723112
+            }
+          }
+        ]
+      }
+    },
     "simulation_cohort_orders": 95082,
     "daily_throughput_lambda": 157.05,
     "credit_card_median_days": 0.0112,
@@ -5191,7 +5395,7 @@
       },
       "north_hub": {
         "id": "north_hub",
-        "label": "North Regional Hub (Belem / Manaus Gateway)",
+        "label": "North Regional Hub (Bel\u00e9m / Manaus Gateway)",
         "orders": 1491,
         "current_mean_carrier_days": 19.29,
         "current_median_carrier_days": 16.42,
@@ -5296,10 +5500,10 @@
     "scenarios": {
       "baseline": {
         "params": {
-          "boleto_adoption": 0.0,
+          "boleto_excess_reduction": 0.0,
           "seller_tail_reduction": 0.0,
           "active_hubs": [],
-          "hub_reroute_share": 0.0
+          "hub_excess_reduction": 0.0
         },
         "orders_simulated": 95082,
         "mean_h1_days": 0.4021,
@@ -5315,6 +5519,8 @@
         "cycle_reduction_pct": 0.0,
         "late_delivery_rate": 0.082,
         "late_delivery_count": 7792,
+        "calendar_late_count": 6509,
+        "calendar_late_rate": 0.068457,
         "late_orders_eliminated": 0,
         "late_reduction_pct": 0.0,
         "expected_one_star_rate": 0.0986,
@@ -5363,10 +5569,10 @@
       },
       "payment_only": {
         "params": {
-          "boleto_adoption": 0.8,
+          "boleto_excess_reduction": 0.8,
           "seller_tail_reduction": 0.0,
           "active_hubs": [],
-          "hub_reroute_share": 0.0
+          "hub_excess_reduction": 0.0
         },
         "orders_simulated": 95082,
         "mean_h1_days": 0.1908,
@@ -5382,6 +5588,8 @@
         "cycle_reduction_pct": 0.0167,
         "late_delivery_rate": 0.0794,
         "late_delivery_count": 7550,
+        "calendar_late_count": 6353,
+        "calendar_late_rate": 0.066816,
         "late_orders_eliminated": 242,
         "late_reduction_pct": 0.0311,
         "expected_one_star_rate": 0.0976,
@@ -5426,14 +5634,14 @@
           }
         },
         "id": "payment_only",
-        "label": "Lever A: Instant Boleto / Pix (80%)"
+        "label": "Boleto excess reduced by 80%"
       },
       "seller_sla_only": {
         "params": {
-          "boleto_adoption": 0.0,
+          "boleto_excess_reduction": 0.0,
           "seller_tail_reduction": 0.75,
           "active_hubs": [],
-          "hub_reroute_share": 0.0
+          "hub_excess_reduction": 0.0
         },
         "orders_simulated": 95082,
         "mean_h1_days": 0.4021,
@@ -5449,6 +5657,8 @@
         "cycle_reduction_pct": 0.0166,
         "late_delivery_rate": 0.0744,
         "late_delivery_count": 7072,
+        "calendar_late_count": 5855,
+        "calendar_late_rate": 0.061578,
         "late_orders_eliminated": 720,
         "late_reduction_pct": 0.0924,
         "expected_one_star_rate": 0.0949,
@@ -5493,11 +5703,11 @@
           }
         },
         "id": "seller_sla_only",
-        "label": "Lever B: Seller SLA Tail-Shift (75%)"
+        "label": "Seller overrun reduced by 75%"
       },
       "regional_hubs_only": {
         "params": {
-          "boleto_adoption": 0.0,
+          "boleto_excess_reduction": 0.0,
           "seller_tail_reduction": 0.0,
           "active_hubs": [
             "northeast_hub",
@@ -5505,7 +5715,7 @@
             "rj_crossdock",
             "south_hub"
           ],
-          "hub_reroute_share": 0.6
+          "hub_excess_reduction": 0.6
         },
         "orders_simulated": 95082,
         "mean_h1_days": 0.4021,
@@ -5521,6 +5731,8 @@
         "cycle_reduction_pct": 0.1126,
         "late_delivery_rate": 0.0529,
         "late_delivery_count": 5029,
+        "calendar_late_count": 4005,
+        "calendar_late_rate": 0.042122,
         "late_orders_eliminated": 2763,
         "late_reduction_pct": 0.3546,
         "expected_one_star_rate": 0.0847,
@@ -5565,11 +5777,11 @@
           }
         },
         "id": "regional_hubs_only",
-        "label": "Lever C: Regional Hub Rerouting (60%)"
+        "label": "Excess transit reduced by 60%"
       },
       "combined_target": {
         "params": {
-          "boleto_adoption": 0.8,
+          "boleto_excess_reduction": 0.8,
           "seller_tail_reduction": 0.75,
           "active_hubs": [
             "northeast_hub",
@@ -5577,7 +5789,7 @@
             "rj_crossdock",
             "south_hub"
           ],
-          "hub_reroute_share": 0.6
+          "hub_excess_reduction": 0.6
         },
         "orders_simulated": 95082,
         "mean_h1_days": 0.1908,
@@ -5593,6 +5805,8 @@
         "cycle_reduction_pct": 0.146,
         "late_delivery_rate": 0.0432,
         "late_delivery_count": 4106,
+        "calendar_late_count": 3240,
+        "calendar_late_rate": 0.034076,
         "late_orders_eliminated": 3686,
         "late_reduction_pct": 0.473,
         "expected_one_star_rate": 0.0806,
@@ -5637,7 +5851,7 @@
           }
         },
         "id": "combined_target",
-        "label": "Combined Future State (A+B+C)"
+        "label": "Combined assumptions"
       }
     },
     "scenario_order": [

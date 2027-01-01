@@ -1,196 +1,116 @@
-# Olist Brazilian E-Commerce: Logistics & Operations Process Improvement Report
+# Test a dedicated pickup on São Paulo → Rio de Janeiro
 
-**Dataset:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)  
-**Scope:** 99,441 marketplace orders (2016-09-04 to 2018-10-17)  
-**Clean 3-Handoff Cycle Cohort:** 95,082 delivered orders with strictly ordered timestamps  
-**Active Control Tower Window:** 2017-01-02 to 2018-08-26 (86 full weeks)
+I traced **95,082 delivered orders** through payment, seller handoff and carrier transit. On São Paulo → Rio de Janeiro, **910 of 1,149** orders delivered after the promised day met the seller deadline (79.20%). The share was 79.29% under the stricter timestamp rule. I recommend a dedicated pickup trial with checkout promises held fixed.
 
----
+![Route evidence and pilot economics](figures/dashboard.png)
 
-## 1. Executive Summary
+## Is the signal robust to the customer promise?
 
-Analyzing **99,441 real marketplace orders** across **3,095 sellers** and all **27 Brazilian states** reveals that Olist's order-to-delivery cycle averages **12.62 days** (median **10.27 days**, P90 **23.16 days**). Rather than failing randomly, delays cluster sharply across three structural bottlenecks:
+The stored promise is midnight in 95,082 of 95,082 usable orders. Deliveries later on that day account for all 1,283 classification changes. The source does not specify whether customers were promised an exact time. Use the calendar rule for the pilot and show both definitions in the historical analysis.
 
-1. **Logistics Carrier Linehaul (H3):** Accounts for **74.2%** of total cycle time (9.36 days mean; P90 18.9 days). Southeast-to-Northeast and Southeast-to-North shipments experience multi-week transit times far above intra-state benchmarks (3.66 days median).
-2. **Seller Handoff SLA Overruns (H2):** Accounts for **22.6%** of total cycle time (2.85 days mean), with **9.1%** (8,688 orders) tendered to carriers past `shipping_limit_date`. When a seller misses `shipping_limit_date`, downstream late deliveries and 1-star reviews spike sharply.
-3. **Payment Gateway Approval Latency (H1):** Accounts for **3.2%** of total cycle time (9.7 hours mean). Asynchronous `boleto` bank slips drive the overwhelming majority of total payment waiting hours.
+| Late definition | Late nationwide | Late on route | Seller on time among late route orders |
+|---|---:|---:|---:|
+| After the promised day | 6,509 / 95,082 (6.85%) | 1,149 / 8,060 (14.26%) | 910 (79.20%) |
+| After the stored timestamp | 7,792 / 95,082 (8.20%) | 1,260 / 8,060 (15.63%) | 999 (79.29%) |
 
-| Metric | Baseline (As-Is) | Combined Redesign (A+B+C) | Delta / Impact |
-| --- | ---: | ---: | ---: |
-| Mean Order-to-Delivery Cycle Time | 12.62 days | 10.78 days | -1.84 days (-14.6%) |
-| Late Delivery Rate (Actual > Est.) | 8.2% | 4.3% | -3.9% (3,686 orders saved) |
-| Expected 1-Star Review Rate | 9.9% | 8.1% | ~1,707 1-star reviews avoided |
-| Little's Law Avg Pipeline WIP | 1,982 orders | 1,692 orders | 289 orders freed |
-| Late Delivery 1-Star Multiplier | **7.02x** | Late: 46.3% vs On-Time: 6.6% | Delivery SLA is the #1 CX lever |
+Restricting the route to 7,955 single-seller orders gives 906 of 1,144 calendar-late deliveries with an on-time handoff (79.20%). Using the highest-priced item as primary seller and the latest item deadline can otherwise hide an earlier deadline on a multi-seller order.
 
----
+### Season and order mix
 
-## 2. Dataset Scope & Data Quality Audit
+| Purchase year | Route orders | Calendar-late | Of those, seller on time |
+|---|---:|---:|---:|
+| 2016 | 17 | 0 | 0 (No late orders) |
+| 2017 | 3,997 | 498 | 355 (71.3%) |
+| 2018 | 4,046 | 651 | 555 (85.3%) |
 
-All satellite tables (`items`, `payments`, `reviews`, `customers`, `sellers`, `products`) were aggregated strictly to **`order_id` grain** prior to joining, preventing fan-out duplication (551 duplicate review rows removed by taking latest `review_creation_date`).
+A changing mix of sellers, holidays and partial years could explain variation. Match within seller and ship week. A timely handoff points to the next stage to investigate. It cannot distinguish slow transit from an ambitious promise or a delayed scan.
 
-- **Raw Table Row Counts:** Orders `99,441` · Order Items `112,650` · Payments `103,886` · Reviews `99,224` · Customers `99,441` · Sellers `3,095` · Products `32,951`.
-- **Order Status Breakdown:** Delivered `96,478` · Shipped `1,107` · Canceled `625` · Unavailable `609` · Invoiced/Processing/Other `622`.
-- **Excluded Delivered Timestamp Anomalies (1,396 orders, 1.45% of delivered):**
-  - Missing `order_approved_at`: 14
-  - Missing `order_delivered_carrier_date`: 2
-  - Missing `order_delivered_customer_date`: 8
-  - Negative H1 (approval before purchase): 0
-  - Negative H2 (carrier handoff logged before payment approval): 1,350
-  - Negative H3 (customer delivery logged before carrier handoff): 23
+## What would the pickup test need to deliver?
 
----
+Consider all 7,955 single-seller route orders. Recorded mean freight was R$23.19 and P90 carrier transit was 26.81 days. For planning, reduce 60% of transit above each target, with all other stages fixed. Charge an illustrative R$2.00 extra for every eligible shipment. Divide total incremental freight by additional on-time deliveries. This replay uses historical outcomes for estimation only.
 
-## 3. 4-Lane Swimlane Process Map & Cycle Time Decomposition
+| Transit target | Modeled P90 | Extra on time by date | R$ per extra on time | Extra on time by timestamp |
+|---:|---:|---:|---:|---:|
+| 4.5 d | 13.42 d | 892 | 17.84 | 956 |
+| 5.5 d | 14.02 d | 866 | 18.37 | 917 |
+| 6.5 d | 14.62 d | 830 | 19.17 | 874 |
 
-The end-to-end fulfillment workflow spans **4 operational lanes** connected by 3 measurable timestamp handoffs. Using Little's Law ($L = \lambda W$) at the active operational throughput of **$\lambda = 157.1$ orders/day**, we quantify both elapsed duration and average WIP trapped inside each lane.
+Use R$40.00 per incremental on-time order as a decision example. Validate the ceiling with finance. The [trial protocol](pickup_trial.md) specifies pairing, randomization and stopping criteria. The [evaluator](../src/pilot.py) requires measured results. No live experiment is represented here.
 
-| Handoff / Lane | Mean | Median | P90 | P95 | % of Cycle | Avg WIP (Little's Law) | NVA Excess Mean |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **H1: Customer → Payment Gateway** | 9.7 h (0.40 d) | 0.3 h | 33.3 h | 45.8 h | 3.2% | 63 orders | 9.4 h |
-| **H2: Payment → Seller / Warehouse** | 2.85 d | 1.85 d | 6.02 d | 8.13 d | 22.6% | 448 orders | 0.28 d |
-| **H3: Seller → Logistics Carrier** | 9.36 d | 7.11 d | 18.95 d | 24.33 d | 74.2% | 1,471 orders | 6.06 d |
-| **Total Order-to-Delivery** | **12.62 d** | **10.27 d** | **23.16 d** | **29.40 d** | **100.0%** | **1,982 orders** | **6.73 d (53.3%)** |
+## How much do the national model assumptions matter?
 
-**NVA Benchmark Definitions:**
-- H1 NVA wait = $\max(0,\ H_1 - \text{Credit Card Median})$ where credit card median is **0.27 hours**.
-- H2 NVA overrun = $\max(0,\ \text{carrier\_date} - \text{shipping\_limit\_date})$.
-- H3 NVA excess transit = $\max(0,\ H_3 - \text{Intra-State P50})$ where intra-state carrier median is **3.66 days**.
+All named presets use individual orders and the same original delivery promises. The payment setting removes a fraction of boleto approval time above the observed card median. The seller setting removes a fraction of overrun capped at the seller stage. The transit setting removes a fraction of the excess above its regional benchmark on each eligible order. Geography determines eligibility before shipment. An order below benchmark receives no reduction.
 
-![Cycle Time Decomposition](figures/01_cycle_time_decomposition.png)
+| Scenario | Mean cycle | Change | Late by timestamp | Late by day | Fewer timestamp-late orders |
+|---|---:|---:|---:|---:|---:|
+| Current Baseline (As-Is) | 12.62 d | 0.0% shorter | 8.20% | 6.85% | 0 |
+| Boleto excess reduced by 80% | 12.41 d | 1.7% shorter | 7.94% | 6.68% | 242 |
+| Seller overrun reduced by 75% | 12.41 d | 1.7% shorter | 7.44% | 6.16% | 720 |
+| Excess transit reduced by 60% | 11.20 d | 11.3% shorter | 5.29% | 4.21% | 2,763 |
+| Combined assumptions | 10.78 d | 14.6% shorter | 4.32% | 3.41% | 3,686 |
 
----
+The combined preset uses 27,363 geographically eligible shipments. Removing 60% of excess time on each gives **4.32%** late by timestamp. Randomly giving 60% of eligible orders the full modeled reduction yields **5.23%** in expectation. The latter averages the no-transit-change and full-transit-change indicators for each order. Payment and seller assumptions stay fixed.
 
-## 4. NVA Steps & Root-Cause Bottlenecks
+### Cross-dock sensitivity
 
-### 4.1 Payment Gateway Bottleneck (`boleto` vs. Instant Methods)
+The intra-Rio median is an optimistic reference for an interstate journey. These are national combined scenarios. Only the São Paulo → Rio target changes. The pickup test above covers a single lane with no other intervention.
 
-| Payment Type | Clean Orders | Order Share | Mean Wait | Median | P90 | Share of Total Wait Hours | Cancel/Unavail Rate | Late Delivery Rate |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Credit Card | 71,814 | 75.5% | 3.9 h | 0.3 h | 17.7 h | 30.4% | 1.15% | 8.0% |
-| Boleto | 18,888 | 19.9% | 32.2 h | 28.8 h | 65.4 h | 66.2% | 1.24% | 9.0% |
-| Voucher | 2,940 | 3.1% | 7.2 h | 0.3 h | 24.1 h | 2.3% | 3.62% | 7.1% |
-| Debit Card | 1,439 | 1.5% | 6.9 h | 0.8 h | 23.2 h | 1.1% | 0.85% | 7.9% |
+| SP → RJ benchmark | National mean cycle | Modeled reduction | Timestamp-late rate |
+|---:|---:|---:|---:|
+| 2.23 d | 10.78 d | 14.6% | 4.32% |
+| 4.50 d | 10.89 d | 13.7% | 4.37% |
+| 5.50 d | 10.93 d | 13.4% | 4.40% |
+| 6.50 d | 10.97 d | 13.1% | 4.44% |
 
-### 4.2 Seller Fulfillment Handoffs (`shipping_limit_date` Overruns)
+Custom sliders use 835 groups. For the combined scenario their difference from the exact result is 0.0002 days on mean cycle time and 0.087 percentage points on lateness. This is one validation point. Other settings can have different errors.
 
-| Group | Orders (% Share) | Mean H2 | Mean H3 | Mean Total Cycle | Late Delivery Rate | 1-Star Rate | Mean Review |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Seller On-Time | 86,394 (90.9%) | 2.21 d | 9.31 d | 11.91 d | 6.6% | 8.9% | 4.20 |
-| Seller Late (> shipping_limit_date) | 8,688 (9.1%) | 9.27 d | 9.90 d | 19.61 d | 24.5% | 19.0% | 3.70 |
+## National operations baseline
 
-**Seller Concentration:** Among **1,210 sellers** with $\ge 10$ orders (7,993 late handoffs):
-- Top **5%** of sellers drive **47.9%** of late handoffs.
-- Top **10%** of sellers drive **63.2%** of late handoffs.
-- Top **20%** of sellers drive **79.2%** of late handoffs.
+Payment averages 9.7 hours, seller processing 2.85 days and transit 9.36 days. Mean order cycle is 12.62 days and P90 is 23.16 days. Seller handoffs run late at a rate of 9.14%. Among all placed orders 1.24% were cancelled or unavailable.
 
-![Payment and Seller Bottlenecks](figures/02_payment_and_seller_bottlenecks.png)
+Across 86 active weeks from 2017-01-02 to 2018-08-26, weekly delivered volume averages 787.1 in 2017 and 1,576.9 in 2018. Little’s Law uses an average 157.05 deliveries per day. Multiplying that rate by a cycle change is a steady-state illustration. Throughput relative to a historical peak compares load with the busiest observed week. Physical capacity is unknown.
 
-### 4.3 Regional Carrier Transit & High-Volume Corridors
+The share of one-star ratings among reviewed orders was 6.6% for on-time and 46.3% for timestamp-late deliveries, using 94,443 linked reviews. Product quality, selection into review and other factors can affect both groups. The fitted curve describes association. It does not measure how many reviews a logistics program would prevent.
 
-Intra-state shipments represent **35.9%** of clean orders with **4.82d** mean carrier transit (6.1% late), whereas interstate shipments (**64.1%** of orders) average **11.91d** carrier transit (9.3% late).
+### Payment and delivery mix
 
-| Corridor (Seller → Customer) | Orders | Mean Carrier | P90 Carrier | Late Orders | Late Rate | 1-Star Rate |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| SP -> SP | 30,277 | 4.8 d | 9.6 d | 1,906 | 6.3% | 7.9% |
-| SP -> RJ | 8,060 | 12.9 d | 26.7 d | 1,260 | 15.6% | 16.2% |
-| SP -> MG | 7,339 | 9.1 d | 15.7 d | 471 | 6.4% | 9.5% |
-| SP -> RS | 3,531 | 13.0 d | 22.8 d | 273 | 7.7% | 9.8% |
-| SP -> PR | 3,061 | 9.6 d | 16.8 d | 167 | 5.5% | 8.6% |
-| PR -> SP | 2,889 | 7.7 d | 13.2 d | 103 | 3.6% | 7.9% |
-| MG -> SP | 2,511 | 7.7 d | 13.9 d | 108 | 4.3% | 6.9% |
-| SP -> SC | 2,290 | 12.6 d | 22.2 d | 256 | 11.2% | 11.2% |
-| SP -> BA | 2,279 | 16.5 d | 28.0 d | 341 | 15.0% | 14.4% |
-| MG -> MG | 1,489 | 5.6 d | 10.4 d | 46 | 3.1% | 6.4% |
+| Payment | Clean orders | Mean approval | P90 approval | Late by timestamp |
+|---|---:|---:|---:|---:|
+| Credit Card | 71,814 | 3.88 h | 17.66 h | 8.03% |
+| Boleto | 18,888 | 32.17 h | 65.36 h | 9.00% |
+| Voucher | 2,940 | 7.17 h | 24.13 h | 7.11% |
+| Debit Card | 1,439 | 6.87 h | 23.23 h | 7.92% |
 
-![Regional Corridors Heatmap](figures/04_regional_corridors_heatmap.png)
+| Destination | Orders | Late | Rate | Cumulative share of late volume |
+|---|---:|---:|---:|---:|
+| Sao Paulo | 39,902 | 2,376 | 5.95% | 30.5% |
+| Rio de Janeiro | 12,210 | 1,660 | 13.60% | 51.8% |
+| Minas Gerais | 11,186 | 634 | 5.67% | 59.9% |
+| Bahia | 3,210 | 452 | 14.08% | 65.7% |
+| Rio Grande do Sul | 5,260 | 382 | 7.26% | 70.6% |
 
----
+| Category | Orders | Late | Rate | Cumulative share of late volume |
+|---|---:|---:|---:|---:|
+| Bed Bath Table | 9,043 | 806 | 8.91% | 10.3% |
+| Health Beauty | 8,462 | 771 | 9.11% | 20.2% |
+| Sports Leisure | 7,410 | 582 | 7.85% | 27.7% |
+| Furniture Decor | 6,112 | 529 | 8.66% | 34.5% |
+| Computers Accessories | 6,425 | 502 | 7.81% | 40.9% |
 
-## 5. 80/20 Pareto Analysis
+## Control plan
 
-- **States:** Just **8 of 27 states** account for **80%** of all late deliveries (7,792 late orders).
-- **Categories:** Just **15 of 74 categories** account for **80%** of all late deliveries.
-- **Corridors:** Just **21 of 408 origin-destination corridors** account for **80%** of all late deliveries.
+| Owner | Check | Review and action |
+|---|---|---|
+| Logistics lead | Calendar-late share and P90 transit | Weekly against usual pickup, by seller and ship week. Investigate worsening tails before expanding. |
+| Marketplace finance | Freight per additional on-time order | Review actual bills when follow-up closes. Hold on a nonpositive gain or a ceiling breach. |
+| Data engineering | Timestamp order and missing scans | Daily. Check carrier confirmations before attributing any seller delay. Pause on a systematic feed error. |
+| Checkout owner | Original versus revised promises | Each release. Pause if the promise changes and retain all cancellations in the original arm. |
+| Customer operations | One-star share among reviewed orders | Weekly. Track response coverage and product mix alongside ratings. |
 
-### Top 10 Destination States by Late Delivery Volume
+## Input reconciliation
 
-| Rank | State | Region | Delivered | Late Orders | Late Rate | Cum. Share | Mean Carrier | 1-Star Rate |
-| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | SP (Sao Paulo) | Southeast | 39,902 | 2,376 | 5.9% | 30.5% | 5.6 d | 8.0% |
-| 2 | RJ (Rio de Janeiro) | Southeast | 12,210 | 1,660 | 13.6% | 51.8% | 12.1 d | 14.8% |
-| 3 | MG (Minas Gerais) | Southeast | 11,186 | 634 | 5.7% | 59.9% | 8.8 d | 9.0% |
-| 4 | BA (Bahia) | Northeast | 3,210 | 452 | 14.1% | 65.7% | 16.1 d | 13.3% |
-| 5 | RS (Rio Grande do Sul) | South | 5,260 | 382 | 7.3% | 70.6% | 12.1 d | 9.0% |
-| 6 | SC (Santa Catarina) | South | 3,492 | 346 | 9.9% | 75.1% | 11.7 d | 9.8% |
-| 7 | PR (Parana) | South | 4,842 | 245 | 5.1% | 78.2% | 8.8 d | 7.9% |
-| 8 | ES (Espirito Santo) | Southeast | 1,968 | 242 | 12.3% | 81.3% | 12.4 d | 11.0% |
-| 9 | CE (Ceara) | Northeast | 1,259 | 196 | 15.6% | 83.8% | 18.0 d | 13.5% |
-| 10 | PE (Pernambuco) | Northeast | 1,573 | 172 | 10.9% | 86.1% | 15.2 d | 11.7% |
+The eight raw tables resolve to 99,441 unique orders. Of 96,478 delivered orders, 1,396 lack complete, ordered timestamps. The exclusions include 1,350 handoff scans recorded before approval. Investigate event semantics, clock alignment and delayed ingestion. The timestamps cannot establish intent.
 
-### Top 10 Product Categories by Late Delivery Volume
+Item and payment rows are aggregated before joining. Order ID uniqueness and the sum of three nonnegative stage durations are tested. Weekly delivery metrics follow completion week. Cancellation rates follow purchase week. Raw order text is excluded from public dashboard assets.
 
-| Rank | Category | Delivered | Late Orders | Late Rate | Seller Late % | Cum. Share | Mean Cycle | 1-Star Rate |
-| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | Bed Bath Table | 9,043 | 806 | 8.9% | 8.0% | 10.3% | 13.1 d | 11.9% |
-| 2 | Health Beauty | 8,462 | 771 | 9.1% | 9.0% | 20.2% | 12.2 d | 9.0% |
-| 3 | Sports Leisure | 7,410 | 582 | 7.8% | 6.9% | 27.7% | 12.3 d | 8.8% |
-| 4 | Furniture Decor | 6,112 | 529 | 8.7% | 11.9% | 34.5% | 13.2 d | 11.1% |
-| 5 | Computers Accessories | 6,425 | 502 | 7.8% | 10.3% | 40.9% | 13.2 d | 11.3% |
-| 6 | Watches Gifts | 5,380 | 466 | 8.7% | 7.1% | 46.9% | 12.9 d | 10.4% |
-| 7 | Housewares | 5,575 | 398 | 7.1% | 9.5% | 52.0% | 11.2 d | 8.5% |
-| 8 | Telephony | 4,024 | 347 | 8.6% | 9.8% | 56.5% | 13.0 d | 10.2% |
-| 9 | Auto | 3,731 | 326 | 8.7% | 7.4% | 60.7% | 12.4 d | 9.8% |
-| 10 | Toys | 3,733 | 282 | 7.5% | 9.3% | 64.3% | 11.8 d | 9.0% |
-
-![Pareto States and Categories](figures/03_pareto_states_categories.png)
-
----
-
-## 6. Operations Control Tower KPIs
-
-Over the **86-week** active window (`2017-01-02` to `2018-08-26`):
-- **Throughput:** Mean **1,099.3** fulfilled orders/week; peak **2,073** orders/week (`2018-05-14`).
-- **Utilization (vs. Peak Capacity):** Sellers average **39.3%** utilization (peak 2,870/wk); carriers average **53.0%** utilization.
-- **Backlog Ratio (Unshipped Seller WIP / Weekly Shipped):** Averages **1.05 weeks** of backlog (peak **20.00 weeks**; avg **901** unshipped orders waiting in warehouse queue).
-- **Defect Rates:** Late delivery rate **8.2%** (7,792 orders) · Cancellation/unavailable rate **1.24%** (625 canceled + 609 unavailable) · 1-star review rate **9.8%** (jumping from **6.6%** on-time to **46.3%** late — a **7.02x** risk multiplier).
-
-![KPI Control Tower Trends](figures/05_kpi_control_tower_trends.png)
-
----
-
-## 7. Cycle Time & Process Redesign Counterfactual Model
-
-Every scenario is replayed **order-by-order across all 95,082 clean delivered orders** with valid SLA timestamps. Expected 1-star review impacts use a monotone-smoothed empirical response curve fitted directly to Olist's reviewed deliveries.
-
-### Regional Hub Benchmarks
-
-| Hub / Cross-Dock Intervention | Eligible Orders | Current Mean H3 | Target H3 | Current Late % | Potential Avg Saving | Benchmark Source |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Northeast Regional Hub (Recife / Salvador) | 7,491 | 16.82 d | 8.41 d | 14.5% | 8.69 d | Intra-Northeast median (n=423) |
-| North Regional Hub (Belem / Manaus Gateway) | 1,491 | 19.29 d | 10.48 d | 10.2% | 9.30 d | SE->Central-West median fallback (n=4,579) |
-| SP → RJ Cross-Dock Express Corridor | 8,060 | 12.94 d | 2.23 d | 15.6% | 10.71 d | Intra-RJ median (n=940) |
-| South Regional Hub (Curitiba / Porto Alegre) | 10,321 | 11.75 d | 6.23 d | 7.7% | 5.80 d | Intra-South median (n=3,012) |
-
-### Counterfactual Scenario Comparison
-
-| Scenario | Mean Cycle | Saved (% Red.) | Late Rate | Late Orders Eliminated | Exp. 1-Star Rate | 1-Star Avoided | WIP Freed |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Current Baseline (As-Is) | 12.62 d | -0.00 d (0.0%) | 8.2% | 0 | 9.9% | ~0 | 0 orders |
-| Lever A: Instant Boleto / Pix (80%) | 12.41 d | -0.21 d (1.7%) | 7.9% | 242 | 9.8% | ~90 | 33 orders |
-| Lever B: Seller SLA Tail-Shift (75%) | 12.41 d | -0.21 d (1.7%) | 7.4% | 720 | 9.5% | ~346 | 33 orders |
-| Lever C: Regional Hub Rerouting (60%) | 11.20 d | -1.42 d (11.3%) | 5.3% | 2,763 | 8.5% | ~1,321 | 223 orders |
-| Combined Future State (A+B+C) | 10.78 d | -1.84 d (14.6%) | 4.3% | 3,686 | 8.1% | ~1,707 | 289 orders |
-
-*Interactive Browser Simulator Parity:* Micro-cohort aggregation (835 buckets) reproduces the exact 95,082-order combined replay within **0.0002 days** cycle time and **0.087 percentage points** late delivery rate.
-
-![Redesign Before and After](figures/06_redesign_before_after.png)
-
----
-
-## 8. Prioritized Implementation Roadmap
-
-1. **Immediate (0–30 Days) — Boleto → Pix / Instant Settlement Incentives:** Offer small instant-payment discounts or checkout nudges targeting `boleto` orders (~19.9% of volume) to eliminate multi-day pre-pick approval latency without capex.
-2. **Near-Term (30–90 Days) — Automated Seller SLA Tail-Shifting:** Focus account management and automated dispatch reminders on the top 10–20% of sellers generating the majority of late handoffs past `shipping_limit_date`. Introduce penalty/ranking tiers linked to on-time tender compliance.
-3. **Medium-Term (90–180 Days) — SP → RJ Cross-Dock & Regional Forward Stocking:** Prioritize **SP → RJ** (the highest-volume bottleneck corridor) for dedicated daily cross-dock consolidation, followed by forward-stocking fast-moving SKUs in top Pareto categories into **Northeast** and **South** regional fulfillment hubs.
-4. **Ongoing Governance — Control Tower Cadence:** Track weekly unshipped backlog ratio, utilization headroom ahead of Q4/Black Friday peaks, and corridor-level P90 transit against dynamically calibrated `order_estimated_delivery_date` promises.
+[Source data](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) · [Stage durations](figures/01_cycle_time_decomposition.png) · [Regional heatmap](figures/04_regional_corridors_heatmap.png) · [Weekly trends](figures/05_kpi_control_tower_trends.png) · [Model comparison](figures/06_redesign_before_after.png)

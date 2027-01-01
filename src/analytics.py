@@ -128,7 +128,7 @@ def _compute_weekly_kpis(df: pd.DataFrame) -> Dict[str, Any]:
 
     # Exact end-of-week WIP & Backlog Ratios
     # Unshipped seller backlog: approved <= week_end AND (carrier_date is null OR carrier_date > week_end)
-    # excluding orders already canceled/unavailable (and not waiting past order_estimated_delivery_date? No, exclude canceled/unavailable).
+    # Exclude orders ultimately marked canceled or unavailable.
     eligible_seller = df[df["order_approved_at"].notna() & (~df["is_canceled_or_unavailable"])].copy()
     approved_ns = eligible_seller["order_approved_at"].values.astype("datetime64[s]").astype(np.int64)
     carrier_vals = eligible_seller["order_delivered_carrier_date"]
@@ -162,8 +162,9 @@ def _compute_weekly_kpis(df: pd.DataFrame) -> Dict[str, Any]:
 
         w_ship = int(ship_active_counts.iloc[idx])
         w_deliv = int(deliv_active_counts.iloc[idx])
-        unshipped_ratio.append(round(u_cnt / w_ship, 3) if w_ship > 0 else None)
-        in_transit_ratio.append(round(t_cnt / w_deliv, 3) if w_deliv > 0 else None)
+        min_backlog_vol = 100
+        unshipped_ratio.append(round(u_cnt / w_ship, 3) if w_ship >= min_backlog_vol else None)
+        in_transit_ratio.append(round(t_cnt / w_deliv, 3) if w_deliv >= min_backlog_vol else None)
 
     return {
         "active_window": {
@@ -269,7 +270,10 @@ def _compute_swimlane_metrics(df: pd.DataFrame, clean_df: pd.DataFrame, active_d
     )
 
     nva_h1 = np.maximum(0.0, clean_df["h1_payment_days"] - cc_median_days)
-    nva_h2 = np.maximum(0.0, clean_df["seller_delay_vs_limit_days"].fillna(0.0))
+    nva_h2 = np.minimum(
+        clean_df["h2_seller_days"],
+        np.maximum(0.0, clean_df["seller_delay_vs_limit_days"].fillna(0.0)),
+    )
     nva_h3 = np.maximum(0.0, clean_df["h3_carrier_days"] - intra_state_p50_days)
 
     mean_nva_h1 = float(nva_h1.mean())

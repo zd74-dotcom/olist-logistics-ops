@@ -283,6 +283,13 @@ def build_orders_dataset(raw_dir: Path, output_csv: Path | None = None) -> Tuple
         np.nan,
     )
 
+    # For a date-only promise, next midnight is the first late instant.
+    promised = df["order_estimated_delivery_date"]
+    actual = df["order_delivered_customer_date"]
+    df["is_calendar_late"] = np.where(
+        promised.notna() & actual.notna(), actual.dt.normalize() > promised.dt.normalize(), np.nan
+    )
+
     # Order status helpers
     df["is_delivered"] = df["order_status"] == "delivered"
     df["is_canceled_or_unavailable"] = df["order_status"].isin(["canceled", "unavailable"])
@@ -348,7 +355,7 @@ def build_orders_dataset(raw_dir: Path, output_csv: Path | None = None) -> Tuple
         "unique_sellers": int(items["seller_id"].nunique()),
         "unique_products": int(items["product_id"].nunique()),
         "unique_categories": int(df["product_category"].nunique()),
-        "multi_seller_orders": int(df["multi_seller"].fillna(False).sum()),
+        "multi_seller_orders": int(df["multi_seller"].eq(True).sum()),
         "duplicate_review_rows_removed": int(len(reviews) - rev_agg["order_id"].nunique()),
         "orders_with_review": int(df["review_score"].notna().sum()),
         "clean_orders_with_review": int(df[df["is_clean_cycle"]]["review_score"].notna().sum()),
