@@ -1,4 +1,4 @@
-"""Order-grain SP → RJ evidence and a prospective pickup trial planning model."""
+"""Order-level SP → RJ evidence, pickup trial planning and hub break-even costs."""
 from __future__ import annotations
 
 import numpy as np
@@ -55,6 +55,44 @@ def _transit_case(orders, target, fraction, per_order=COST_BRL):
         (orders.h3_carrier_days - reduction).quantile(.90)), **rates}
 
 
+def hub_economics(orders, benchmarks, *, fee=COST_BRL, ceiling=CEILING_BRL):
+    """Compare transit-only scenarios over the historical sample at unchanged promises.
+
+    Every geographically eligible order incurs the variable fee, even if it has
+    no excess transit. Fixed cost is unknown, so solve for the maximum supported
+    fixed cost and keep negative values when variable charges alone exceed value.
+    """
+    if not np.isfinite([fee, ceiling]).all() or min(fee, ceiling) < 0:
+        raise ValueError("Costs and values must be finite nonnegative BRL amounts")
+    if not orders.order_id.is_unique:
+        raise ValueError("Count each eligible order once")
+    areas = []
+    for code, benchmark in benchmarks.items():
+        eligible = orders.loc[orders.hub_zone.eq(code)]
+        if len(eligible) != benchmark["orders"] or eligible.empty:
+            raise ValueError(f"Inconsistent hub eligibility for {code}")
+        cost = len(eligible) * fee
+        cases = {}
+        for percent in (0, 40, 60, 80, 100):
+            results = _transit_case(eligible, benchmark["target_carrier_days"], percent / 100, fee)
+            cases[str(percent)] = {}
+            for rule in RULES:
+                gain = results[rule]["incremental_on_time"]
+                if gain < 0 or gain > len(eligible):
+                    raise ValueError("Invalid estimated on-time count")
+                cases[str(percent)][rule] = {
+                    "recovered": gain, "unit_cost_brl": results[rule]["brl_per_recovered"],
+                    "value_brl": gain * ceiling,
+                    "fixed_budget_brl": gain * ceiling - cost,
+                }
+        areas.append({
+            "id": code, "label": benchmark["label"], "orders": len(eligible),
+            "target_days": benchmark["target_carrier_days"], "target_source": benchmark["target_source"],
+            "variable_brl": cost, "cases": cases,
+        })
+    return {"fee_brl": fee, "ceiling_brl": ceiling, "areas": areas}
+
+
 def analyze_route(sim, benchmarks, combined):
     if not sim.order_id.is_unique or sim.is_seller_late.isna().any():
         raise ValueError("The comparison needs unique orders and a handoff deadline")
@@ -107,4 +145,5 @@ def analyze_route(sim, benchmarks, combined):
         "extra_per_order_brl": COST_BRL, "ceiling_brl": CEILING_BRL,
         "cases": [_transit_case(single, target, fraction) for target in PLANNING_TARGETS],
     }
+    analysis["hub_economics"] = hub_economics(sim, benchmarks)
     return analysis

@@ -37,6 +37,28 @@ Consider all 7,955 single-seller route orders. Recorded mean freight was R$23.19
 
 Use R$40.00 per incremental on-time order as a decision example. Validate the ceiling with finance. The [trial protocol](pickup_trial.md) specifies pairing, randomization and stopping criteria. The [evaluator](../src/pilot.py) requires measured results. No live experiment is represented here.
 
+## What can each regional hub afford?
+
+Start with the maximum fixed cost the modeled improvement could support. The following comparison covers all geographically eligible orders, including multi-seller shipments. Percentages show the fraction of transit time above the regional target removed on every eligible order. Payment, seller time and checkout promises stay unchanged. Each hub is considered separately.
+
+Charge R$2.00 on every eligible order and allow R$40.00 for each additional delivery that meets the promised calendar day. Multiplying additional on-time deliveries by that ceiling and subtracting added freight gives the remaining budget for setup and operating costs across this historical sample. A negative budget means the fee alone exceeds the ceiling.
+
+| Region or lane | Eligible | Target | Extra on time at 60% | Freight (R$) | R$ per extra on time | Remaining fixed budget (R$) |
+|---|---:|---:|---:|---:|---:|---:|
+| Northeast Regional Hub (Recife / Salvador) | 7,491 | 8.41 d | 833 | 14,982 | 17.99 | 18,338 |
+| North Regional Hub (Belém / Manaus Gateway) | 1,491 | 10.48 d | 121 | 2,982 | 24.64 | 1,858 |
+| SP → RJ Cross-Dock Express Corridor | 8,060 | 2.23 d | 957 | 16,120 | 16.84 | 22,160 |
+| South Regional Hub (Curitiba / Porto Alegre) | 10,321 | 6.23 d | 593 | 20,642 | 34.81 | 3,078 |
+
+| Region or lane | Budget at 40% (R$) | Budget at 60% (R$) | Budget at 80% (R$) | Transit benchmark |
+|---|---:|---:|---:|---|
+| Northeast Regional Hub (Recife / Salvador) | 9,338 | 18,338 | 22,338 | Intra-Northeast median (n=423) |
+| North Regional Hub (Belém / Manaus Gateway) | 618 | 1,858 | 2,138 | SE->Central-West median fallback (n=4,579) |
+| SP → RJ Cross-Dock Express Corridor | 10,360 | 22,160 | 28,120 | Intra-RJ median (n=940) |
+| South Regional Hub (Curitiba / Porto Alegre) | -2,562 | 3,078 | 4,838 | Intra-South median (n=3,012) |
+
+Options with a positive fixed budget at 40% include Northeast Regional Hub, North Regional Hub, SP → RJ Cross-Dock Express Corridor. These are illustrative spending limits for this volume. They do not establish realized profit or justify opening a facility. Secure handling and site quotes, validate achievable transit, and start with a reversible pickup trial. The SP → RJ benchmark is especially optimistic. The trial above uses a slower range and only single-seller orders.
+
 ## How much do the national model assumptions matter?
 
 All named presets use individual orders and the same original delivery promises. The payment setting removes a fraction of boleto approval time above the observed card median. The seller setting removes a fraction of overrun capped at the seller stage. The transit setting removes a fraction of the excess above its regional benchmark on each eligible order. Geography determines eligibility before shipment. An order below benchmark receives no reduction.

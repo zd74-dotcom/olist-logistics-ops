@@ -5369,6 +5369,332 @@
             }
           }
         ]
+      },
+      "hub_economics": {
+        "fee_brl": 2.0,
+        "ceiling_brl": 40.0,
+        "areas": [
+          {
+            "id": "northeast_hub",
+            "label": "Northeast Regional Hub (Recife / Salvador)",
+            "orders": 7491,
+            "target_days": 8.41,
+            "target_source": "Intra-Northeast median (n=423)",
+            "variable_brl": 14982.0,
+            "cases": {
+              "0": {
+                "calendar": {
+                  "recovered": 0,
+                  "unit_cost_brl": null,
+                  "value_brl": 0.0,
+                  "fixed_budget_brl": -14982.0
+                },
+                "timestamp": {
+                  "recovered": 0,
+                  "unit_cost_brl": null,
+                  "value_brl": 0.0,
+                  "fixed_budget_brl": -14982.0
+                }
+              },
+              "40": {
+                "calendar": {
+                  "recovered": 608,
+                  "unit_cost_brl": 24.64144736842105,
+                  "value_brl": 24320.0,
+                  "fixed_budget_brl": 9338.0
+                },
+                "timestamp": {
+                  "recovered": 656,
+                  "unit_cost_brl": 22.838414634146343,
+                  "value_brl": 26240.0,
+                  "fixed_budget_brl": 11258.0
+                }
+              },
+              "60": {
+                "calendar": {
+                  "recovered": 833,
+                  "unit_cost_brl": 17.98559423769508,
+                  "value_brl": 33320.0,
+                  "fixed_budget_brl": 18338.0
+                },
+                "timestamp": {
+                  "recovered": 914,
+                  "unit_cost_brl": 16.39168490153173,
+                  "value_brl": 36560.0,
+                  "fixed_budget_brl": 21578.0
+                }
+              },
+              "80": {
+                "calendar": {
+                  "recovered": 933,
+                  "unit_cost_brl": 16.057877813504824,
+                  "value_brl": 37320.0,
+                  "fixed_budget_brl": 22338.0
+                },
+                "timestamp": {
+                  "recovered": 1039,
+                  "unit_cost_brl": 14.41963426371511,
+                  "value_brl": 41560.0,
+                  "fixed_budget_brl": 26578.0
+                }
+              },
+              "100": {
+                "calendar": {
+                  "recovered": 959,
+                  "unit_cost_brl": 15.62252346193952,
+                  "value_brl": 38360.0,
+                  "fixed_budget_brl": 23378.0
+                },
+                "timestamp": {
+                  "recovered": 1069,
+                  "unit_cost_brl": 14.014967259120674,
+                  "value_brl": 42760.0,
+                  "fixed_budget_brl": 27778.0
+                }
+              }
+            }
+          },
+          {
+            "id": "north_hub",
+            "label": "North Regional Hub (Bel\u00e9m / Manaus Gateway)",
+            "orders": 1491,
+            "target_days": 10.48,
+            "target_source": "SE->Central-West median fallback (n=4,579)",
+            "variable_brl": 2982.0,
+            "cases": {
+              "0": {
+                "calendar": {
+                  "recovered": 0,
+                  "unit_cost_brl": null,
+                  "value_brl": 0.0,
+                  "fixed_budget_brl": -2982.0
+                },
+                "timestamp": {
+                  "recovered": 0,
+                  "unit_cost_brl": null,
+                  "value_brl": 0.0,
+                  "fixed_budget_brl": -2982.0
+                }
+              },
+              "40": {
+                "calendar": {
+                  "recovered": 90,
+                  "unit_cost_brl": 33.13333333333333,
+                  "value_brl": 3600.0,
+                  "fixed_budget_brl": 618.0
+                },
+                "timestamp": {
+                  "recovered": 99,
+                  "unit_cost_brl": 30.12121212121212,
+                  "value_brl": 3960.0,
+                  "fixed_budget_brl": 978.0
+                }
+              },
+              "60": {
+                "calendar": {
+                  "recovered": 121,
+                  "unit_cost_brl": 24.644628099173552,
+                  "value_brl": 4840.0,
+                  "fixed_budget_brl": 1858.0
+                },
+                "timestamp": {
+                  "recovered": 134,
+                  "unit_cost_brl": 22.253731343283583,
+                  "value_brl": 5360.0,
+                  "fixed_budget_brl": 2378.0
+                }
+              },
+              "80": {
+                "calendar": {
+                  "recovered": 128,
+                  "unit_cost_brl": 23.296875,
+                  "value_brl": 5120.0,
+                  "fixed_budget_brl": 2138.0
+                },
+                "timestamp": {
+                  "recovered": 145,
+                  "unit_cost_brl": 20.56551724137931,
+                  "value_brl": 5800.0,
+                  "fixed_budget_brl": 2818.0
+                }
+              },
+              "100": {
+                "calendar": {
+                  "recovered": 132,
+                  "unit_cost_brl": 22.59090909090909,
+                  "value_brl": 5280.0,
+                  "fixed_budget_brl": 2298.0
+                },
+                "timestamp": {
+                  "recovered": 149,
+                  "unit_cost_brl": 20.013422818791945,
+                  "value_brl": 5960.0,
+                  "fixed_budget_brl": 2978.0
+                }
+              }
+            }
+          },
+          {
+            "id": "rj_crossdock",
+            "label": "SP \u2192 RJ Cross-Dock Express Corridor",
+            "orders": 8060,
+            "target_days": 2.23,
+            "target_source": "Intra-RJ median (n=940)",
+            "variable_brl": 16120.0,
+            "cases": {
+              "0": {
+                "calendar": {
+                  "recovered": 0,
+                  "unit_cost_brl": null,
+                  "value_brl": 0.0,
+                  "fixed_budget_brl": -16120.0
+                },
+                "timestamp": {
+                  "recovered": 0,
+                  "unit_cost_brl": null,
+                  "value_brl": 0.0,
+                  "fixed_budget_brl": -16120.0
+                }
+              },
+              "40": {
+                "calendar": {
+                  "recovered": 662,
+                  "unit_cost_brl": 24.350453172205437,
+                  "value_brl": 26480.0,
+                  "fixed_budget_brl": 10360.0
+                },
+                "timestamp": {
+                  "recovered": 705,
+                  "unit_cost_brl": 22.865248226950353,
+                  "value_brl": 28200.0,
+                  "fixed_budget_brl": 12080.0
+                }
+              },
+              "60": {
+                "calendar": {
+                  "recovered": 957,
+                  "unit_cost_brl": 16.84430512016719,
+                  "value_brl": 38280.0,
+                  "fixed_budget_brl": 22160.0
+                },
+                "timestamp": {
+                  "recovered": 1023,
+                  "unit_cost_brl": 15.757575757575758,
+                  "value_brl": 40920.0,
+                  "fixed_budget_brl": 24800.0
+                }
+              },
+              "80": {
+                "calendar": {
+                  "recovered": 1106,
+                  "unit_cost_brl": 14.5750452079566,
+                  "value_brl": 44240.0,
+                  "fixed_budget_brl": 28120.0
+                },
+                "timestamp": {
+                  "recovered": 1208,
+                  "unit_cost_brl": 13.344370860927153,
+                  "value_brl": 48320.0,
+                  "fixed_budget_brl": 32200.0
+                }
+              },
+              "100": {
+                "calendar": {
+                  "recovered": 1128,
+                  "unit_cost_brl": 14.290780141843971,
+                  "value_brl": 45120.0,
+                  "fixed_budget_brl": 29000.0
+                },
+                "timestamp": {
+                  "recovered": 1239,
+                  "unit_cost_brl": 13.010492332526232,
+                  "value_brl": 49560.0,
+                  "fixed_budget_brl": 33440.0
+                }
+              }
+            }
+          },
+          {
+            "id": "south_hub",
+            "label": "South Regional Hub (Curitiba / Porto Alegre)",
+            "orders": 10321,
+            "target_days": 6.23,
+            "target_source": "Intra-South median (n=3,012)",
+            "variable_brl": 20642.0,
+            "cases": {
+              "0": {
+                "calendar": {
+                  "recovered": 0,
+                  "unit_cost_brl": null,
+                  "value_brl": 0.0,
+                  "fixed_budget_brl": -20642.0
+                },
+                "timestamp": {
+                  "recovered": 0,
+                  "unit_cost_brl": null,
+                  "value_brl": 0.0,
+                  "fixed_budget_brl": -20642.0
+                }
+              },
+              "40": {
+                "calendar": {
+                  "recovered": 452,
+                  "unit_cost_brl": 45.66814159292036,
+                  "value_brl": 18080.0,
+                  "fixed_budget_brl": -2562.0
+                },
+                "timestamp": {
+                  "recovered": 516,
+                  "unit_cost_brl": 40.00387596899225,
+                  "value_brl": 20640.0,
+                  "fixed_budget_brl": -2.0
+                }
+              },
+              "60": {
+                "calendar": {
+                  "recovered": 593,
+                  "unit_cost_brl": 34.80944350758853,
+                  "value_brl": 23720.0,
+                  "fixed_budget_brl": 3078.0
+                },
+                "timestamp": {
+                  "recovered": 692,
+                  "unit_cost_brl": 29.829479768786126,
+                  "value_brl": 27680.0,
+                  "fixed_budget_brl": 7038.0
+                }
+              },
+              "80": {
+                "calendar": {
+                  "recovered": 637,
+                  "unit_cost_brl": 32.40502354788069,
+                  "value_brl": 25480.0,
+                  "fixed_budget_brl": 4838.0
+                },
+                "timestamp": {
+                  "recovered": 736,
+                  "unit_cost_brl": 28.046195652173914,
+                  "value_brl": 29440.0,
+                  "fixed_budget_brl": 8798.0
+                }
+              },
+              "100": {
+                "calendar": {
+                  "recovered": 649,
+                  "unit_cost_brl": 31.805855161787367,
+                  "value_brl": 25960.0,
+                  "fixed_budget_brl": 5318.0
+                },
+                "timestamp": {
+                  "recovered": 755,
+                  "unit_cost_brl": 27.340397350993378,
+                  "value_brl": 30200.0,
+                  "fixed_budget_brl": 9558.0
+                }
+              }
+            }
+          }
+        ]
       }
     },
     "simulation_cohort_orders": 95082,

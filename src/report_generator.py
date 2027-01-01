@@ -66,6 +66,37 @@ def generate_report(data: dict, output_path: Path) -> Path:
     lines += [
         "", f"Use R${pilot['ceiling_brl']:.2f} per incremental on-time order as a decision example. Validate the ceiling with finance. "
         "The [trial protocol](pickup_trial.md) specifies pairing, randomization and stopping criteria. The [evaluator](../src/pilot.py) requires measured results. No live experiment is represented here.",
+    ]
+    model = r["hub_economics"]
+    lines += [
+        "", "## What can each regional hub afford?", "",
+        "Start with the maximum fixed cost the modeled improvement could support. "
+        "The following comparison covers all geographically eligible orders, including multi-seller shipments. Percentages show the fraction of transit time above the regional target removed on every eligible order. "
+        "Payment, seller time and checkout promises stay unchanged. Each hub is considered separately.",
+        "", f"Charge R${model['fee_brl']:.2f} on every eligible order and allow R${model['ceiling_brl']:.2f} for each additional "
+        "delivery that meets the promised calendar day. Multiplying additional on-time deliveries by that ceiling "
+        "and subtracting added freight gives the remaining budget for setup and operating costs across this historical sample. "
+        "A negative budget means the fee alone exceeds the ceiling.",
+        "", "| Region or lane | Eligible | Target | Extra on time at 60% | Freight (R$) | R$ per extra on time | Remaining fixed budget (R$) |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for zone in model["areas"]:
+        row = zone["cases"]["60"]["calendar"]
+        rate = f"{row['unit_cost_brl']:,.2f}" if row["unit_cost_brl"] is not None else "—"
+        lines.append(f"| {zone['label']} | {zone['orders']:,} | {zone['target_days']:.2f} d | {row['recovered']:,} | "
+                     f"{zone['variable_brl']:,.0f} | {rate} | {row['fixed_budget_brl']:,.0f} |")
+    lines += ["", "| Region or lane | Budget at 40% (R$) | Budget at 60% (R$) | Budget at 80% (R$) | Transit benchmark |",
+              "|---|---:|---:|---:|---|"]
+    for zone in model["areas"]:
+        budgets = [zone["cases"][pct]["calendar"]["fixed_budget_brl"] for pct in ("40", "60", "80")]
+        lines.append(f"| {zone['label']} | {budgets[0]:,.0f} | {budgets[1]:,.0f} | {budgets[2]:,.0f} | {zone['target_source']} |")
+    supported = [z["label"].split(" (")[0] for z in model["areas"] if z["cases"]["40"]["calendar"]["fixed_budget_brl"] > 0]
+    conclusion = (f"Options with a positive fixed budget at 40% include {', '.join(supported)}."
+                  if supported else "No option supports positive fixed costs in the 40% case.")
+    lines += [
+        "", conclusion + " These are illustrative spending limits for this volume. They do not establish realized profit "
+        "or justify opening a facility. Secure handling and site quotes, validate achievable transit, and start with a reversible pickup trial. "
+        "The SP → RJ benchmark is especially optimistic. The trial above uses a slower range and only single-seller orders.",
         "", "## How much do the national model assumptions matter?", "",
         "All named presets use individual orders and the same original delivery promises. The payment setting removes a fraction of boleto approval time above the observed card median. The seller setting removes a fraction of overrun capped at the seller stage. The transit setting removes a fraction of the excess above its regional benchmark on each eligible order. Geography determines eligibility before shipment. An order below benchmark receives no reduction.",
         "", "| Scenario | Mean cycle | Change | Late by timestamp | Late by day | Fewer timestamp-late orders |",

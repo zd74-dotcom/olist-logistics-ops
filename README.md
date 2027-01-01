@@ -14,7 +14,7 @@ I joined eight public Olist tables at one row per order, reconstructed payment, 
 
 - **Trace the evidence.** The [order builder](src/data_prep.py) aggregates payments and items before the join. The highest-priced item determines the primary seller, with item number breaking ties. The latest item deadline defines the seller cutoff. The [route analysis](src/route_analysis.py) repeats the comparison on single-seller orders and by purchase year.
 - **Interpret the finding.** On-time handoff narrows the investigation. Transit, promise design and scan quality are still competing explanations. The data contains no randomized pickup change.
-- **Test the economics.** The pilot calculator charges added freight to every eligible shipment. A dedicated pickup merits further review only if measured on-time improvement justifies its cost without extending the promise or worsening scan coverage.
+- **Test the economics.** The pilot calculator charges added freight to every eligible shipment. The [four-hub comparison](reports/olist_operations_report.md#what-can-each-regional-hub-afford) shows how much fixed cost each route could support at three transit assumptions. The dashboard also lets you enter site quotes and change the value of an on-time delivery. A dedicated pickup merits further review only if measured on-time improvement justifies its cost without extending the promise or worsening scan coverage.
 
 ## Run locally
 
