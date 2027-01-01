@@ -55,6 +55,8 @@ def validate(rows, stamp, urls):
             or rows[0]["monthly_bp"] is not None):
         raise ValueError("Missing index anchor or publication")
     for i, row in enumerate(rows):
+        if set(row) != {"key", "index_hundredths", "monthly_bp"}:
+            raise ValueError("Unexpected price index fields")
         month = datetime.strptime(row["key"], "%Y%m").date()
         level = row["index_hundredths"]
         if month > stamp or type(level) is not int or level <= 0:
