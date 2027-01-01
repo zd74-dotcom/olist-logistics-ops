@@ -10,6 +10,7 @@
 - Treat the R$40 benefit, R$5 quote, time reductions and transit targets as scenarios. Preserve the unindexed control and show the change in the fee ceiling in whole centavos. This is a valuation sensitivity using historical order counts.
 - The compact [cohort grid](cohorts.json) can be replayed offline. After the [order pipeline](../README.md) builds local data, run `python -m research.cohorts --check`. Rebuild with `python -m research.cohorts` only when intentionally changing the historical method. Keep price updates and method changes on separate branches.
 - Finance and operations would need an actual quote and measured trial outcomes before authorizing expansion.
+- Report how often each fee clears the hurdle in the 19-month comparison period. Omit every consecutive three-month block in turn. Check the new limits before extending a short pilot to an annual contract.
 
 ## Reproduce the published decision
 

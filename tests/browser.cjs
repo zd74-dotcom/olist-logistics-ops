@@ -34,11 +34,17 @@ async function checkResearch(page, width) {
           && (r.period==="all" || r.period.includes("Jan")));
         const count = test.flatMap(r=>[r.flat_cents,r.indexed_cents]).filter(x=>x>=500).length;
         assert.equal(await answer.innerText(),count+" of 6");
+        const months=test.find(r=>r.period==="all").monthly;
+        const flat=months.filter(m=>m.flat_cents>=500).length;
+        const indexed=months.filter(m=>m.indexed_cents>=500).length;
+        const note=await page.locator("#stability").innerText();
+        assert(note.includes(flat+" of 19") && note.includes("and "+indexed+" with IPCA"));
       }
     }
   }
   await page.fill("#fixed","500");
   assert.equal(await answer.innerText(),"0 of 6");
+  assert.match(await page.locator("#stability").innerText(),/0 of 19/);
   await verifyLayout();
   await page.fill("#fee","-0.01");
   assert(await page.locator("#error").isVisible());

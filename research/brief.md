@@ -19,6 +19,14 @@ The base case cuts 60% of each shipment’s excess over 5.5 carrier days, holds 
 
 The last two rows use matching calendar months. August 2018 is incomplete. The rows overlap the annual totals and must stay separate. The small 2016 group is included only to reconcile the pooled sample. Differences in order mix, promised windows and disruptions can explain changes between years.
 
+## Would a fixed fee work throughout the year?
+
+Only **5 of 19 months** cleared the illustrative R$5 fee on the indexed basis. The qualifying purchase months were 2017-11, 2017-12, 2018-01, 2018-02, 2018-03. They accounted for 688 of 855 modeled gains on 2,892 of 7,521 eligible orders in the January 2017–July 2018 window. This check excludes the small 2016 cohort and incomplete August 2018. The pooled table above retains them.
+
+I omitted every possible consecutive three-month block and recalculated the indexed ceiling on the remaining orders. It ranged from **R$4.72** (omitting 2018-01 through 2018-03) to **R$7.96**. 1 of the 17 estimates fell below R$5. The blocks overlap and provide a sensitivity check only.
+
+Run the pickup trial across both peak and ordinary weeks. Evaluate each period with fixed eligibility rules before considering a year-round rate. This short series cannot distinguish recurring seasonality from a temporary disruption.
+
 ## What moves the ceiling?
 
 | Excess removed | Target days | Promise rule | Additional on time | Flat limit | Indexed limit |
@@ -48,7 +56,7 @@ IPCA represents national consumer prices. Applying it to an assumed benefit is a
 
 ## What would change the decision?
 
-**Procurement** should obtain a current all-in price and a finance-approved value per recovered delivery. The planning screen requires a quote to fit the pooled flat case and both matched-month indexed cases. **Operations** should then use the [paired pickup trial](../reports/pickup_trial.md) with unchanged checkout promises and auditable scans. Estimate the lower bound of incremental on-time improvement, multiply by the agreed value and compare with all-in cost per assigned shipment. If that margin is nonpositive or the guardrails fail, hold expansion. Historical simulations cannot establish a causal benefit.
+**Procurement** should obtain a current all-in price and a finance-approved value per recovered delivery. The planning screen requires a quote to fit the pooled flat case, both matched-month indexed cases and every three-month omission on the indexed basis. **Operations** should then use the [paired pickup trial](../reports/pickup_trial.md) with unchanged checkout promises and auditable scans. Estimate the lower bound of incremental on-time improvement, multiply by the agreed value and compare with all-in cost per assigned shipment. If that margin is nonpositive or the guardrails fail, hold expansion. Historical simulations cannot establish a causal benefit.
 
 ## Evidence and version history
 

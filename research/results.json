@@ -79,6 +79,141 @@
       "gains": 866,
       "indexed_cents": 666,
       "lift_pp": 10.886235072281584,
+      "monthly": [
+        {
+          "flat_cents": 140,
+          "gains": 2,
+          "indexed_cents": 214,
+          "month": "2017-01",
+          "orders": 57
+        },
+        {
+          "flat_cents": 30,
+          "gains": 1,
+          "indexed_cents": 46,
+          "month": "2017-02",
+          "orders": 133
+        },
+        {
+          "flat_cents": 160,
+          "gains": 9,
+          "indexed_cents": 244,
+          "month": "2017-03",
+          "orders": 225
+        },
+        {
+          "flat_cents": 224,
+          "gains": 12,
+          "indexed_cents": 343,
+          "month": "2017-04",
+          "orders": 214
+        },
+        {
+          "flat_cents": 109,
+          "gains": 8,
+          "indexed_cents": 168,
+          "month": "2017-05",
+          "orders": 291
+        },
+        {
+          "flat_cents": 72,
+          "gains": 5,
+          "indexed_cents": 110,
+          "month": "2017-06",
+          "orders": 277
+        },
+        {
+          "flat_cents": 21,
+          "gains": 2,
+          "indexed_cents": 33,
+          "month": "2017-07",
+          "orders": 370
+        },
+        {
+          "flat_cents": 53,
+          "gains": 5,
+          "indexed_cents": 82,
+          "month": "2017-08",
+          "orders": 373
+        },
+        {
+          "flat_cents": 192,
+          "gains": 19,
+          "indexed_cents": 294,
+          "month": "2017-09",
+          "orders": 395
+        },
+        {
+          "flat_cents": 249,
+          "gains": 27,
+          "indexed_cents": 381,
+          "month": "2017-10",
+          "orders": 433
+        },
+        {
+          "flat_cents": 888,
+          "gains": 155,
+          "indexed_cents": 1358,
+          "month": "2017-11",
+          "orders": 698
+        },
+        {
+          "flat_cents": 1047,
+          "gains": 127,
+          "indexed_cents": 1602,
+          "month": "2017-12",
+          "orders": 485
+        },
+        {
+          "flat_cents": 417,
+          "gains": 59,
+          "indexed_cents": 638,
+          "month": "2018-01",
+          "orders": 565
+        },
+        {
+          "flat_cents": 1150,
+          "gains": 162,
+          "indexed_cents": 1760,
+          "month": "2018-02",
+          "orders": 563
+        },
+        {
+          "flat_cents": 1273,
+          "gains": 185,
+          "indexed_cents": 1948,
+          "month": "2018-03",
+          "orders": 581
+        },
+        {
+          "flat_cents": 199,
+          "gains": 26,
+          "indexed_cents": 304,
+          "month": "2018-04",
+          "orders": 522
+        },
+        {
+          "flat_cents": 283,
+          "gains": 38,
+          "indexed_cents": 433,
+          "month": "2018-05",
+          "orders": 536
+        },
+        {
+          "flat_cents": 55,
+          "gains": 6,
+          "indexed_cents": 84,
+          "month": "2018-06",
+          "orders": 434
+        },
+        {
+          "flat_cents": 75,
+          "gains": 7,
+          "indexed_cents": 116,
+          "month": "2018-07",
+          "orders": 369
+        }
+      ],
       "orders": 7955,
       "period": "all",
       "rule": "calendar",
@@ -92,6 +227,141 @@
       "gains": 415,
       "indexed_cents": 319,
       "lift_pp": 5.216844751728472,
+      "monthly": [
+        {
+          "flat_cents": 0,
+          "gains": 0,
+          "indexed_cents": 0,
+          "month": "2017-01",
+          "orders": 57
+        },
+        {
+          "flat_cents": 30,
+          "gains": 1,
+          "indexed_cents": 46,
+          "month": "2017-02",
+          "orders": 133
+        },
+        {
+          "flat_cents": 88,
+          "gains": 5,
+          "indexed_cents": 135,
+          "month": "2017-03",
+          "orders": 225
+        },
+        {
+          "flat_cents": 149,
+          "gains": 8,
+          "indexed_cents": 228,
+          "month": "2017-04",
+          "orders": 214
+        },
+        {
+          "flat_cents": 54,
+          "gains": 4,
+          "indexed_cents": 84,
+          "month": "2017-05",
+          "orders": 291
+        },
+        {
+          "flat_cents": 57,
+          "gains": 4,
+          "indexed_cents": 88,
+          "month": "2017-06",
+          "orders": 277
+        },
+        {
+          "flat_cents": 10,
+          "gains": 1,
+          "indexed_cents": 16,
+          "month": "2017-07",
+          "orders": 370
+        },
+        {
+          "flat_cents": 21,
+          "gains": 2,
+          "indexed_cents": 32,
+          "month": "2017-08",
+          "orders": 373
+        },
+        {
+          "flat_cents": 91,
+          "gains": 9,
+          "indexed_cents": 139,
+          "month": "2017-09",
+          "orders": 395
+        },
+        {
+          "flat_cents": 129,
+          "gains": 14,
+          "indexed_cents": 197,
+          "month": "2017-10",
+          "orders": 433
+        },
+        {
+          "flat_cents": 378,
+          "gains": 66,
+          "indexed_cents": 578,
+          "month": "2017-11",
+          "orders": 698
+        },
+        {
+          "flat_cents": 618,
+          "gains": 75,
+          "indexed_cents": 946,
+          "month": "2017-12",
+          "orders": 485
+        },
+        {
+          "flat_cents": 233,
+          "gains": 33,
+          "indexed_cents": 357,
+          "month": "2018-01",
+          "orders": 565
+        },
+        {
+          "flat_cents": 539,
+          "gains": 76,
+          "indexed_cents": 825,
+          "month": "2018-02",
+          "orders": 563
+        },
+        {
+          "flat_cents": 557,
+          "gains": 81,
+          "indexed_cents": 852,
+          "month": "2018-03",
+          "orders": 581
+        },
+        {
+          "flat_cents": 68,
+          "gains": 9,
+          "indexed_cents": 105,
+          "month": "2018-04",
+          "orders": 522
+        },
+        {
+          "flat_cents": 126,
+          "gains": 17,
+          "indexed_cents": 194,
+          "month": "2018-05",
+          "orders": 536
+        },
+        {
+          "flat_cents": 18,
+          "gains": 2,
+          "indexed_cents": 28,
+          "month": "2018-06",
+          "orders": 434
+        },
+        {
+          "flat_cents": 54,
+          "gains": 5,
+          "indexed_cents": 82,
+          "month": "2018-07",
+          "orders": 369
+        }
+      ],
       "orders": 7955,
       "period": "all",
       "rule": "calendar",
@@ -103,6 +373,141 @@
       "gains": 432,
       "indexed_cents": 332,
       "lift_pp": 5.4305468258956635,
+      "monthly": [
+        {
+          "flat_cents": 0,
+          "gains": 0,
+          "indexed_cents": 0,
+          "month": "2017-01",
+          "orders": 57
+        },
+        {
+          "flat_cents": 60,
+          "gains": 2,
+          "indexed_cents": 92,
+          "month": "2017-02",
+          "orders": 133
+        },
+        {
+          "flat_cents": 106,
+          "gains": 6,
+          "indexed_cents": 163,
+          "month": "2017-03",
+          "orders": 225
+        },
+        {
+          "flat_cents": 205,
+          "gains": 11,
+          "indexed_cents": 314,
+          "month": "2017-04",
+          "orders": 214
+        },
+        {
+          "flat_cents": 54,
+          "gains": 4,
+          "indexed_cents": 84,
+          "month": "2017-05",
+          "orders": 291
+        },
+        {
+          "flat_cents": 14,
+          "gains": 1,
+          "indexed_cents": 22,
+          "month": "2017-06",
+          "orders": 277
+        },
+        {
+          "flat_cents": 32,
+          "gains": 3,
+          "indexed_cents": 49,
+          "month": "2017-07",
+          "orders": 370
+        },
+        {
+          "flat_cents": 42,
+          "gains": 4,
+          "indexed_cents": 65,
+          "month": "2017-08",
+          "orders": 373
+        },
+        {
+          "flat_cents": 111,
+          "gains": 11,
+          "indexed_cents": 170,
+          "month": "2017-09",
+          "orders": 395
+        },
+        {
+          "flat_cents": 120,
+          "gains": 13,
+          "indexed_cents": 183,
+          "month": "2017-10",
+          "orders": 433
+        },
+        {
+          "flat_cents": 378,
+          "gains": 66,
+          "indexed_cents": 578,
+          "month": "2017-11",
+          "orders": 698
+        },
+        {
+          "flat_cents": 593,
+          "gains": 72,
+          "indexed_cents": 908,
+          "month": "2017-12",
+          "orders": 485
+        },
+        {
+          "flat_cents": 283,
+          "gains": 40,
+          "indexed_cents": 433,
+          "month": "2018-01",
+          "orders": 565
+        },
+        {
+          "flat_cents": 511,
+          "gains": 72,
+          "indexed_cents": 782,
+          "month": "2018-02",
+          "orders": 563
+        },
+        {
+          "flat_cents": 516,
+          "gains": 75,
+          "indexed_cents": 789,
+          "month": "2018-03",
+          "orders": 581
+        },
+        {
+          "flat_cents": 122,
+          "gains": 16,
+          "indexed_cents": 187,
+          "month": "2018-04",
+          "orders": 522
+        },
+        {
+          "flat_cents": 171,
+          "gains": 23,
+          "indexed_cents": 262,
+          "month": "2018-05",
+          "orders": 536
+        },
+        {
+          "flat_cents": 18,
+          "gains": 2,
+          "indexed_cents": 28,
+          "month": "2018-06",
+          "orders": 434
+        },
+        {
+          "flat_cents": 75,
+          "gains": 7,
+          "indexed_cents": 116,
+          "month": "2018-07",
+          "orders": 369
+        }
+      ],
       "orders": 7955,
       "period": "all",
       "rule": "timestamp",
@@ -114,6 +519,141 @@
       "gains": 382,
       "indexed_cents": 293,
       "lift_pp": 4.802011313639221,
+      "monthly": [
+        {
+          "flat_cents": 0,
+          "gains": 0,
+          "indexed_cents": 0,
+          "month": "2017-01",
+          "orders": 57
+        },
+        {
+          "flat_cents": 30,
+          "gains": 1,
+          "indexed_cents": 46,
+          "month": "2017-02",
+          "orders": 133
+        },
+        {
+          "flat_cents": 71,
+          "gains": 4,
+          "indexed_cents": 108,
+          "month": "2017-03",
+          "orders": 225
+        },
+        {
+          "flat_cents": 130,
+          "gains": 7,
+          "indexed_cents": 200,
+          "month": "2017-04",
+          "orders": 214
+        },
+        {
+          "flat_cents": 27,
+          "gains": 2,
+          "indexed_cents": 42,
+          "month": "2017-05",
+          "orders": 291
+        },
+        {
+          "flat_cents": 43,
+          "gains": 3,
+          "indexed_cents": 66,
+          "month": "2017-06",
+          "orders": 277
+        },
+        {
+          "flat_cents": 10,
+          "gains": 1,
+          "indexed_cents": 16,
+          "month": "2017-07",
+          "orders": 370
+        },
+        {
+          "flat_cents": 21,
+          "gains": 2,
+          "indexed_cents": 32,
+          "month": "2017-08",
+          "orders": 373
+        },
+        {
+          "flat_cents": 91,
+          "gains": 9,
+          "indexed_cents": 139,
+          "month": "2017-09",
+          "orders": 395
+        },
+        {
+          "flat_cents": 120,
+          "gains": 13,
+          "indexed_cents": 183,
+          "month": "2017-10",
+          "orders": 433
+        },
+        {
+          "flat_cents": 366,
+          "gains": 64,
+          "indexed_cents": 560,
+          "month": "2017-11",
+          "orders": 698
+        },
+        {
+          "flat_cents": 593,
+          "gains": 72,
+          "indexed_cents": 908,
+          "month": "2017-12",
+          "orders": 485
+        },
+        {
+          "flat_cents": 226,
+          "gains": 32,
+          "indexed_cents": 346,
+          "month": "2018-01",
+          "orders": 565
+        },
+        {
+          "flat_cents": 454,
+          "gains": 64,
+          "indexed_cents": 695,
+          "month": "2018-02",
+          "orders": 563
+        },
+        {
+          "flat_cents": 516,
+          "gains": 75,
+          "indexed_cents": 789,
+          "month": "2018-03",
+          "orders": 581
+        },
+        {
+          "flat_cents": 68,
+          "gains": 9,
+          "indexed_cents": 105,
+          "month": "2018-04",
+          "orders": 522
+        },
+        {
+          "flat_cents": 119,
+          "gains": 16,
+          "indexed_cents": 182,
+          "month": "2018-05",
+          "orders": 536
+        },
+        {
+          "flat_cents": 18,
+          "gains": 2,
+          "indexed_cents": 28,
+          "month": "2018-06",
+          "orders": 434
+        },
+        {
+          "flat_cents": 32,
+          "gains": 3,
+          "indexed_cents": 49,
+          "month": "2018-07",
+          "orders": 369
+        }
+      ],
       "orders": 7955,
       "period": "all",
       "rule": "calendar",
@@ -125,6 +665,141 @@
       "gains": 408,
       "indexed_cents": 313,
       "lift_pp": 5.128849780012571,
+      "monthly": [
+        {
+          "flat_cents": 0,
+          "gains": 0,
+          "indexed_cents": 0,
+          "month": "2017-01",
+          "orders": 57
+        },
+        {
+          "flat_cents": 60,
+          "gains": 2,
+          "indexed_cents": 92,
+          "month": "2017-02",
+          "orders": 133
+        },
+        {
+          "flat_cents": 88,
+          "gains": 5,
+          "indexed_cents": 135,
+          "month": "2017-03",
+          "orders": 225
+        },
+        {
+          "flat_cents": 205,
+          "gains": 11,
+          "indexed_cents": 314,
+          "month": "2017-04",
+          "orders": 214
+        },
+        {
+          "flat_cents": 54,
+          "gains": 4,
+          "indexed_cents": 84,
+          "month": "2017-05",
+          "orders": 291
+        },
+        {
+          "flat_cents": 14,
+          "gains": 1,
+          "indexed_cents": 22,
+          "month": "2017-06",
+          "orders": 277
+        },
+        {
+          "flat_cents": 32,
+          "gains": 3,
+          "indexed_cents": 49,
+          "month": "2017-07",
+          "orders": 370
+        },
+        {
+          "flat_cents": 32,
+          "gains": 3,
+          "indexed_cents": 49,
+          "month": "2017-08",
+          "orders": 373
+        },
+        {
+          "flat_cents": 111,
+          "gains": 11,
+          "indexed_cents": 170,
+          "month": "2017-09",
+          "orders": 395
+        },
+        {
+          "flat_cents": 120,
+          "gains": 13,
+          "indexed_cents": 183,
+          "month": "2017-10",
+          "orders": 433
+        },
+        {
+          "flat_cents": 343,
+          "gains": 60,
+          "indexed_cents": 525,
+          "month": "2017-11",
+          "orders": 698
+        },
+        {
+          "flat_cents": 569,
+          "gains": 69,
+          "indexed_cents": 870,
+          "month": "2017-12",
+          "orders": 485
+        },
+        {
+          "flat_cents": 283,
+          "gains": 40,
+          "indexed_cents": 433,
+          "month": "2018-01",
+          "orders": 565
+        },
+        {
+          "flat_cents": 468,
+          "gains": 66,
+          "indexed_cents": 717,
+          "month": "2018-02",
+          "orders": 563
+        },
+        {
+          "flat_cents": 509,
+          "gains": 74,
+          "indexed_cents": 779,
+          "month": "2018-03",
+          "orders": 581
+        },
+        {
+          "flat_cents": 114,
+          "gains": 15,
+          "indexed_cents": 175,
+          "month": "2018-04",
+          "orders": 522
+        },
+        {
+          "flat_cents": 149,
+          "gains": 20,
+          "indexed_cents": 228,
+          "month": "2018-05",
+          "orders": 536
+        },
+        {
+          "flat_cents": 18,
+          "gains": 2,
+          "indexed_cents": 28,
+          "month": "2018-06",
+          "orders": 434
+        },
+        {
+          "flat_cents": 65,
+          "gains": 6,
+          "indexed_cents": 99,
+          "month": "2018-07",
+          "orders": 369
+        }
+      ],
       "orders": 7955,
       "period": "all",
       "rule": "timestamp",
@@ -136,6 +811,141 @@
       "gains": 359,
       "indexed_cents": 276,
       "lift_pp": 4.512884978001257,
+      "monthly": [
+        {
+          "flat_cents": 0,
+          "gains": 0,
+          "indexed_cents": 0,
+          "month": "2017-01",
+          "orders": 57
+        },
+        {
+          "flat_cents": 30,
+          "gains": 1,
+          "indexed_cents": 46,
+          "month": "2017-02",
+          "orders": 133
+        },
+        {
+          "flat_cents": 71,
+          "gains": 4,
+          "indexed_cents": 108,
+          "month": "2017-03",
+          "orders": 225
+        },
+        {
+          "flat_cents": 130,
+          "gains": 7,
+          "indexed_cents": 200,
+          "month": "2017-04",
+          "orders": 214
+        },
+        {
+          "flat_cents": 27,
+          "gains": 2,
+          "indexed_cents": 42,
+          "month": "2017-05",
+          "orders": 291
+        },
+        {
+          "flat_cents": 28,
+          "gains": 2,
+          "indexed_cents": 44,
+          "month": "2017-06",
+          "orders": 277
+        },
+        {
+          "flat_cents": 10,
+          "gains": 1,
+          "indexed_cents": 16,
+          "month": "2017-07",
+          "orders": 370
+        },
+        {
+          "flat_cents": 21,
+          "gains": 2,
+          "indexed_cents": 32,
+          "month": "2017-08",
+          "orders": 373
+        },
+        {
+          "flat_cents": 81,
+          "gains": 8,
+          "indexed_cents": 123,
+          "month": "2017-09",
+          "orders": 395
+        },
+        {
+          "flat_cents": 92,
+          "gains": 10,
+          "indexed_cents": 141,
+          "month": "2017-10",
+          "orders": 433
+        },
+        {
+          "flat_cents": 343,
+          "gains": 60,
+          "indexed_cents": 525,
+          "month": "2017-11",
+          "orders": 698
+        },
+        {
+          "flat_cents": 577,
+          "gains": 70,
+          "indexed_cents": 883,
+          "month": "2017-12",
+          "orders": 485
+        },
+        {
+          "flat_cents": 205,
+          "gains": 29,
+          "indexed_cents": 314,
+          "month": "2018-01",
+          "orders": 565
+        },
+        {
+          "flat_cents": 447,
+          "gains": 63,
+          "indexed_cents": 684,
+          "month": "2018-02",
+          "orders": 563
+        },
+        {
+          "flat_cents": 461,
+          "gains": 67,
+          "indexed_cents": 705,
+          "month": "2018-03",
+          "orders": 581
+        },
+        {
+          "flat_cents": 68,
+          "gains": 9,
+          "indexed_cents": 105,
+          "month": "2018-04",
+          "orders": 522
+        },
+        {
+          "flat_cents": 119,
+          "gains": 16,
+          "indexed_cents": 182,
+          "month": "2018-05",
+          "orders": 536
+        },
+        {
+          "flat_cents": 18,
+          "gains": 2,
+          "indexed_cents": 28,
+          "month": "2018-06",
+          "orders": 434
+        },
+        {
+          "flat_cents": 32,
+          "gains": 3,
+          "indexed_cents": 49,
+          "month": "2018-07",
+          "orders": 369
+        }
+      ],
       "orders": 7955,
       "period": "all",
       "rule": "calendar",
@@ -147,6 +957,141 @@
       "gains": 378,
       "indexed_cents": 290,
       "lift_pp": 4.751728472658705,
+      "monthly": [
+        {
+          "flat_cents": 0,
+          "gains": 0,
+          "indexed_cents": 0,
+          "month": "2017-01",
+          "orders": 57
+        },
+        {
+          "flat_cents": 60,
+          "gains": 2,
+          "indexed_cents": 92,
+          "month": "2017-02",
+          "orders": 133
+        },
+        {
+          "flat_cents": 88,
+          "gains": 5,
+          "indexed_cents": 135,
+          "month": "2017-03",
+          "orders": 225
+        },
+        {
+          "flat_cents": 186,
+          "gains": 10,
+          "indexed_cents": 285,
+          "month": "2017-04",
+          "orders": 214
+        },
+        {
+          "flat_cents": 54,
+          "gains": 4,
+          "indexed_cents": 84,
+          "month": "2017-05",
+          "orders": 291
+        },
+        {
+          "flat_cents": 14,
+          "gains": 1,
+          "indexed_cents": 22,
+          "month": "2017-06",
+          "orders": 277
+        },
+        {
+          "flat_cents": 32,
+          "gains": 3,
+          "indexed_cents": 49,
+          "month": "2017-07",
+          "orders": 370
+        },
+        {
+          "flat_cents": 32,
+          "gains": 3,
+          "indexed_cents": 49,
+          "month": "2017-08",
+          "orders": 373
+        },
+        {
+          "flat_cents": 91,
+          "gains": 9,
+          "indexed_cents": 139,
+          "month": "2017-09",
+          "orders": 395
+        },
+        {
+          "flat_cents": 120,
+          "gains": 13,
+          "indexed_cents": 183,
+          "month": "2017-10",
+          "orders": 433
+        },
+        {
+          "flat_cents": 303,
+          "gains": 53,
+          "indexed_cents": 464,
+          "month": "2017-11",
+          "orders": 698
+        },
+        {
+          "flat_cents": 511,
+          "gains": 62,
+          "indexed_cents": 782,
+          "month": "2017-12",
+          "orders": 485
+        },
+        {
+          "flat_cents": 276,
+          "gains": 39,
+          "indexed_cents": 422,
+          "month": "2018-01",
+          "orders": 565
+        },
+        {
+          "flat_cents": 440,
+          "gains": 62,
+          "indexed_cents": 673,
+          "month": "2018-02",
+          "orders": 563
+        },
+        {
+          "flat_cents": 481,
+          "gains": 70,
+          "indexed_cents": 737,
+          "month": "2018-03",
+          "orders": 581
+        },
+        {
+          "flat_cents": 114,
+          "gains": 15,
+          "indexed_cents": 175,
+          "month": "2018-04",
+          "orders": 522
+        },
+        {
+          "flat_cents": 141,
+          "gains": 19,
+          "indexed_cents": 216,
+          "month": "2018-05",
+          "orders": 536
+        },
+        {
+          "flat_cents": 9,
+          "gains": 1,
+          "indexed_cents": 14,
+          "month": "2018-06",
+          "orders": 434
+        },
+        {
+          "flat_cents": 65,
+          "gains": 6,
+          "indexed_cents": 99,
+          "month": "2018-07",
+          "orders": 369
+        }
+      ],
       "orders": 7955,
       "period": "all",
       "rule": "timestamp",
@@ -158,6 +1103,141 @@
       "gains": 892,
       "indexed_cents": 686,
       "lift_pp": 11.213073538654934,
+      "monthly": [
+        {
+          "flat_cents": 140,
+          "gains": 2,
+          "indexed_cents": 214,
+          "month": "2017-01",
+          "orders": 57
+        },
+        {
+          "flat_cents": 30,
+          "gains": 1,
+          "indexed_cents": 46,
+          "month": "2017-02",
+          "orders": 133
+        },
+        {
+          "flat_cents": 160,
+          "gains": 9,
+          "indexed_cents": 244,
+          "month": "2017-03",
+          "orders": 225
+        },
+        {
+          "flat_cents": 224,
+          "gains": 12,
+          "indexed_cents": 343,
+          "month": "2017-04",
+          "orders": 214
+        },
+        {
+          "flat_cents": 109,
+          "gains": 8,
+          "indexed_cents": 168,
+          "month": "2017-05",
+          "orders": 291
+        },
+        {
+          "flat_cents": 86,
+          "gains": 6,
+          "indexed_cents": 132,
+          "month": "2017-06",
+          "orders": 277
+        },
+        {
+          "flat_cents": 43,
+          "gains": 4,
+          "indexed_cents": 66,
+          "month": "2017-07",
+          "orders": 370
+        },
+        {
+          "flat_cents": 53,
+          "gains": 5,
+          "indexed_cents": 82,
+          "month": "2017-08",
+          "orders": 373
+        },
+        {
+          "flat_cents": 192,
+          "gains": 19,
+          "indexed_cents": 294,
+          "month": "2017-09",
+          "orders": 395
+        },
+        {
+          "flat_cents": 249,
+          "gains": 27,
+          "indexed_cents": 381,
+          "month": "2017-10",
+          "orders": 433
+        },
+        {
+          "flat_cents": 934,
+          "gains": 163,
+          "indexed_cents": 1428,
+          "month": "2017-11",
+          "orders": 698
+        },
+        {
+          "flat_cents": 1063,
+          "gains": 129,
+          "indexed_cents": 1627,
+          "month": "2017-12",
+          "orders": 485
+        },
+        {
+          "flat_cents": 417,
+          "gains": 59,
+          "indexed_cents": 638,
+          "month": "2018-01",
+          "orders": 565
+        },
+        {
+          "flat_cents": 1186,
+          "gains": 167,
+          "indexed_cents": 1814,
+          "month": "2018-02",
+          "orders": 563
+        },
+        {
+          "flat_cents": 1314,
+          "gains": 191,
+          "indexed_cents": 2011,
+          "month": "2018-03",
+          "orders": 581
+        },
+        {
+          "flat_cents": 199,
+          "gains": 26,
+          "indexed_cents": 304,
+          "month": "2018-04",
+          "orders": 522
+        },
+        {
+          "flat_cents": 283,
+          "gains": 38,
+          "indexed_cents": 433,
+          "month": "2018-05",
+          "orders": 536
+        },
+        {
+          "flat_cents": 55,
+          "gains": 6,
+          "indexed_cents": 84,
+          "month": "2018-06",
+          "orders": 434
+        },
+        {
+          "flat_cents": 86,
+          "gains": 8,
+          "indexed_cents": 132,
+          "month": "2018-07",
+          "orders": 369
+        }
+      ],
       "orders": 7955,
       "period": "all",
       "rule": "calendar",
@@ -169,6 +1249,141 @@
       "gains": 956,
       "indexed_cents": 735,
       "lift_pp": 12.01759899434318,
+      "monthly": [
+        {
+          "flat_cents": 140,
+          "gains": 2,
+          "indexed_cents": 214,
+          "month": "2017-01",
+          "orders": 57
+        },
+        {
+          "flat_cents": 60,
+          "gains": 2,
+          "indexed_cents": 92,
+          "month": "2017-02",
+          "orders": 133
+        },
+        {
+          "flat_cents": 195,
+          "gains": 11,
+          "indexed_cents": 299,
+          "month": "2017-03",
+          "orders": 225
+        },
+        {
+          "flat_cents": 299,
+          "gains": 16,
+          "indexed_cents": 457,
+          "month": "2017-04",
+          "orders": 214
+        },
+        {
+          "flat_cents": 137,
+          "gains": 10,
+          "indexed_cents": 210,
+          "month": "2017-05",
+          "orders": 291
+        },
+        {
+          "flat_cents": 86,
+          "gains": 6,
+          "indexed_cents": 132,
+          "month": "2017-06",
+          "orders": 277
+        },
+        {
+          "flat_cents": 43,
+          "gains": 4,
+          "indexed_cents": 66,
+          "month": "2017-07",
+          "orders": 370
+        },
+        {
+          "flat_cents": 75,
+          "gains": 7,
+          "indexed_cents": 114,
+          "month": "2017-08",
+          "orders": 373
+        },
+        {
+          "flat_cents": 222,
+          "gains": 22,
+          "indexed_cents": 340,
+          "month": "2017-09",
+          "orders": 395
+        },
+        {
+          "flat_cents": 304,
+          "gains": 33,
+          "indexed_cents": 466,
+          "month": "2017-10",
+          "orders": 433
+        },
+        {
+          "flat_cents": 957,
+          "gains": 167,
+          "indexed_cents": 1463,
+          "month": "2017-11",
+          "orders": 698
+        },
+        {
+          "flat_cents": 1113,
+          "gains": 135,
+          "indexed_cents": 1703,
+          "month": "2017-12",
+          "orders": 485
+        },
+        {
+          "flat_cents": 481,
+          "gains": 68,
+          "indexed_cents": 736,
+          "month": "2018-01",
+          "orders": 565
+        },
+        {
+          "flat_cents": 1222,
+          "gains": 172,
+          "indexed_cents": 1869,
+          "month": "2018-02",
+          "orders": 563
+        },
+        {
+          "flat_cents": 1356,
+          "gains": 197,
+          "indexed_cents": 2074,
+          "month": "2018-03",
+          "orders": 581
+        },
+        {
+          "flat_cents": 237,
+          "gains": 31,
+          "indexed_cents": 363,
+          "month": "2018-04",
+          "orders": 522
+        },
+        {
+          "flat_cents": 335,
+          "gains": 45,
+          "indexed_cents": 513,
+          "month": "2018-05",
+          "orders": 536
+        },
+        {
+          "flat_cents": 46,
+          "gains": 5,
+          "indexed_cents": 70,
+          "month": "2018-06",
+          "orders": 434
+        },
+        {
+          "flat_cents": 119,
+          "gains": 11,
+          "indexed_cents": 182,
+          "month": "2018-07",
+          "orders": 369
+        }
+      ],
       "orders": 7955,
       "period": "all",
       "rule": "timestamp",
@@ -180,6 +1395,141 @@
       "gains": 866,
       "indexed_cents": 666,
       "lift_pp": 10.886235072281584,
+      "monthly": [
+        {
+          "flat_cents": 140,
+          "gains": 2,
+          "indexed_cents": 214,
+          "month": "2017-01",
+          "orders": 57
+        },
+        {
+          "flat_cents": 30,
+          "gains": 1,
+          "indexed_cents": 46,
+          "month": "2017-02",
+          "orders": 133
+        },
+        {
+          "flat_cents": 160,
+          "gains": 9,
+          "indexed_cents": 244,
+          "month": "2017-03",
+          "orders": 225
+        },
+        {
+          "flat_cents": 224,
+          "gains": 12,
+          "indexed_cents": 343,
+          "month": "2017-04",
+          "orders": 214
+        },
+        {
+          "flat_cents": 109,
+          "gains": 8,
+          "indexed_cents": 168,
+          "month": "2017-05",
+          "orders": 291
+        },
+        {
+          "flat_cents": 72,
+          "gains": 5,
+          "indexed_cents": 110,
+          "month": "2017-06",
+          "orders": 277
+        },
+        {
+          "flat_cents": 21,
+          "gains": 2,
+          "indexed_cents": 33,
+          "month": "2017-07",
+          "orders": 370
+        },
+        {
+          "flat_cents": 53,
+          "gains": 5,
+          "indexed_cents": 82,
+          "month": "2017-08",
+          "orders": 373
+        },
+        {
+          "flat_cents": 192,
+          "gains": 19,
+          "indexed_cents": 294,
+          "month": "2017-09",
+          "orders": 395
+        },
+        {
+          "flat_cents": 249,
+          "gains": 27,
+          "indexed_cents": 381,
+          "month": "2017-10",
+          "orders": 433
+        },
+        {
+          "flat_cents": 888,
+          "gains": 155,
+          "indexed_cents": 1358,
+          "month": "2017-11",
+          "orders": 698
+        },
+        {
+          "flat_cents": 1047,
+          "gains": 127,
+          "indexed_cents": 1602,
+          "month": "2017-12",
+          "orders": 485
+        },
+        {
+          "flat_cents": 417,
+          "gains": 59,
+          "indexed_cents": 638,
+          "month": "2018-01",
+          "orders": 565
+        },
+        {
+          "flat_cents": 1150,
+          "gains": 162,
+          "indexed_cents": 1760,
+          "month": "2018-02",
+          "orders": 563
+        },
+        {
+          "flat_cents": 1273,
+          "gains": 185,
+          "indexed_cents": 1948,
+          "month": "2018-03",
+          "orders": 581
+        },
+        {
+          "flat_cents": 199,
+          "gains": 26,
+          "indexed_cents": 304,
+          "month": "2018-04",
+          "orders": 522
+        },
+        {
+          "flat_cents": 283,
+          "gains": 38,
+          "indexed_cents": 433,
+          "month": "2018-05",
+          "orders": 536
+        },
+        {
+          "flat_cents": 55,
+          "gains": 6,
+          "indexed_cents": 84,
+          "month": "2018-06",
+          "orders": 434
+        },
+        {
+          "flat_cents": 75,
+          "gains": 7,
+          "indexed_cents": 116,
+          "month": "2018-07",
+          "orders": 369
+        }
+      ],
       "orders": 7955,
       "period": "all",
       "rule": "calendar",
@@ -191,6 +1541,141 @@
       "gains": 917,
       "indexed_cents": 705,
       "lift_pp": 11.527341294783156,
+      "monthly": [
+        {
+          "flat_cents": 140,
+          "gains": 2,
+          "indexed_cents": 214,
+          "month": "2017-01",
+          "orders": 57
+        },
+        {
+          "flat_cents": 60,
+          "gains": 2,
+          "indexed_cents": 92,
+          "month": "2017-02",
+          "orders": 133
+        },
+        {
+          "flat_cents": 195,
+          "gains": 11,
+          "indexed_cents": 299,
+          "month": "2017-03",
+          "orders": 225
+        },
+        {
+          "flat_cents": 299,
+          "gains": 16,
+          "indexed_cents": 457,
+          "month": "2017-04",
+          "orders": 214
+        },
+        {
+          "flat_cents": 137,
+          "gains": 10,
+          "indexed_cents": 210,
+          "month": "2017-05",
+          "orders": 291
+        },
+        {
+          "flat_cents": 86,
+          "gains": 6,
+          "indexed_cents": 132,
+          "month": "2017-06",
+          "orders": 277
+        },
+        {
+          "flat_cents": 32,
+          "gains": 3,
+          "indexed_cents": 49,
+          "month": "2017-07",
+          "orders": 370
+        },
+        {
+          "flat_cents": 64,
+          "gains": 6,
+          "indexed_cents": 98,
+          "month": "2017-08",
+          "orders": 373
+        },
+        {
+          "flat_cents": 212,
+          "gains": 21,
+          "indexed_cents": 325,
+          "month": "2017-09",
+          "orders": 395
+        },
+        {
+          "flat_cents": 277,
+          "gains": 30,
+          "indexed_cents": 423,
+          "month": "2017-10",
+          "orders": 433
+        },
+        {
+          "flat_cents": 928,
+          "gains": 162,
+          "indexed_cents": 1419,
+          "month": "2017-11",
+          "orders": 698
+        },
+        {
+          "flat_cents": 1088,
+          "gains": 132,
+          "indexed_cents": 1665,
+          "month": "2017-12",
+          "orders": 485
+        },
+        {
+          "flat_cents": 474,
+          "gains": 67,
+          "indexed_cents": 725,
+          "month": "2018-01",
+          "orders": 565
+        },
+        {
+          "flat_cents": 1172,
+          "gains": 165,
+          "indexed_cents": 1793,
+          "month": "2018-02",
+          "orders": 563
+        },
+        {
+          "flat_cents": 1266,
+          "gains": 184,
+          "indexed_cents": 1937,
+          "month": "2018-03",
+          "orders": 581
+        },
+        {
+          "flat_cents": 237,
+          "gains": 31,
+          "indexed_cents": 363,
+          "month": "2018-04",
+          "orders": 522
+        },
+        {
+          "flat_cents": 335,
+          "gains": 45,
+          "indexed_cents": 513,
+          "month": "2018-05",
+          "orders": 536
+        },
+        {
+          "flat_cents": 46,
+          "gains": 5,
+          "indexed_cents": 70,
+          "month": "2018-06",
+          "orders": 434
+        },
+        {
+          "flat_cents": 108,
+          "gains": 10,
+          "indexed_cents": 165,
+          "month": "2018-07",
+          "orders": 369
+        }
+      ],
       "orders": 7955,
       "period": "all",
       "rule": "timestamp",
@@ -202,6 +1687,141 @@
       "gains": 830,
       "indexed_cents": 638,
       "lift_pp": 10.433689503456945,
+      "monthly": [
+        {
+          "flat_cents": 140,
+          "gains": 2,
+          "indexed_cents": 214,
+          "month": "2017-01",
+          "orders": 57
+        },
+        {
+          "flat_cents": 30,
+          "gains": 1,
+          "indexed_cents": 46,
+          "month": "2017-02",
+          "orders": 133
+        },
+        {
+          "flat_cents": 160,
+          "gains": 9,
+          "indexed_cents": 244,
+          "month": "2017-03",
+          "orders": 225
+        },
+        {
+          "flat_cents": 224,
+          "gains": 12,
+          "indexed_cents": 343,
+          "month": "2017-04",
+          "orders": 214
+        },
+        {
+          "flat_cents": 109,
+          "gains": 8,
+          "indexed_cents": 168,
+          "month": "2017-05",
+          "orders": 291
+        },
+        {
+          "flat_cents": 72,
+          "gains": 5,
+          "indexed_cents": 110,
+          "month": "2017-06",
+          "orders": 277
+        },
+        {
+          "flat_cents": 10,
+          "gains": 1,
+          "indexed_cents": 16,
+          "month": "2017-07",
+          "orders": 370
+        },
+        {
+          "flat_cents": 53,
+          "gains": 5,
+          "indexed_cents": 82,
+          "month": "2017-08",
+          "orders": 373
+        },
+        {
+          "flat_cents": 192,
+          "gains": 19,
+          "indexed_cents": 294,
+          "month": "2017-09",
+          "orders": 395
+        },
+        {
+          "flat_cents": 221,
+          "gains": 24,
+          "indexed_cents": 339,
+          "month": "2017-10",
+          "orders": 433
+        },
+        {
+          "flat_cents": 853,
+          "gains": 149,
+          "indexed_cents": 1306,
+          "month": "2017-11",
+          "orders": 698
+        },
+        {
+          "flat_cents": 1022,
+          "gains": 124,
+          "indexed_cents": 1564,
+          "month": "2017-12",
+          "orders": 485
+        },
+        {
+          "flat_cents": 403,
+          "gains": 57,
+          "indexed_cents": 617,
+          "month": "2018-01",
+          "orders": 565
+        },
+        {
+          "flat_cents": 1101,
+          "gains": 155,
+          "indexed_cents": 1684,
+          "month": "2018-02",
+          "orders": 563
+        },
+        {
+          "flat_cents": 1218,
+          "gains": 177,
+          "indexed_cents": 1863,
+          "month": "2018-03",
+          "orders": 581
+        },
+        {
+          "flat_cents": 183,
+          "gains": 24,
+          "indexed_cents": 281,
+          "month": "2018-04",
+          "orders": 522
+        },
+        {
+          "flat_cents": 283,
+          "gains": 38,
+          "indexed_cents": 433,
+          "month": "2018-05",
+          "orders": 536
+        },
+        {
+          "flat_cents": 46,
+          "gains": 5,
+          "indexed_cents": 70,
+          "month": "2018-06",
+          "orders": 434
+        },
+        {
+          "flat_cents": 75,
+          "gains": 7,
+          "indexed_cents": 116,
+          "month": "2018-07",
+          "orders": 369
+        }
+      ],
       "orders": 7955,
       "period": "all",
       "rule": "calendar",
@@ -213,6 +1833,141 @@
       "gains": 874,
       "indexed_cents": 672,
       "lift_pp": 10.986800754242614,
+      "monthly": [
+        {
+          "flat_cents": 140,
+          "gains": 2,
+          "indexed_cents": 214,
+          "month": "2017-01",
+          "orders": 57
+        },
+        {
+          "flat_cents": 60,
+          "gains": 2,
+          "indexed_cents": 92,
+          "month": "2017-02",
+          "orders": 133
+        },
+        {
+          "flat_cents": 177,
+          "gains": 10,
+          "indexed_cents": 271,
+          "month": "2017-03",
+          "orders": 225
+        },
+        {
+          "flat_cents": 299,
+          "gains": 16,
+          "indexed_cents": 457,
+          "month": "2017-04",
+          "orders": 214
+        },
+        {
+          "flat_cents": 137,
+          "gains": 10,
+          "indexed_cents": 210,
+          "month": "2017-05",
+          "orders": 291
+        },
+        {
+          "flat_cents": 86,
+          "gains": 6,
+          "indexed_cents": 132,
+          "month": "2017-06",
+          "orders": 277
+        },
+        {
+          "flat_cents": 32,
+          "gains": 3,
+          "indexed_cents": 49,
+          "month": "2017-07",
+          "orders": 370
+        },
+        {
+          "flat_cents": 64,
+          "gains": 6,
+          "indexed_cents": 98,
+          "month": "2017-08",
+          "orders": 373
+        },
+        {
+          "flat_cents": 202,
+          "gains": 20,
+          "indexed_cents": 309,
+          "month": "2017-09",
+          "orders": 395
+        },
+        {
+          "flat_cents": 267,
+          "gains": 29,
+          "indexed_cents": 409,
+          "month": "2017-10",
+          "orders": 433
+        },
+        {
+          "flat_cents": 865,
+          "gains": 151,
+          "indexed_cents": 1323,
+          "month": "2017-11",
+          "orders": 698
+        },
+        {
+          "flat_cents": 1063,
+          "gains": 129,
+          "indexed_cents": 1627,
+          "month": "2017-12",
+          "orders": 485
+        },
+        {
+          "flat_cents": 453,
+          "gains": 64,
+          "indexed_cents": 693,
+          "month": "2018-01",
+          "orders": 565
+        },
+        {
+          "flat_cents": 1115,
+          "gains": 157,
+          "indexed_cents": 1706,
+          "month": "2018-02",
+          "orders": 563
+        },
+        {
+          "flat_cents": 1197,
+          "gains": 174,
+          "indexed_cents": 1832,
+          "month": "2018-03",
+          "orders": 581
+        },
+        {
+          "flat_cents": 229,
+          "gains": 30,
+          "indexed_cents": 351,
+          "month": "2018-04",
+          "orders": 522
+        },
+        {
+          "flat_cents": 320,
+          "gains": 43,
+          "indexed_cents": 490,
+          "month": "2018-05",
+          "orders": 536
+        },
+        {
+          "flat_cents": 46,
+          "gains": 5,
+          "indexed_cents": 70,
+          "month": "2018-06",
+          "orders": 434
+        },
+        {
+          "flat_cents": 97,
+          "gains": 9,
+          "indexed_cents": 149,
+          "month": "2018-07",
+          "orders": 369
+        }
+      ],
       "orders": 7955,
       "period": "all",
       "rule": "timestamp",
@@ -889,5 +2644,32 @@
     "flat": 12.5,
     "indexed": 8.172265729546062
   },
-  "robust": false
+  "robust": false,
+  "time_risk": {
+    "below": 1,
+    "blocks": 17,
+    "high": {
+      "cents": 796,
+      "end": "2018-06",
+      "start": "2018-04"
+    },
+    "low": {
+      "cents": 472,
+      "end": "2018-03",
+      "start": "2018-01"
+    },
+    "months": 19,
+    "passing": 5,
+    "passing_gains": 688,
+    "passing_orders": 2892,
+    "periods": [
+      "2017-11",
+      "2017-12",
+      "2018-01",
+      "2018-02",
+      "2018-03"
+    ],
+    "total_gains": 855,
+    "total_orders": 7521
+  }
 }

@@ -85,3 +85,30 @@ class ResearchTests(unittest.TestCase):
                 lower = next(x for x in rows if x["share"] == 30 and all(
                     x[k] == r[k] for k in ("period","days","rule")))
                 self.assertLessEqual(lower["gains"], r["gains"])
+
+    def test_monthly_evidence_reconciles_and_excludes_partial_periods(self):
+        from research.cohorts import read
+        inputs = read()
+        self.assertEqual(len(inputs["months"]),21)
+        screen = study.analyze(archive.read_history()[0]["rows"])
+        for case in [r for r in screen["grid"] if r["period"] == "all"]:
+            m = case["monthly"]
+            self.assertEqual((len(m),m[0]["month"],m[-1]["month"]),(19,"2017-01","2018-07"))
+            self.assertEqual(sum(x["orders"] for x in m),7521)
+        risk = screen["time_risk"]
+        self.assertEqual((risk["passing"],risk["passing_gains"],risk["total_gains"]),(5,688,855))
+        self.assertEqual((risk["blocks"],risk["below"],risk["low"]["cents"]),(17,1,472))
+        self.assertEqual((risk["low"]["start"],risk["low"]["end"]),("2018-01","2018-03"))
+        missing = dict(inputs["months"])
+        del missing["2017-02"]
+        with self.assertRaises(ValueError):
+            study.monthly_screen(missing, screen["focus"]["all"], "calendar", 40)
+
+    def test_block_omission_reweights_by_eligible_orders(self):
+        rows = [dict(month=k,orders=n,gains=g,indexed_cents=study.ceiling_cents(g,n,40))
+                for k,n,g in [("a",1,1),("b",2,0),("c",4,1),("d",50,5),("e",50,10)]]
+        stress = study.time_risk(rows,40)
+        self.assertEqual(stress["blocks"],3)
+        # Removing a,b,c leaves 15 gains over 100 shipments. Removing c,d,e leaves 1 of 3.
+        self.assertEqual(stress["low"]["cents"],600)
+        self.assertEqual(stress["high"]["cents"],1333)
